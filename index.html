@@ -37,9 +37,9 @@
             --surface-high-solid: color-mix(in srgb, #ffffff 11%, var(--bg));
             --surface-highest-solid: color-mix(in srgb, #ffffff 16%, var(--bg));
 
-            --surface-container: color-mix(in srgb, var(--surface-solid) 80%, transparent);
-            --surface-container-high: color-mix(in srgb, var(--surface-high-solid) 86%, transparent);
-            --surface-container-highest: color-mix(in srgb, var(--surface-highest-solid) 92%, transparent);
+            --surface-container: color-mix(in srgb, var(--surface-solid) 89%, transparent);
+            --surface-container-high: color-mix(in srgb, var(--surface-high-solid) 92%, transparent);
+            --surface-container-highest: color-mix(in srgb, var(--surface-highest-solid) 95%, transparent);
 
             --card-border: 1px solid rgba(255, 255, 255, 0.095);
             --divider-color: rgba(255, 255, 255, 0.11);
@@ -113,13 +113,13 @@
             gap: var(--grid-gap);
         }
 
-        /* Shared translucent M3 frosted card surface */
+        /* Shared translucent M3 matte-frosted card surface (GPU-friendly for tablets) */
         .m3-card {
             background-color: var(--surface-container);
             border: var(--card-border);
             border-radius: var(--radius-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            contain: layout paint;
             transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
@@ -210,8 +210,7 @@
         }
 
         .flow-dart-glow {
-            fill: color-mix(in srgb, var(--primary) 34%, transparent);
-            filter: blur(2px);
+            fill: color-mix(in srgb, var(--primary) 26%, transparent);
         }
 
         .flow-dart-body {
@@ -219,7 +218,6 @@
             stroke: rgba(255, 255, 255, 0.72);
             stroke-width: 0.9;
             stroke-linejoin: round;
-            filter: drop-shadow(0 0 8px color-mix(in srgb, var(--primary) 75%, transparent));
         }
 
         .flow-dart-core {
@@ -464,8 +462,8 @@
             border-radius: var(--radius-card);
             background-color: var(--surface-container);
             border: var(--card-border);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            contain: layout paint;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -610,8 +608,8 @@
             border-radius: var(--radius-row);
             background-color: var(--surface-container);
             border: var(--card-border);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            contain: layout paint;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -945,13 +943,13 @@
         }
 
         .chart-mode-btn {
-            height: clamp(30px, 2.8vh, 42px);
-            padding: 0 clamp(12px, 0.95vw, 20px);
+            height: clamp(34px, 3.2vh, 48px);
+            padding: 0 clamp(14px, 1.05vw, 24px);
             border-radius: 999px;
             border: none;
             background: transparent;
             color: var(--on-surface-variant);
-            font-size: clamp(0.78rem, 0.72vw, 1.16rem);
+            font-size: clamp(0.88rem, 0.84vw, 1.32rem);
             font-weight: 400;
             cursor: pointer;
             transition: background-color 0.15s ease, color 0.15s ease;
@@ -970,8 +968,8 @@
         }
 
         .chart-nav-btn {
-            width: clamp(32px, 2.7vh, 44px);
-            height: clamp(32px, 2.7vh, 44px);
+            width: clamp(36px, 3.1vh, 48px);
+            height: clamp(36px, 3.1vh, 48px);
             border-radius: 50%;
             background: var(--surface-container-high);
             border: var(--card-border);
@@ -1008,13 +1006,13 @@
         }
 
         .chart-date-input {
-            height: clamp(32px, 2.7vh, 44px);
-            padding: 0 clamp(10px, 0.8vw, 18px);
+            height: clamp(36px, 3.1vh, 48px);
+            padding: 0 clamp(12px, 0.9vw, 20px);
             border-radius: 999px;
             background: var(--surface-container-high);
             border: var(--card-border);
             color: var(--on-surface);
-            font-size: clamp(0.78rem, 0.72vw, 1.16rem);
+            font-size: clamp(0.88rem, 0.84vw, 1.32rem);
             font-family: inherit;
             color-scheme: dark;
             cursor: pointer;
@@ -1026,13 +1024,13 @@
         }
 
         .chart-today-btn {
-            height: clamp(32px, 2.7vh, 44px);
-            padding: 0 clamp(12px, 0.9vw, 20px);
+            height: clamp(36px, 3.1vh, 48px);
+            padding: 0 clamp(14px, 1.0vw, 22px);
             border-radius: 999px;
             background: var(--primary-container);
             border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
             color: var(--on-primary-container);
-            font-size: clamp(0.76rem, 0.7vw, 1.12rem);
+            font-size: clamp(0.86rem, 0.82vw, 1.28rem);
             font-weight: 500;
             cursor: pointer;
             display: none;
@@ -1051,17 +1049,17 @@
         }
 
         .legend-toggle {
-            height: clamp(30px, 2.7vh, 42px);
-            padding: 0 clamp(11px, 0.85vw, 18px);
+            height: clamp(36px, 3.2vh, 48px);
+            padding: 0 clamp(14px, 1.0vw, 22px);
             border-radius: 999px;
             background: var(--surface-container-high);
             border: var(--card-border);
             color: var(--on-surface);
-            font-size: clamp(0.76rem, 0.7vw, 1.14rem);
-            font-weight: 400;
+            font-size: clamp(0.88rem, 0.84vw, 1.32rem);
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
             cursor: pointer;
             transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
@@ -1076,8 +1074,8 @@
         }
 
         .legend-dot {
-            width: clamp(8px, 0.56vw, 11px);
-            height: clamp(8px, 0.56vw, 11px);
+            width: clamp(10px, 0.68vw, 13px);
+            height: clamp(10px, 0.68vw, 13px);
             border-radius: 50%;
             flex-shrink: 0;
         }
@@ -1104,7 +1102,7 @@
             justify-content: center;
             text-align: center;
             padding: 16px;
-            font-size: clamp(0.86rem, 0.82vw, 1.32rem);
+            font-size: clamp(0.95rem, 0.92vw, 1.44rem);
             color: var(--on-surface-variant);
             pointer-events: none;
         }
@@ -1113,8 +1111,8 @@
             position: absolute;
             display: none;
             z-index: 12;
-            min-width: clamp(190px, 14vw, 270px);
-            padding: 10px 14px;
+            min-width: clamp(205px, 15vw, 290px);
+            padding: 12px 16px;
             border-radius: 14px;
             background: rgba(11, 16, 18, 0.94);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1125,7 +1123,7 @@
         }
 
         .tt-time {
-            font-size: clamp(0.76rem, 0.7vw, 1.1rem);
+            font-size: clamp(0.86rem, 0.8vw, 1.24rem);
             color: var(--on-surface-variant);
             margin-bottom: 6px;
             padding-bottom: 5px;
@@ -1137,7 +1135,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            font-size: clamp(0.8rem, 0.74vw, 1.18rem);
+            font-size: clamp(0.88rem, 0.82vw, 1.28rem);
             padding: 2px 0;
         }
 
@@ -1178,17 +1176,17 @@
         }
 
         .settings-group-lbl {
-            font-size: clamp(0.9rem, 0.82vw, 1.35rem);
+            font-size: clamp(1.0rem, 0.94vw, 1.48rem);
             font-weight: 500;
             color: var(--primary);
             letter-spacing: 0.01em;
         }
 
         .settings-sub-pill {
-            font-size: clamp(0.74rem, 0.68vw, 1.12rem);
+            font-size: clamp(0.84rem, 0.78vw, 1.24rem);
             color: var(--on-primary-container);
             background: var(--primary-container);
-            padding: 4px 12px;
+            padding: 5px 14px;
             border-radius: 999px;
         }
 
@@ -1202,8 +1200,6 @@
         .pill-btn {
             background-color: var(--surface-container);
             border: var(--card-border);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 16px;
             height: clamp(56px, 5.2vh, 84px);
             display: flex;
@@ -1273,8 +1269,6 @@
         .theme-pill {
             background-color: var(--surface-container);
             border: var(--card-border);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 16px;
             height: clamp(50px, 4.8vh, 78px);
             display: flex;
@@ -1331,17 +1325,15 @@
         .palette-pill {
             background-color: var(--surface-container);
             border: var(--card-border);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 999px;
-            height: clamp(44px, 4.2vh, 66px);
-            padding: 0 18px;
+            height: clamp(48px, 4.6vh, 72px);
+            padding: 0 20px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             color: var(--on-surface-variant);
-            font-size: clamp(0.8rem, 0.72vw, 1.18rem);
+            font-size: clamp(0.9rem, 0.84vw, 1.32rem);
             font-weight: 400;
             cursor: pointer;
             transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -1418,24 +1410,24 @@
         }
 
         .api-status-label {
-            font-size: clamp(0.86rem, 0.78vw, 1.26rem);
+            font-size: clamp(0.96rem, 0.88vw, 1.38rem);
             color: var(--on-surface);
             font-weight: 500;
         }
 
         .api-sync-meta {
-            font-size: clamp(0.8rem, 0.72vw, 1.18rem);
+            font-size: clamp(0.9rem, 0.82vw, 1.3rem);
             color: var(--on-surface-variant);
         }
 
         .m3-btn {
-            height: clamp(40px, 3.8vh, 58px);
-            padding: 0 clamp(16px, 1.2vw, 26px);
+            height: clamp(44px, 4.2vh, 64px);
+            padding: 0 clamp(18px, 1.35vw, 28px);
             border-radius: 999px;
             background: var(--surface-container-high);
             border: var(--card-border);
             color: var(--on-surface);
-            font-size: clamp(0.82rem, 0.74vw, 1.2rem);
+            font-size: clamp(0.92rem, 0.84vw, 1.32rem);
             font-weight: 500;
             cursor: pointer;
             display: inline-flex;
@@ -1660,11 +1652,9 @@
         .pill-btn {
             background-color: var(--surface-container);
             border: var(--card-border);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 999px;
-            height: clamp(46px, 4.4vh, 68px);
-            padding: 0 12px;
+            height: clamp(50px, 4.8vh, 72px);
+            padding: 0 14px;
             display: flex;
             flex-direction: row;
             align-items: center;
@@ -1686,8 +1676,8 @@
         }
 
         .pill-btn svg {
-            width: clamp(16px, 1.05vw, 22px);
-            height: clamp(16px, 1.05vw, 22px);
+            width: clamp(18px, 1.15vw, 24px);
+            height: clamp(18px, 1.15vw, 24px);
             fill: none;
             stroke: currentColor;
             stroke-width: 1.9;
@@ -1698,7 +1688,7 @@
         }
 
         .pill-btn span {
-            font-size: clamp(0.76rem, 0.68vw, 1.12rem);
+            font-size: clamp(0.86rem, 0.78vw, 1.24rem);
             font-weight: 400;
             line-height: 1.25;
             pointer-events: none;
@@ -1737,11 +1727,9 @@
         .theme-pill {
             background-color: var(--surface-container);
             border: var(--card-border);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             border-radius: 999px;
-            height: clamp(46px, 4.4vh, 68px);
-            padding: 0 12px;
+            height: clamp(50px, 4.8vh, 72px);
+            padding: 0 14px;
             display: flex;
             flex-direction: row;
             align-items: center;
@@ -1763,8 +1751,8 @@
         }
 
         .theme-dot {
-            width: clamp(9px, 0.58vw, 13px);
-            height: clamp(9px, 0.58vw, 13px);
+            width: clamp(10px, 0.66vw, 14px);
+            height: clamp(10px, 0.66vw, 14px);
             border-radius: 50%;
             background: var(--theme-dot-color, var(--primary));
             pointer-events: none;
@@ -1772,7 +1760,7 @@
         }
 
         .theme-pill span {
-            font-size: clamp(0.75rem, 0.66vw, 1.1rem);
+            font-size: clamp(0.85rem, 0.76vw, 1.22rem);
             font-weight: 400;
             line-height: 1.25;
             pointer-events: none;
@@ -1965,7 +1953,7 @@
                                 <span class="api-quota-text tabular-num" id="apiQuotaText">0/200000</span>
                             </div>
                         </div>
-                        <span class="refresh-cta-pill">Refresh</span>
+                        <span class="refresh-cta-pill tabular-num" id="refreshCtaText">Refresh</span>
                         <div class="refresh-bottom-track" aria-hidden="true">
                             <div class="refresh-bottom-fill" id="refreshBottomFill"></div>
                         </div>
@@ -2571,6 +2559,7 @@
                 secondsRemaining: 1200,
                 apiCallsCount: 0,
                 lastSync: null,
+                lastDataTsSec: null,
                 weatherForecast: null, // { fetchedAt, hourlyByTime: { 'YYYY-MM-DDTHH:00': { rad, cloud } } }
                 apiConfig: {
                     baseUrl: 'https://globalapi.solarmanpv.com',
@@ -2958,6 +2947,8 @@
                     bgCtx.lineWidth = 1.2;
                     const maxDist = Math.min(200, Math.max(135, w * 0.095));
                     const maxDistSq = maxDist * maxDist;
+                    // Batch segments into 3 alpha buckets to minimize GPU stroke() draw calls
+                    const buckets = [[], [], []];
                     for (let i = 0; i < aetherNodes.length; i++) {
                         const n = aetherNodes[i];
                         n.x += n.vx;
@@ -2970,13 +2961,23 @@
                             const dy = n.y - n2.y;
                             const dSq = dx * dx + dy * dy;
                             if (dSq < maxDistSq) {
-                                bgCtx.globalAlpha = (1 - Math.sqrt(dSq) / maxDist) * 0.42;
-                                bgCtx.beginPath();
-                                bgCtx.moveTo(n.x, n.y);
-                                bgCtx.lineTo(n2.x, n2.y);
-                                bgCtx.stroke();
+                                const ratio = 1 - Math.sqrt(dSq) / maxDist;
+                                const bIdx = ratio > 0.66 ? 2 : (ratio > 0.33 ? 1 : 0);
+                                buckets[bIdx].push(n.x, n.y, n2.x, n2.y);
                             }
                         }
+                    }
+                    const bucketAlphas = [0.11, 0.24, 0.40];
+                    for (let b = 0; b < 3; b++) {
+                        const pts = buckets[b];
+                        if (!pts.length) continue;
+                        bgCtx.globalAlpha = bucketAlphas[b];
+                        bgCtx.beginPath();
+                        for (let k = 0; k < pts.length; k += 4) {
+                            bgCtx.moveTo(pts[k], pts[k + 1]);
+                            bgCtx.lineTo(pts[k + 2], pts[k + 3]);
+                        }
+                        bgCtx.stroke();
                     }
                 } else if (activeAnim === 'circles') {
                     bgCtx.lineWidth = 1.5;
@@ -3165,32 +3166,47 @@
             let matrixStreams = [];
             let matrixColsCount = 0;
             let matrixRowsCount = 0;
+            let liquidW = 0;
+            let liquidH = 0;
+            let liquidDpr = 1;
+
+            function resizeLiquidCanvas() {
+                if (!liquidCanvas) return;
+                const rect = liquidCanvas.getBoundingClientRect();
+                liquidW = Math.max(60, rect.width);
+                liquidH = Math.max(40, rect.height);
+                liquidDpr = Math.min(window.devicePixelRatio || 1, 2);
+                const pw = Math.floor(liquidW * liquidDpr);
+                const ph = Math.floor(liquidH * liquidDpr);
+                if (liquidCanvas.width !== pw || liquidCanvas.height !== ph) {
+                    liquidCanvas.width = pw;
+                    liquidCanvas.height = ph;
+                }
+            }
 
             function getBatteryMatrixRgb(soc) {
                 if (soc >= 70) return { r: 22, g: 228, b: 122 };
                 const t = Math.max(0, Math.min(1, (70 - soc) / 70));
-                const gRgb = [22, 228, 122];
-                const aRgb = [255, 179, 0];
-                const rRgb = [255, 48, 84];
-                const lerp = (a, b, f) => Math.round(a + (b - a) * f);
+                const g = [22, 228, 122], a = [255, 179, 0], r = [255, 48, 84];
+                const lerp = (x, y, f) => Math.round(x + (y - x) * f);
                 if (t < 0.5) {
                     const f = t * 2;
-                    return { r: lerp(gRgb[0], aRgb[0], f), g: lerp(gRgb[1], aRgb[1], f), b: lerp(gRgb[2], aRgb[2], f) };
+                    return { r: lerp(g[0], a[0], f), g: lerp(g[1], a[1], f), b: lerp(g[2], a[2], f) };
                 }
                 const f = (t - 0.5) * 2;
-                return { r: lerp(aRgb[0], rRgb[0], f), g: lerp(aRgb[1], rRgb[1], f), b: lerp(aRgb[2], rRgb[2], f) };
+                return { r: lerp(a[0], r[0], f), g: lerp(a[1], r[1], f), b: lerp(a[2], r[2], f) };
             }
 
             function ensureMatrixStreams(cols, rows) {
-                if (cols === matrixColsCount && rows === matrixRowsCount && matrixStreams.length === rows) return;
+                if (matrixStreams.length === rows && matrixColsCount === cols && matrixRowsCount === rows) return;
                 matrixColsCount = cols;
                 matrixRowsCount = rows;
                 matrixStreams = [];
                 for (let r = 0; r < rows; r++) {
                     matrixStreams.push({
-                        head: Math.random() * cols,
-                        speed: 4.5 + Math.random() * 8.0,
-                        tailLen: 4 + Math.floor(Math.random() * Math.max(6, cols * 0.42)),
+                        head: Math.random() * (cols + 12),
+                        speed: 3.2 + Math.random() * 4.8,
+                        tailLen: 5 + Math.floor(Math.random() * 7),
                         phase: Math.random() * Math.PI * 2
                     });
                 }
@@ -3198,15 +3214,11 @@
 
             function drawLiquidBattery(t) {
                 if (!liquidCanvas) return;
-                const rect = liquidCanvas.getBoundingClientRect();
-                const W = Math.max(60, rect.width);
-                const H = Math.max(40, rect.height);
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                if (liquidW < 60 || liquidH < 40) resizeLiquidCanvas();
+                const W = liquidW;
+                const H = liquidH;
+                const dpr = liquidDpr;
 
-                if (liquidCanvas.width !== Math.floor(W * dpr) || liquidCanvas.height !== Math.floor(H * dpr)) {
-                    liquidCanvas.width = Math.floor(W * dpr);
-                    liquidCanvas.height = Math.floor(H * dpr);
-                }
                 lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 lCtx.clearRect(0, 0, W, H);
 
@@ -3272,10 +3284,10 @@
             // 5. POWER FLOW SVG CONNECTOR ALIGNMENT & ANIMATED TRAVELING ARROWS
             // =========================================================================
             const flowPathStates = {
-                solar:   { active: false, fwd: true, speed: 0.45 },
-                battery: { active: false, fwd: true, speed: 0.45 },
-                grid:    { active: false, fwd: true, speed: 0.45 },
-                load:    { active: false, fwd: true, speed: 0.45 }
+                solar:   { active: false, fwd: true, speed: 0.45, len: 0 },
+                battery: { active: false, fwd: true, speed: 0.45, len: 0 },
+                grid:    { active: false, fwd: true, speed: 0.45, len: 0 },
+                load:    { active: false, fwd: true, speed: 0.45, len: 0 }
             };
             const flowArrowPool = {};
 
@@ -3320,7 +3332,7 @@
                         arrows.forEach((a) => { a.style.display = 'none'; });
                         return;
                     }
-                    const totalLen = pathEl.getTotalLength();
+                    const totalLen = st.len > 0 ? st.len : pathEl.getTotalLength();
                     if (totalLen < 12) {
                         arrows.forEach((a) => { a.style.display = 'none'; });
                         return;
@@ -3405,6 +3417,18 @@
                 el('lineGrid').setAttribute('d', dGrid);
                 el('trackLoad').setAttribute('d', dLoad);
                 el('lineLoad').setAttribute('d', dLoad);
+
+                // Cache SVG path lengths once per resize to avoid 60fps getTotalLength() queries
+                const cacheLen = (key, id) => {
+                    const p = el(id);
+                    if (p && p.getTotalLength && flowPathStates[key]) {
+                        try { flowPathStates[key].len = p.getTotalLength(); } catch (_) { flowPathStates[key].len = 0; }
+                    }
+                };
+                cacheLen('solar', 'lineSolar');
+                cacheLen('battery', 'lineBattery');
+                cacheLen('grid', 'lineGrid');
+                cacheLen('load', 'lineLoad');
             }
 
             function setFlowLine(lineKey, lineId, kwVal, positiveIsForward, colorVar) {
@@ -3474,7 +3498,7 @@
                     }
                 }
 
-                const fontSizePx = Math.round(Math.max(11, Math.min(18, W * 0.0082)));
+                const fontSizePx = Math.round(Math.max(12, Math.min(20, W * 0.0094)));
                 const padL = Math.round(fontSizePx * 4.8);
                 const padR = Math.round(Math.max(18, W * 0.015));
                 const padT = Math.round(Math.max(26, fontSizePx * 2.2));
@@ -4638,6 +4662,18 @@
 
                     state.hasLiveData = true;
                     state.lastSync = new Date();
+                    const rtUpdateTsRaw = Number(rt.lastUpdateTime);
+                    if (Number.isFinite(rtUpdateTsRaw) && rtUpdateTsRaw > 1000000000) {
+                        // Solarman sometimes returns epoch in milliseconds
+                        state.lastDataTsSec = rtUpdateTsRaw > 1e12 ? Math.floor(rtUpdateTsRaw / 1000) : Math.floor(rtUpdateTsRaw);
+                    } else if (todayProfile.length > 0) {
+                        const lastMin = todayProfile[todayProfile.length - 1].min;
+                        const dt = new Date();
+                        dt.setHours(Math.floor(lastMin / 60), lastMin % 60, 0, 0);
+                        state.lastDataTsSec = Math.floor(dt.getTime() / 1000);
+                    } else {
+                        state.lastDataTsSec = Math.floor(state.lastSync.getTime() / 1000);
+                    }
                     el('lastSyncText').textContent = `Last sync: ${String(state.lastSync.getHours()).padStart(2, '0')}:${String(state.lastSync.getMinutes()).padStart(2, '0')}:${String(state.lastSync.getSeconds()).padStart(2, '0')}`;
                     appendDiagLog(`Synced (${todayProfile.length} pts, Free 11-15 today=${freeKwhToday.toFixed(2)} kWh).`);
                     setConnectionStatus('connected');
@@ -4650,20 +4686,32 @@
                     backfillMonthlyFreeWindow(stationId, token, year, month, day, monthKey);
                     return true;
                 } catch (err) {
-                    const msg = err && err.message ? err.message : 'Network/CORS error';
-                    appendDiagLog(`Error: ${msg}`);
-                    clearLiveTelemetry(msg.includes('Failed to fetch') ? 'CORS / Network Error' : 'Auth / API Error');
+                    appendDiagLog(`Error: ${err.message || err}`);
+                    clearLiveTelemetry('Connection error');
                     return false;
                 }
             }
 
-            // =========================================================================
-            // 9. DASHBOARD RENDERING, CHART NAVIGATION & 20-MIN COUNTDOWN RING
-            // =========================================================================
             function getActivePollIntervalSec() {
                 const hr = new Date().getHours();
-                // 11:00 PM (23) to 6:00 AM (05:59) -> poll every 60 minutes to save tokens
                 return (hr >= 23 || hr < 6) ? 3600 : 1200;
+            }
+
+            function formatHHMM(dateObj) {
+                return `${String(dateObj.getHours()).padStart(2, '0')}${String(dateObj.getMinutes()).padStart(2, '0')}`;
+            }
+
+            function updateRefreshCtaLabel() {
+                const cta = el('refreshCtaText');
+                if (!cta) return;
+                const tsSec = state.lastDataTsSec || (state.lastSync ? Math.floor(state.lastSync.getTime() / 1000) : 0);
+                if (!state.hasLiveData || !tsSec) {
+                    cta.textContent = 'Refresh / Current:—— New:——';
+                    return;
+                }
+                const curDt = new Date(tsSec * 1000);
+                const nextDt = new Date((tsSec + 360) * 1000); // +6 min logger interval
+                cta.textContent = `Refresh / Current:${formatHHMM(curDt)} New:${formatHHMM(nextDt)}`;
             }
 
             function updateCountdownRing() {
@@ -4776,6 +4824,7 @@
                 updateChartDateUI();
                 updateBatteryEstimateUI();
                 updateSunriseSunsetUI();
+                updateRefreshCtaLabel();
                 updateCountdownRing();
                 layoutFlowConnectors();
                 drawPowerChart();
@@ -4978,13 +5027,15 @@
             function resizeAll() {
                 const w = window.innerWidth || 1280;
                 const h = window.innerHeight || 800;
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                // Cap ambient background canvas DPR at 1.0 (~75% less pixel fill-rate on high-DPI tablets)
+                const bgDpr = 1;
                 logicalW = w;
                 logicalH = h;
-                bgCanvas.width = Math.floor(w * dpr);
-                bgCanvas.height = Math.floor(h * dpr);
-                bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                bgCanvas.width = Math.floor(w * bgDpr);
+                bgCanvas.height = Math.floor(h * bgDpr);
+                bgCtx.setTransform(bgDpr, 0, 0, bgDpr, 0, 0);
                 initAnimState();
+                resizeLiquidCanvas();
                 layoutFlowConnectors();
                 drawPowerChart();
             }
@@ -5013,15 +5064,13 @@
                 } else {
                     triggerManualRefresh(false);
                 }
-                if (state.secondsRemaining % 60 === 0) {
-                    updateSunriseSunsetUI();
-                }
             }, 1000);
 
-            // 60fps master animation loop (pauses automatically when tab hidden)
+            // Adaptive master animation loop (60fps when active, ~18fps when idle overnight)
             let rafId = 0;
             let lastTime = 0;
-            const frameInterval = 1000 / 60;
+            const activeFrameInterval = 1000 / 60;
+            const idleFrameInterval = 1000 / 18;
 
             function renderLoop(timestamp) {
                 if (document.hidden) {
@@ -5029,13 +5078,17 @@
                     return;
                 }
                 if (!lastTime) lastTime = timestamp;
+                const anyFlowActive = flowPathStates.solar.active || flowPathStates.battery.active || flowPathStates.grid.active || flowPathStates.load.active;
+                const activeBg = (animType === 'random' ? resolveRandomAnimChoice() : animType) !== 'none';
+                const interval = (activeBg || anyFlowActive) ? activeFrameInterval : idleFrameInterval;
+
                 const elapsed = timestamp - lastTime;
-                if (elapsed >= frameInterval) {
-                    lastTime = timestamp - (elapsed % frameInterval);
+                if (elapsed >= interval) {
+                    lastTime = timestamp - (elapsed % interval);
                     const t = timestamp * 0.001;
-                    drawBackgroundFrame(t);
+                    if (activeBg) drawBackgroundFrame(t);
                     drawLiquidBattery(t);
-                    updateFlowArrows(t);
+                    if (anyFlowActive) updateFlowArrows(t);
                 }
                 rafId = requestAnimationFrame(renderLoop);
             }
