@@ -409,6 +409,13 @@
             font-weight: 400;
             color: var(--on-surface-variant);
         }
+        .bat-power {
+            font-size: var(--bold-size);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--on-surface);
+            margin-top: 2px;
+        }
         .bat-eta {
             font-size: var(--sub-size);
             font-weight: 400;
@@ -1080,10 +1087,10 @@
         .stat-inline-row {
             display: flex;
             align-items: baseline;
-            flex-wrap: nowrap;
-            gap: 5px;
+            flex-wrap: wrap;
+            column-gap: 5px;
+            row-gap: 1px;
             min-width: 0;
-            overflow: hidden;
         }
         .stat-val {
             font-size: var(--bold-size);
@@ -1107,9 +1114,8 @@
             font-size: var(--sub-size);
             font-weight: 400;
             color: var(--on-surface-variant);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
+            line-height: 1.15;
             min-width: 0;
         }
         .free-bar {
@@ -1509,9 +1515,9 @@
                 min-height: 0;
             }
             .stat-chip {
-                height: 54px;
-                min-height: 54px;
-                padding: 6px 10px;
+                height: auto;
+                min-height: 58px;
+                padding: 8px 10px;
             }
             .sun-card {
                 order: 5;
@@ -1532,7 +1538,7 @@
             .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .palette-grid { grid-template-columns: 1fr; }
             .form-grid { grid-template-columns: 1fr; }
-            .stat-inline-row { flex-wrap: nowrap; }
+            .stat-inline-row { flex-wrap: wrap; }
         }
     </style>
 </head>
@@ -1548,7 +1554,8 @@
                 <div class="bat-badge">
                     <span class="bat-pct tabular" id="batSocText">--%</span>
                     <span class="bat-kwh tabular" id="batKwhText">-- kWh</span>
-                    <span class="bat-eta tabular" id="batEtaText">Standby</span>
+                    <span class="bat-power tabular" id="batPowerText">-- W</span>
+                    <span class="bat-eta tabular" id="batEtaText">Idle</span>
                 </div>
             </div>
 
@@ -1621,7 +1628,7 @@
             <div class="chart-header" id="chartHeader">
                 <button type="button" class="chart-collapse-toggle" id="chartCollapseToggle" aria-expanded="false">
                     <span class="chart-collapse-left">
-                        <span class="chart-mode-pill" id="chartModePill">Day</span>
+                        <span class="chart-mode-pill" id="chartFocusBtn" role="button" tabindex="0" aria-pressed="false">Focus</span>
                         <span>Graph Options</span>
                     </span>
                     <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -2044,6 +2051,7 @@
                 lastDataTsSec: 0,
                 pollRemainingSec: POLL_INTERVAL_SEC,
                 chartMode: 'day',
+                chartFocus: false,
                 selectedDateStr: '',
                 dayPoints: [],
                 periodPoints: [],
@@ -2108,7 +2116,7 @@
             }
 
             function getQuotaKey() {
-                return `solarman_quota_${getBrisbaneNow().dateStr}`;
+                return `solarman_quota_${getBrisbaneNow().year}`;
             }
 
             function bumpQuota(delta = 1) {
@@ -2562,7 +2570,8 @@
                 if (!state.hasLiveData) {
                     $('batSocText').textContent = '--%';
                     $('batKwhText').textContent = '-- kWh';
-                    $('batEtaText').textContent = 'Standby';
+                    $('batPowerText').textContent = '-- W';
+                    $('batEtaText').textContent = 'Idle';
                     return;
                 }
 
@@ -2571,6 +2580,7 @@
                 const usableKwh = Math.max(0, (BATTERY_CAPACITY_KWH * (soc / 100)) - reserveKwh);
                 $('batSocText').textContent = `${Math.round(soc)}%`;
                 $('batKwhText').textContent = `${usableKwh.toFixed(1)} kWh`;
+                $('batPowerText').textContent = Math.abs(state.batW) > BAT_ACTIVE_THRESHOLD_W ? formatPower(state.batW) : '0 W';
 
                 const kw = Math.abs(state.batW) / 1000;
                 if (state.batW > BAT_ACTIVE_THRESHOLD_W && kw > 0.08) {
@@ -2593,7 +2603,7 @@
                         $('batEtaText').textContent = `Discharging · ${h}h ${m}m`;
                     }
                 } else {
-                    $('batEtaText').textContent = Math.round(soc) >= 100 ? 'Full · Standby' : 'Standby';
+                    $('batEtaText').textContent = Math.round(soc) >= 100 ? 'Full · Idle' : 'Idle';
                 }
             }
 
@@ -2616,8 +2626,8 @@
                 const isDischarging = state.hasLiveData && state.batW < -BAT_ACTIVE_THRESHOLD_W;
                 const light = isLightTheme();
 
-                // At 100% SOC (when not actively discharging), play autonomous Matrix Snake!
-                const playSnake = state.hasLiveData && Math.round(state.soc) >= 100 && !isDischarging && filledRows >= rows - 1;
+                // Whenever the battery is idle (not charging or discharging), play autonomous Matrix Snake!
+                const playSnake = state.hasLiveData && !isCharging && !isDischarging;
                 if (playSnake) {
                     if (!snake.initialized) resetSnake(tSec);
                     if (tSec - snake.lastStep >= snake.stepInterval) {
@@ -2626,9 +2636,18 @@
                     }
                     if (snake.resetFlash > 0) snake.resetFlash = Math.max(0, snake.resetFlash - 0.016);
 
-                    // Bold, unmistakable primary-color 100% backdrop so the battery dominates at a glance
+                    // Draw unlit matrix cells above current fill level so Snake accurately reflects any SOC
+                    ctx.fillStyle = themeCache.tankEmpty;
+                    for (let r = 0; r < topLitRow; r++) {
+                        const y = offY + r * pitchY;
+                        for (let c = 0; c < cols; c++) {
+                            ctx.fillRect(offX + c * pitchX, y, cellW, cellH);
+                        }
+                    }
+
+                    // Bold primary-color backdrop across the filled portion
                     const flashBoost = snake.resetFlash * 0.25;
-                    for (let r = 0; r < rows; r++) {
+                    for (let r = topLitRow; r < rows; r++) {
                         const y = offY + r * pitchY;
                         for (let c = 0; c < cols; c++) {
                             const wave = Math.sin(tSec * 2.1 - r * 0.22 + c * 0.18) * 0.5 + 0.5;
@@ -3018,18 +3037,23 @@
                 const pal = light ? SERIES_COLORS.light : SERIES_COLORS.dark;
 
                 if (isDay) {
+                    const minStart = state.chartFocus ? 6 * 60 : 0;
+                    const minEnd = state.chartFocus ? 22 * 60 : 1440;
+                    const minSpan = Math.max(60, minEnd - minStart);
+
                     // Highlight Free 11:00–15:00 window subtly
-                    const fStart = padL + (11 / 24) * pw;
-                    const fEnd = padL + (15 / 24) * pw;
+                    const fStart = padL + ((11 * 60 - minStart) / minSpan) * pw;
+                    const fEnd = padL + ((15 * 60 - minStart) / minSpan) * pw;
                     ctx.fillStyle = light ? 'rgba(16, 185, 129, 0.08)' : 'rgba(255, 255, 255, 0.04)';
                     ctx.fillRect(fStart, padT, fEnd - fStart, ph);
 
-                    // Draw full 00:00 -> 24:00 X-axis ticks every 3 hours
+                    // Draw X-axis ticks (06:00 -> 22:00 every 2h in Focus mode, 00:00 -> 24:00 every 3h otherwise)
                     ctx.fillStyle = themeCache.chartText;
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'top';
-                    for (let h = 0; h <= 24; h += 3) {
-                        const x = padL + (h / 24) * pw;
+                    const tickStep = state.chartFocus ? 2 : 3;
+                    for (let h = minStart / 60; h <= minEnd / 60; h += tickStep) {
+                        const x = padL + ((h * 60 - minStart) / minSpan) * pw;
                         ctx.fillText(`${String(h).padStart(2, '0')}:00`, x, padT + ph + 7);
                     }
 
@@ -3037,16 +3061,18 @@
                     const bneNow = getBrisbaneNow();
                     if (state.selectedDateStr === bneNow.dateStr) {
                         const nowMin = bneNow.hours * 60 + bneNow.minutes;
-                        const nx = padL + (nowMin / 1440) * pw;
-                        ctx.save();
-                        ctx.strokeStyle = themeCache.primary;
-                        ctx.setLineDash([4, 4]);
-                        ctx.lineWidth = 1.4;
-                        ctx.beginPath();
-                        ctx.moveTo(nx, padT);
-                        ctx.lineTo(nx, padT + ph);
-                        ctx.stroke();
-                        ctx.restore();
+                        if (nowMin >= minStart && nowMin <= minEnd) {
+                            const nx = padL + ((nowMin - minStart) / minSpan) * pw;
+                            ctx.save();
+                            ctx.strokeStyle = themeCache.primary;
+                            ctx.setLineDash([4, 4]);
+                            ctx.lineWidth = 1.4;
+                            ctx.beginPath();
+                            ctx.moveTo(nx, padT);
+                            ctx.lineTo(nx, padT + ph);
+                            ctx.stroke();
+                            ctx.restore();
+                        }
                     }
 
                     const drawLine = (key, color) => {
@@ -3056,11 +3082,11 @@
                         for (let i = 0; i < data.length; i++) {
                             const p = data[i];
                             const raw = p[key];
-                            if (raw === null || raw === undefined) {
+                            if (raw === null || raw === undefined || p.minOfDay < minStart || p.minOfDay > minEnd) {
                                 started = false;
                                 continue;
                             }
-                            const x = padL + (Math.max(0, Math.min(1440, p.minOfDay)) / 1440) * pw;
+                            const x = padL + ((p.minOfDay - minStart) / minSpan) * pw;
                             const v = Math.max(0, raw || 0);
                             const y = padT + ph - (v / maxVal) * ph;
                             if (!started) {
@@ -3138,9 +3164,12 @@
 
                 let best = null;
                 if (isDay) {
-                    const targetMin = ((mx - padL) / pw) * 1440;
+                    const minStart = state.chartFocus ? 6 * 60 : 0;
+                    const minEnd = state.chartFocus ? 22 * 60 : 1440;
+                    const targetMin = minStart + ((mx - padL) / pw) * (minEnd - minStart);
                     let bestDist = Infinity;
                     for (let i = 0; i < data.length; i++) {
+                        if (data[i].minOfDay < minStart || data[i].minOfDay > minEnd) continue;
                         const d = Math.abs(data[i].minOfDay - targetMin);
                         if (d < bestDist) { bestDist = d; best = data[i]; }
                     }
@@ -3210,12 +3239,19 @@
                 const headers = { 'Content-Type': 'application/json' };
                 if (token) headers['Authorization'] = `bearer ${token}`;
 
-                bumpQuota(1);
                 const res = await fetch(fetchUrl, {
                     method: 'POST',
                     headers,
                     body: JSON.stringify(body)
                 });
+                const sharedQuota = res.headers.get('X-API-Quota');
+                if (sharedQuota) {
+                    localStorage.setItem(getQuotaKey(), sharedQuota);
+                    const qEl = $('quotaText');
+                    if (qEl) qEl.textContent = `${sharedQuota}/200000`;
+                } else {
+                    bumpQuota(1);
+                }
                 const json = await res.json();
                 if (!res.ok || json.success === false) {
                     throw new Error(json.msg || `HTTP ${res.status}`);
@@ -3548,6 +3584,21 @@
 
             // Collapsible graph controls toggle (phone only)
             const chartCollapseBtn = $('chartCollapseToggle');
+            const chartFocusBtn = $('chartFocusBtn');
+            if (chartFocusBtn) {
+                const toggleFocus = (e) => {
+                    e.stopPropagation();
+                    state.chartFocus = !state.chartFocus;
+                    chartFocusBtn.setAttribute('aria-pressed', String(state.chartFocus));
+                    chartFocusBtn.style.opacity = state.chartFocus ? '1' : '0.5';
+                    drawPowerChart();
+                };
+                chartFocusBtn.style.opacity = '0.5';
+                chartFocusBtn.addEventListener('click', toggleFocus);
+                chartFocusBtn.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') toggleFocus(e);
+                });
+            }
             if (chartCollapseBtn) {
                 chartCollapseBtn.addEventListener('click', () => {
                     const hdr = $('chartHeader');
@@ -3590,8 +3641,6 @@
                 btn.addEventListener('click', () => {
                     state.chartMode = btn.dataset.mode;
                     document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-                    const modePill = $('chartModePill');
-                    if (modePill) modePill.textContent = btn.textContent.trim();
                     triggerHistoryOnly();
                 });
             });
@@ -3623,11 +3672,11 @@
             // Settings modal
             function openModal() {
                 const cfg = getCfg();
-                $('cfgAppId').value = cfg.appId || '';
+                $('cfgAppId').value = cfg.appId || '3026111715884441';
                 $('cfgAppSecret').value = cfg.appSecret || '';
-                $('cfgEmail').value = cfg.email || '';
+                $('cfgEmail').value = cfg.email || 'tonymiralis@gmail.com';
                 $('cfgPassword').value = cfg.password || '';
-                $('cfgProxy').value = cfg.proxy || '';
+                $('cfgProxy').value = cfg.proxy || 'https://solarman-proxy.tsnakefun.workers.dev/?url=';
                 $('settingsModal').classList.add('open');
             }
 
