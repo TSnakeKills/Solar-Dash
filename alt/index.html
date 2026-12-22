@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="tokyonight" data-palette="vibrant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solarman Live Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================================
+           1. THEME TOKENS (8 Curated Themes: 4 Deep + 4 Bright, Color-Theory Triads)
+           ========================================================================= */
+        :root,
+        [data-theme="tokyonight"] {
+            --is-light: 0;
+            --color-scheme: dark;
+            --bg: #0a0e18;
+            --surface: #121826;
+            --surface-high: #1a2338;
+            --on-surface: #edf2ff;
+            --on-surface-variant: #8fa3c7;
+            --border-neutral: rgba(165, 190, 240, 0.14);
+            --border: 1px solid rgba(165, 190, 240, 0.14);
+            --tank-bg: #080c14;
+            --tank-empty: rgba(180, 205, 255, 0.065);
+            --badge-bg: rgba(9, 13, 22, 0.80);
+            --badge-border: rgba(180, 205, 255, 0.18);
+            --track-muted: rgba(180, 205, 255, 0.18);
+            --chart-grid: rgba(180, 205, 255, 0.09);
+            --chart-text: rgba(185, 205, 240, 0.62);
+            --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+            --c1: #4da6ff;
+            --c2: #ff4da6;
+            --c3: #2ef5c8;
+            --c-neutral: #8ea4c8;
+        }
+
+        [data-theme="dracula"] {
+            --is-light: 0;
+            --color-scheme: dark;
+            --bg: #0f0a10;
+            --surface: #19111b;
+            --surface-high: #26192a;
+            --on-surface: #f8eff6;
+            --on-surface-variant: #b79eb8;
+            --border-neutral: rgba(255, 160, 190, 0.14);
+            --border: 1px solid rgba(255, 160, 190, 0.14);
+            --tank-bg: #0a060b;
+            --tank-empty: rgba(255, 190, 210, 0.06);
+            --badge-bg: rgba(14, 8, 16, 0.82);
+            --badge-border: rgba(255, 175, 200, 0.18);
+            --track-muted: rgba(255, 180, 205, 0.18);
+            --chart-grid: rgba(255, 180, 205, 0.08);
+            --chart-text: rgba(225, 195, 220, 0.62);
+            --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+            --c1: #ff385c;
+            --c2: #c06bff;
+            --c3: #ff944d;
+            --c-neutral: #b69ab8;
+        }
+
+        [data-theme="bioluminescence"] {
+            --is-light: 0;
+            --color-scheme: dark;
+            --bg: #061015;
+            --surface: #0d1b22;
+            --surface-high: #142731;
+            --on-surface: #e8fbfc;
+            --on-surface-variant: #82b1bd;
+            --border-neutral: rgba(120, 235, 230, 0.13);
+            --border: 1px solid rgba(120, 235, 230, 0.13);
+            --tank-bg: #040b0f;
+            --tank-empty: rgba(140, 240, 235, 0.06);
+            --badge-bg: rgba(5, 14, 19, 0.82);
+            --badge-border: rgba(120, 235, 230, 0.18);
+            --track-muted: rgba(130, 235, 230, 0.18);
+            --chart-grid: rgba(130, 235, 230, 0.08);
+            --chart-text: rgba(165, 220, 228, 0.62);
+            --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+            --c1: #1ef2c8;
+            --c2: #5c8dff;
+            --c3: #ff7766;
+            --c-neutral: #84aeb8;
+        }
+
+        [data-theme="cybersavanna"] {
+            --is-light: 0;
+            --color-scheme: dark;
+            --bg: #110d08;
+            --surface: #1b150e;
+            --surface-high: #281f15;
+            --on-surface: #faf3e8;
+            --on-surface-variant: #bfa88d;
+            --border-neutral: rgba(255, 200, 120, 0.14);
+            --border: 1px solid rgba(255, 200, 120, 0.14);
+            --tank-bg: #0c0905;
+            --tank-empty: rgba(255, 215, 150, 0.06);
+            --badge-bg: rgba(16, 12, 7, 0.82);
+            --badge-border: rgba(255, 205, 130, 0.18);
+            --track-muted: rgba(255, 205, 135, 0.18);
+            --chart-grid: rgba(255, 205, 135, 0.08);
+            --chart-text: rgba(225, 202, 172, 0.62);
+            --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+            --c1: #ffb829;
+            --c2: #ff5e3a;
+            --c3: #34e09e;
+            --c-neutral: #bca78d;
+        }
+
+        [data-theme="kyotomatcha"] {
+            --is-light: 1;
+            --color-scheme: light;
+            --bg: #f1f0e8;
+            --surface: #fbfaf5;
+            --surface-high: #ecebe0;
+            --on-surface: #18231b;
+            --on-surface-variant: #526356;
+            --border-neutral: rgba(24, 48, 32, 0.13);
+            --border: 1px solid rgba(24, 48, 32, 0.13);
+            --tank-bg: #e7e7dc;
+            --tank-empty: rgba(24, 48, 32, 0.085);
+            --badge-bg: rgba(251, 250, 245, 0.90);
+            --badge-border: rgba(24, 48, 32, 0.16);
+            --track-muted: rgba(24, 48, 32, 0.18);
+            --chart-grid: rgba(24, 48, 32, 0.10);
+            --chart-text: rgba(34, 52, 39, 0.70);
+            --sun-text-shadow: none;
+            --c1: #148546;
+            --c2: #db325c;
+            --c3: #c97704;
+            --c-neutral: #586c5c;
+        }
+
+        [data-theme="amalficoast"] {
+            --is-light: 1;
+            --color-scheme: light;
+            --bg: #eef4fa;
+            --surface: #fafdff;
+            --surface-high: #e3edf7;
+            --on-surface: #102033;
+            --on-surface-variant: #4a637d;
+            --border-neutral: rgba(16, 48, 92, 0.13);
+            --border: 1px solid rgba(16, 48, 92, 0.13);
+            --tank-bg: #dfeaf5;
+            --tank-empty: rgba(16, 48, 92, 0.085);
+            --badge-bg: rgba(250, 253, 255, 0.90);
+            --badge-border: rgba(16, 48, 92, 0.16);
+            --track-muted: rgba(16, 48, 92, 0.18);
+            --chart-grid: rgba(16, 48, 92, 0.10);
+            --chart-text: rgba(28, 52, 80, 0.70);
+            --sun-text-shadow: none;
+            --c1: #0066db;
+            --c2: #d97d00;
+            --c3: #dc2e5c;
+            --c-neutral: #566d85;
+        }
+
+        [data-theme="bauhaus"] {
+            --is-light: 1;
+            --color-scheme: light;
+            --bg: #efece4;
+            --surface: #faf8f2;
+            --surface-high: #e8e4d8;
+            --on-surface: #1a1917;
+            --on-surface-variant: #5e5a52;
+            --border-neutral: rgba(30, 28, 24, 0.14);
+            --border: 1px solid rgba(30, 28, 24, 0.14);
+            --tank-bg: #e4e0d5;
+            --tank-empty: rgba(30, 28, 24, 0.085);
+            --badge-bg: rgba(250, 248, 242, 0.92);
+            --badge-border: rgba(30, 28, 24, 0.16);
+            --track-muted: rgba(30, 28, 24, 0.20);
+            --chart-grid: rgba(30, 28, 24, 0.10);
+            --chart-text: rgba(45, 42, 36, 0.70);
+            --sun-text-shadow: none;
+            --c1: #dc261e;
+            --c2: #1450cc;
+            --c3: #c98600;
+            --c-neutral: #635e54;
+        }
+
+        [data-theme="nordicfrost"] {
+            --is-light: 1;
+            --color-scheme: light;
+            --bg: #ecf4f7;
+            --surface: #f8fcfd;
+            --surface-high: #e0eef2;
+            --on-surface: #10242c;
+            --on-surface-variant: #496773;
+            --border-neutral: rgba(16, 56, 72, 0.13);
+            --border: 1px solid rgba(16, 56, 72, 0.13);
+            --tank-bg: #dcebf0;
+            --tank-empty: rgba(16, 56, 72, 0.085);
+            --badge-bg: rgba(248, 252, 253, 0.90);
+            --badge-border: rgba(16, 56, 72, 0.16);
+            --track-muted: rgba(16, 56, 72, 0.18);
+            --chart-grid: rgba(16, 56, 72, 0.10);
+            --chart-text: rgba(28, 56, 68, 0.70);
+            --sun-text-shadow: none;
+            --c1: #007c94;
+            --c2: #6e3df5;
+            --c3: #0e8a5e;
+            --c-neutral: #546d78;
+        }
+
+        /* =========================================================================
+           2. PALETTE STYLES (Vibrant, Fruit Salad, Neutral)
+           ========================================================================= */
+        [data-palette="vibrant"] {
+            --primary: var(--c1);
+            --secondary: var(--c1);
+            --tertiary: var(--c1);
+            --primary-container: color-mix(in srgb, var(--c1) 20%, var(--surface-high));
+            --on-primary-container: var(--on-surface);
+            --accent-refresh: var(--c1);
+            --accent-flow-solar: var(--c1);
+            --accent-flow-grid: var(--c1);
+            --accent-flow-load: var(--c1);
+            --accent-flow-bat: var(--c1);
+            --accent-sun-day: var(--c1);
+            --accent-sun-night: var(--c2);
+            --accent-stat-a: var(--c1);
+            --accent-stat-b: var(--c1);
+            --accent-stat-c: var(--c1);
+            --bolt-color: var(--c2);
+            --card-border-accent: color-mix(in srgb, var(--c1) 24%, var(--border-neutral));
+        }
+
+        [data-palette="fruitsalad"] {
+            --primary: var(--c1);
+            --secondary: var(--c2);
+            --tertiary: var(--c3);
+            --primary-container: color-mix(in srgb, var(--c2) 20%, var(--surface-high));
+            --on-primary-container: var(--on-surface);
+            --accent-refresh: var(--c2);
+            --accent-flow-solar: var(--c3);
+            --accent-flow-grid: var(--c1);
+            --accent-flow-load: var(--c2);
+            --accent-flow-bat: var(--c3);
+            --accent-sun-day: var(--c3);
+            --accent-sun-night: var(--c2);
+            --accent-stat-a: var(--c1);
+            --accent-stat-b: var(--c2);
+            --accent-stat-c: var(--c3);
+            --bolt-color: #facc15;
+            --card-border-accent: color-mix(in srgb, var(--c2) 22%, var(--border-neutral));
+        }
+
+        [data-palette="neutral"] {
+            --primary: var(--c-neutral);
+            --secondary: var(--c-neutral);
+            --tertiary: var(--c-neutral);
+            --primary-container: color-mix(in srgb, var(--c-neutral) 18%, var(--surface-high));
+            --on-primary-container: var(--on-surface);
+            --accent-refresh: var(--c-neutral);
+            --accent-flow-solar: var(--c-neutral);
+            --accent-flow-grid: var(--c-neutral);
+            --accent-flow-load: var(--c-neutral);
+            --accent-flow-bat: var(--c-neutral);
+            --accent-sun-day: var(--c-neutral);
+            --accent-sun-night: var(--c-neutral);
+            --accent-stat-a: var(--c-neutral);
+            --accent-stat-b: var(--c-neutral);
+            --accent-stat-c: var(--c-neutral);
+            --bolt-color: #f59e0b;
+            --card-border-accent: var(--border-neutral);
+        }
+        [data-theme="kyotomatcha"][data-palette="fruitsalad"],
+        [data-theme="amalficoast"][data-palette="fruitsalad"],
+        [data-theme="bauhaus"][data-palette="fruitsalad"],
+        [data-theme="nordicfrost"][data-palette="fruitsalad"] {
+            --bolt-color: #d97706;
+        }
+
+        [data-palette="fruitsalad"] {
+            --primary: var(--c1);
+            --secondary: var(--c2);
+            --tertiary: var(--c3);
+            --primary-container: color-mix(in srgb, var(--c2) 20%, var(--surface-high));
+            --on-primary-container: var(--on-surface);
+            --accent-refresh: var(--c2);
+            --accent-flow-solar: var(--c3);
+            --accent-flow-grid: var(--c1);
+            --accent-flow-load: var(--c2);
+            --accent-flow-bat: var(--c3);
+            --accent-sun-day: var(--c3);
+            --accent-sun-night: var(--c2);
+            --accent-stat-a: var(--c1);
+            --accent-stat-b: var(--c2);
+            --accent-stat-c: var(--c3);
+            --card-border-accent: color-mix(in srgb, var(--c2) 22%, var(--border-neutral));
+        }
+
+        [data-palette="neutral"] {
+            --primary: var(--c-neutral);
+            --secondary: var(--c-neutral);
+            --tertiary: var(--c-neutral);
+            --primary-container: color-mix(in srgb, var(--c-neutral) 18%, var(--surface-high));
+            --on-primary-container: var(--on-surface);
+            --accent-refresh: var(--c-neutral);
+            --accent-flow-solar: var(--c-neutral);
+            --accent-flow-grid: var(--c-neutral);
+            --accent-flow-load: var(--c-neutral);
+            --accent-flow-bat: var(--c-neutral);
+            --accent-sun-day: var(--c-neutral);
+            --accent-sun-night: var(--c-neutral);
+            --accent-stat-a: var(--c-neutral);
+            --accent-stat-b: var(--c-neutral);
+            --accent-stat-c: var(--c-neutral);
+            --card-border-accent: var(--border-neutral);
+        }
+
+        /* =========================================================================
+           3. BASE LAYOUT (Zero-Scroll 100vh Split Dashboard + Off-Screen Controls)
+           ========================================================================= */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background: var(--bg);
+            color: var(--on-surface);
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .tabular { font-variant-numeric: tabular-nums; }
+
+        .dash-grid {
+            width: 100%;
+            height: 100vh;
+            min-height: 600px;
+            padding: clamp(8px, 0.9vw, 14px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 2.15fr 1fr;
+            gap: clamp(8px, 0.9vw, 14px);
+            --icon-size: clamp(38px, 4.5vh, 58px);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--card-border-accent, var(--border-neutral));
+            border-radius: 20px;
+            contain: layout paint;
+            overflow: hidden;
+        }
+
+        /* --- TOP LEFT: BATTERY TANK + POWER FLOW --- */
+        .flow-card {
+            grid-column: 1;
+            grid-row: 1;
+            display: flex;
+            align-items: stretch;
+            padding: clamp(10px, 1.1vw, 16px);
+            gap: clamp(10px, 1.1vw, 16px);
+            min-height: 0;
+        }
+
+        .bat-tank-wrap {
+            position: relative;
+            width: clamp(160px, 16vw, 260px);
+            flex-shrink: 0;
+            border-radius: 16px;
+            background: var(--tank-bg);
+            border: var(--border);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #batCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .bat-badge {
+            position: relative;
+            z-index: 2;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            max-width: 92%;
+        }
+        .bat-pct {
+            font-size: clamp(1.35rem, 1.85vw, 2.25rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--on-surface);
+        }
+        .bat-kwh {
+            font-size: clamp(0.76rem, 0.88vw, 1.02rem);
+            font-weight: 500;
+            color: var(--on-surface-variant);
+        }
+        .bat-eta {
+            font-size: clamp(0.70rem, 0.78vw, 0.90rem);
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .flow-stage {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            min-height: 0;
+        }
+        .flow-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+        }
+        .flow-path {
+            fill: none;
+            stroke: var(--track-muted);
+            stroke-width: 2.2;
+            stroke-dasharray: 5 6;
+            stroke-linecap: round;
+        }
+        .flow-path.active {
+            stroke: var(--primary);
+            stroke-width: 2.8;
+            stroke-dasharray: 7 7;
+            animation: flowDashFwd 1.15s linear infinite;
+        }
+        .flow-path.active.rev {
+            animation: flowDashRev 1.15s linear infinite;
+        }
+        #pathSolar.active { stroke: var(--accent-flow-solar); }
+        #pathGrid.active  { stroke: var(--accent-flow-grid); }
+        #pathLoad.active  { stroke: var(--accent-flow-load); }
+        #pathBat.active   { stroke: var(--accent-flow-bat); }
+
+        @keyframes flowDashFwd {
+            from { stroke-dashoffset: 28; }
+            to   { stroke-dashoffset: 0; }
+        }
+        @keyframes flowDashRev {
+            from { stroke-dashoffset: 0; }
+            to   { stroke-dashoffset: 28; }
+        }
+
+        .flow-node {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-align: center;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+        #nodeSolar    { left: 50%; top: 14%; }
+        #nodeInverter { left: 50%; top: 50%; }
+        #nodeGrid     { left: 23%; top: 84%; }
+        #nodeLoad     { left: 77%; top: 84%; }
+
+        .node-icon {
+            width: calc(var(--icon-size) * 1.2);
+            height: calc(var(--icon-size) * 1.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        .node-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .node-icon svg g path,
+        .stat-icon svg g path {
+            fill: var(--bolt-color, #facc15);
+        }
+        [data-palette="fruitsalad"] #nodeSolar .node-icon { color: var(--accent-flow-solar); }
+        [data-palette="fruitsalad"] #nodeInverter .node-icon { color: var(--primary); }
+        [data-palette="fruitsalad"] #nodeGrid .node-icon  { color: var(--accent-flow-grid); }
+        [data-palette="fruitsalad"] #nodeLoad .node-icon  { color: var(--accent-flow-load); }
+        .node-val {
+            font-size: clamp(1.32rem, 1.62vw, 1.98rem);
+            font-weight: 700;
+            color: var(--on-surface);
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        /* --- BOTTOM LEFT STACK: REFRESH BUTTON + SUNRISE/MOONRISE --- */
+        .left-bottom-stack {
+            grid-column: 1;
+            grid-row: 2;
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: clamp(8px, 0.9vw, 14px);
+            min-height: 0;
+        }
+
+        /* FULL-CHIP REFRESH BUTTON WITH CRISP BORDER COUNTDOWN (No Glow) */
+        .refresh-btn-chip {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            border-radius: 22px;
+            background: var(--surface);
+            border: none;
+            color: var(--on-surface);
+            padding: clamp(8px, 1vh, 14px) clamp(18px, 1.7vw, 26px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+            overflow: hidden;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .refresh-btn-chip:hover {
+            background: var(--surface-high);
+        }
+        .refresh-btn-chip:active {
+            transform: scale(0.992);
+        }
+        .refresh-border-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+            display: block;
+        }
+        .refresh-border-track {
+            fill: none;
+            stroke: var(--track-muted);
+            stroke-width: 6;
+        }
+        .refresh-border-prog {
+            fill: none;
+            stroke: var(--accent-refresh);
+            stroke-width: 6;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.85s linear;
+        }
+        .refresh-left {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 1vw, 16px);
+            min-width: 0;
+        }
+        .refresh-icon-wrap {
+            width: clamp(42px, 4.4vh, 56px);
+            height: clamp(42px, 4.4vh, 56px);
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--accent-refresh) 14%, var(--surface-high));
+            border: 1.5px solid color-mix(in srgb, var(--accent-refresh) 50%, transparent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--accent-refresh);
+        }
+        .refresh-icon-wrap svg {
+            width: 56%;
+            height: 56%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .refresh-btn-chip.spinning .refresh-icon-wrap svg {
+            animation: spin360 0.8s linear infinite;
+        }
+        @keyframes spin360 {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+        .refresh-title-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .refresh-main-lbl {
+            font-size: clamp(1.1rem, 1.35vw, 1.65rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--on-surface);
+        }
+        .refresh-quota {
+            font-size: clamp(0.78rem, 0.86vw, 1.02rem);
+            font-weight: 500;
+            color: var(--on-surface-variant);
+        }
+        .refresh-right {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+            text-align: right;
+            min-width: 0;
+        }
+        .refresh-bne {
+            font-size: clamp(1.12rem, 1.38vw, 1.68rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--on-surface);
+            white-space: nowrap;
+        }
+        .refresh-times {
+            font-size: clamp(0.84rem, 0.96vw, 1.16rem);
+            font-weight: 600;
+            color: var(--on-surface-variant);
+            white-space: nowrap;
+        }
+
+        /* FULL-WIDTH SUNRISE / SUNSET & MOONRISE / MOONSET CARD */
+        .sun-card {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            padding: clamp(4px, 0.5vh, 8px) clamp(14px, 1.5vw, 22px);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: clamp(8px, 1vw, 16px);
+        }
+        .sun-side {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+        .sun-side.right { text-align: right; }
+        .sun-lbl {
+            font-size: clamp(0.76rem, 0.86vw, 1.04rem);
+            font-weight: 500;
+            color: var(--on-surface-variant);
+        }
+        .sun-val {
+            font-size: clamp(1.05rem, 1.28vw, 1.58rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--on-surface);
+        }
+        .sun-arc-wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sun-arc-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            display: block;
+        }
+        .sun-flow-path {
+            fill: none;
+            stroke-width: 3.4;
+            stroke-dasharray: 7 11;
+            stroke-linecap: round;
+            opacity: 0.92;
+            animation: sunFlowFwd 1.35s linear infinite;
+        }
+        .sun-flow-path.rev {
+            animation: sunFlowRev 1.35s linear infinite;
+        }
+        @keyframes sunFlowFwd {
+            from { stroke-dashoffset: 36; }
+            to   { stroke-dashoffset: 0; }
+        }
+        @keyframes sunFlowRev {
+            from { stroke-dashoffset: 0; }
+            to   { stroke-dashoffset: 36; }
+        }
+        .sun-rem {
+            position: absolute;
+            bottom: clamp(4px, 0.7vh, 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(0.82rem, 0.92vw, 1.14rem);
+            font-weight: 600;
+            color: var(--on-surface);
+            white-space: nowrap;
+            text-shadow: var(--sun-text-shadow);
+            pointer-events: none;
+        }
+
+        /* --- TOP RIGHT: POWER PROFILE GRAPH --- */
+        .chart-card {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            flex-direction: column;
+            padding: clamp(10px, 1vw, 15px);
+            gap: 8px;
+            min-height: 0;
+        }
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .chart-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .seg-group {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface-high);
+            border: var(--border);
+            border-radius: 999px;
+            padding: 2px;
+        }
+        .seg-btn {
+            height: 26px;
+            padding: 0 11px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: var(--on-surface-variant);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .seg-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        [data-theme="bioluminescence"] .seg-btn.active,
+        [data-theme="cybersavanna"] .seg-btn.active {
+            color: #0b1114;
+        }
+        .nav-icon-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: var(--border);
+            background: var(--surface-high);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .date-input {
+            height: 28px;
+            padding: 0 10px;
+            border-radius: 999px;
+            background: var(--surface-high);
+            border: var(--border);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color-scheme: var(--color-scheme);
+            outline: none;
+            cursor: pointer;
+        }
+        .today-btn {
+            height: 28px;
+            padding: 0 10px;
+            border-radius: 999px;
+            background: var(--primary-container);
+            border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+            color: var(--on-primary-container);
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+        }
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-pill {
+            height: 26px;
+            padding: 0 9px;
+            border-radius: 999px;
+            background: var(--surface-high);
+            border: var(--border);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: opacity 0.15s ease;
+        }
+        .legend-pill.off { opacity: 0.35; }
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .chart-canvas-wrap {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+        }
+        #powerChart {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .chart-empty {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+            color: var(--on-surface-variant);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+        .chart-tooltip {
+            position: absolute;
+            display: none;
+            z-index: 10;
+            min-width: 168px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+            pointer-events: none;
+            font-size: 0.78rem;
+        }
+        .tt-head {
+            font-weight: 700;
+            color: var(--on-surface);
+            margin-bottom: 5px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-neutral);
+        }
+        .tt-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 1.5px 0;
+            color: var(--on-surface);
+        }
+
+        /* --- BOTTOM RIGHT: 2x4 COMPACT STATS GRID --- */
+        .stats-grid {
+            grid-column: 2;
+            grid-row: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(4, 1fr);
+            gap: clamp(6px, 0.65vw, 10px);
+            min-height: 0;
+        }
+        .stat-chip {
+            padding: clamp(3px, 0.4vh, 7px) clamp(10px, 1vw, 16px);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-height: 0;
+        }
+        .stat-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+            gap: 1px;
+        }
+        .stat-val-row {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        .stat-val {
+            font-size: clamp(1rem, 1.25vw, 1.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--on-surface);
+        }
+        .stat-unit {
+            font-size: clamp(0.70rem, 0.78vw, 0.88rem);
+            font-weight: 500;
+            color: var(--on-surface-variant);
+        }
+        .stat-lbl {
+            font-size: clamp(0.68rem, 0.76vw, 0.88rem);
+            font-weight: 500;
+            color: var(--on-surface-variant);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .free-bar {
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--track-muted);
+            margin-top: 3px;
+            overflow: hidden;
+        }
+        .free-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: var(--accent-stat-b);
+            transition: width 0.35s ease;
+        }
+        .stat-icon {
+            width: var(--icon-size);
+            height: var(--icon-size);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        [data-palette="fruitsalad"] .stat-chip[data-cat="solar"] .stat-icon { color: var(--accent-flow-solar); }
+        [data-palette="fruitsalad"] .stat-chip[data-cat="load"] .stat-icon  { color: var(--accent-flow-load); }
+        [data-palette="fruitsalad"] .stat-chip[data-cat="grid"] .stat-icon  { color: var(--accent-flow-grid); }
+        [data-palette="fruitsalad"] .stat-chip[data-cat="bat"] .stat-icon   { color: var(--accent-flow-bat); }
+        [data-palette="fruitsalad"] .stat-chip[data-cat="free"] .stat-icon  { color: var(--accent-stat-b); }
+        .stat-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* =========================================================================
+           4. OFF-SCREEN BELOW-FOLD DIVIDER, THEMES, PALETTES & API BAR
+           ========================================================================= */
+        .below-fold-divider {
+            width: 100%;
+            height: 1px;
+            background: var(--border-neutral);
+            margin: 6px 0 0;
+        }
+        .settings-panel {
+            width: 100%;
+            padding: 18px clamp(14px, 1.5vw, 24px) 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: var(--bg);
+        }
+        .settings-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .settings-group-lbl {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .theme-btn, .palette-btn {
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--chip-tint, var(--primary)) 7%, var(--surface-high));
+            border: 1px solid color-mix(in srgb, var(--chip-tint, var(--primary)) 18%, var(--border-neutral));
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+        .theme-btn:hover, .palette-btn:hover {
+            background: color-mix(in srgb, var(--chip-tint, var(--primary)) 13%, var(--surface-high));
+            border-color: color-mix(in srgb, var(--chip-tint, var(--primary)) 42%, var(--border-neutral));
+        }
+        .theme-btn:active, .palette-btn:active { transform: scale(0.985); }
+        .theme-btn.active, .palette-btn.active {
+            background: color-mix(in srgb, var(--primary) 16%, var(--surface-high));
+            border: 1.5px solid var(--primary);
+            color: var(--on-surface);
+            font-weight: 700;
+        }
+        .swatch-trio {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 7px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--chip-tint, var(--primary)) 6%, var(--surface));
+            border: 1px solid var(--border-neutral);
+            flex-shrink: 0;
+        }
+        .swatch-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .api-footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-neutral);
+        }
+        .api-status-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.86rem;
+            color: var(--on-surface-variant);
+        }
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ef4444;
+        }
+        .status-dot.ok   { background: #22c55e; }
+        .status-dot.sync { background: #f59e0b; }
+
+        .btn-pill {
+            height: 38px;
+            padding: 0 18px;
+            border-radius: 999px;
+            background: var(--surface-high);
+            border: var(--border);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-pill:hover {
+            border-color: var(--primary);
+        }
+        .btn-pill.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        [data-theme="bioluminescence"] .btn-pill.primary,
+        [data-theme="cybersavanna"] .btn-pill.primary {
+            color: #0b1114;
+        }
+
+        /* =========================================================================
+           5. API SETTINGS MODAL
+           ========================================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.68);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            width: 100%;
+            max-width: 560px;
+            background: var(--surface);
+            border: 1px solid var(--border-neutral);
+            border-radius: 22px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--on-surface);
+        }
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: var(--border);
+            background: var(--surface-high);
+            color: var(--on-surface);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+        }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-field.full { grid-column: 1 / -1; }
+        .form-field label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--on-surface-variant);
+        }
+        .form-field input, .form-field select {
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 11px;
+            background: var(--surface-high);
+            border: var(--border);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .form-field input:focus, .form-field select:focus {
+            border-color: var(--primary);
+        }
+        .diag-log {
+            background: var(--tank-bg);
+            border: var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+            max-height: 92px;
+            overflow-y: auto;
+            line-height: 1.45;
+        }
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================================================
+           6. RESPONSIVE FALLBACK FOR SMALL / PORTRAIT SCREENS
+           ========================================================================= */
+        @media (max-width: 960px) {
+            .dash-grid {
+                height: auto;
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .flow-card, .left-bottom-stack, .chart-card, .stats-grid {
+                grid-column: 1;
+                grid-row: auto;
+            }
+            .flow-card { min-height: 380px; }
+            .chart-card { min-height: 340px; }
+            .left-bottom-stack { min-height: 185px; }
+            .stats-grid { min-height: 260px; }
+            .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .palette-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- =========================================================================
+         MAIN 100VH ZERO-SCROLL SPLIT DASHBOARD
+         ========================================================================= -->
+    <main class="dash-grid">
+        <!-- TOP LEFT: VERTICAL 60FPS MATRIX BATTERY + POWER FLOW -->
+        <section class="card flow-card">
+            <div class="bat-tank-wrap" id="batTankWrap">
+                <canvas id="batCanvas"></canvas>
+                <div class="bat-badge">
+                    <span class="bat-pct tabular" id="batSocText">--%</span>
+                    <span class="bat-kwh tabular" id="batKwhText">-- kWh</span>
+                    <span class="bat-eta tabular" id="batEtaText">Standby</span>
+                </div>
+            </div>
+
+            <div class="flow-stage" id="flowStage">
+                <svg class="flow-svg" id="flowSvg">
+                    <path id="pathSolar" class="flow-path" d=""></path>
+                    <path id="pathBat"   class="flow-path" d=""></path>
+                    <path id="pathGrid"  class="flow-path" d=""></path>
+                    <path id="pathLoad"  class="flow-path" d=""></path>
+                </svg>
+
+                <div class="flow-node" id="nodeSolar">
+                    <div class="node-icon">
+                        <svg viewBox="0 0 64 64">
+                            <polygon points="8,45 18,19 46,19 56,45"></polygon>
+                            <line x1="22" y1="19" x2="18" y2="45"></line>
+                            <line x1="42" y1="19" x2="46" y2="45"></line>
+                            <line x1="32" y1="45" x2="32" y2="55"></line>
+                            <line x1="21" y1="55" x2="43" y2="55"></line>
+                            <circle cx="32" cy="10" r="3.5"></circle>
+                            <g transform="translate(32 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
+                    </div>
+                    <span class="node-lbl">Solar</span>
+                    <span class="node-val tabular" id="solarVal">-- W</span>
+                </div>
+
+                <div class="flow-node" id="nodeInverter">
+                    <div class="node-icon">
+                        <svg viewBox="0 0 64 64">
+                            <rect x="14" y="8" width="36" height="48" rx="6"></rect>
+                            <line x1="22" y1="17" x2="42" y2="17"></line>
+                            <g transform="translate(32 36)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
+                    </div>
+                    <span class="node-lbl">Inverter</span>
+                </div>
+
+                <div class="flow-node" id="nodeGrid">
+                    <div class="node-icon">
+                        <svg viewBox="0 0 64 64">
+                            <path d="M32 8 L17 55"></path>
+                            <path d="M32 8 L47 55"></path>
+                            <line x1="16" y1="20" x2="48" y2="20"></line>
+                            <line x1="12" y1="30" x2="52" y2="30"></line>
+                            <line x1="13" y1="55" x2="51" y2="55"></line>
+                            <g transform="translate(32 43)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
+                    </div>
+                    <span class="node-lbl">Grid</span>
+                    <span class="node-val tabular" id="gridVal">-- W</span>
+                </div>
+
+                <div class="flow-node" id="nodeLoad">
+                    <div class="node-icon">
+                        <svg viewBox="0 0 64 64">
+                            <path d="M10 30 L32 11 L54 30"></path>
+                            <path d="M17 28 V54 H47 V28"></path>
+                            <g transform="translate(32 41)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
+                    </div>
+                    <span class="node-lbl">Consumption</span>
+                    <span class="node-val tabular" id="loadVal">-- W</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOP RIGHT: 24-HOUR POWER PROFILE GRAPH -->
+        <section class="card chart-card">
+            <div class="chart-header">
+                <div class="chart-controls">
+                    <div class="seg-group">
+                        <button type="button" class="seg-btn active" data-mode="day">Day</button>
+                        <button type="button" class="seg-btn" data-mode="week">Week</button>
+                        <button type="button" class="seg-btn" data-mode="month">Month</button>
+                    </div>
+                    <button type="button" class="nav-icon-btn" id="datePrevBtn" aria-label="Previous">&#8249;</button>
+                    <input type="date" class="date-input" id="chartDateInput">
+                    <button type="button" class="nav-icon-btn" id="dateNextBtn" aria-label="Next">&#8250;</button>
+                    <button type="button" class="today-btn" id="todayBtn">Today</button>
+                </div>
+
+                <div class="legend-row" id="legendRow">
+                    <button type="button" class="legend-pill" data-series="solar"><span class="legend-dot" style="background:#38bdf8"></span>Solar</button>
+                    <button type="button" class="legend-pill" data-series="feed"><span class="legend-dot" style="background:#a855f7"></span>Feed-In</button>
+                    <button type="button" class="legend-pill" data-series="load"><span class="legend-dot" style="background:#f472b6"></span>Load</button>
+                    <button type="button" class="legend-pill" data-series="batChg"><span class="legend-dot" style="background:#22c55e"></span>Bat Chg</button>
+                    <button type="button" class="legend-pill" data-series="batDis"><span class="legend-dot" style="background:#facc15"></span>Bat Dis</button>
+                    <button type="button" class="legend-pill" data-series="free"><span class="legend-dot" style="background:#e2e8f0"></span>Free 11am–3pm</button>
+                    <button type="button" class="legend-pill" data-series="paid"><span class="legend-dot" style="background:#fb923c"></span>Paid Grid</button>
+                </div>
+            </div>
+
+            <div class="chart-canvas-wrap" id="chartWrap">
+                <canvas id="powerChart"></canvas>
+                <div class="chart-empty" id="chartEmpty">Connect Solarman API below to view live 24-hour power profile</div>
+                <div class="chart-tooltip" id="chartTooltip"></div>
+            </div>
+        </section>
+
+        <!-- BOTTOM LEFT: FULL-CHIP REFRESH BUTTON + FULL-WIDTH SUNRISE/MOONRISE -->
+        <section class="left-bottom-stack">
+            <button type="button" class="refresh-btn-chip" id="refreshBtn" title="Click to refresh Solarman data now">
+                <svg class="refresh-border-svg" id="refreshBorderSvg">
+                    <rect id="refreshBorderTrack" class="refresh-border-track"></rect>
+                    <rect id="refreshBorderProg"  class="refresh-border-prog"></rect>
+                </svg>
+                <div class="refresh-left">
+                    <div class="refresh-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                            <polyline points="21 3 21 9 15 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="refresh-title-col">
+                        <span class="refresh-main-lbl">Refresh</span>
+                        <span class="refresh-quota tabular" id="quotaText">0/200000</span>
+                    </div>
+                </div>
+                <div class="refresh-right">
+                    <span class="refresh-bne tabular" id="bneClockText">BNE --:--</span>
+                    <span class="refresh-times tabular" id="refreshTimesText">Current: --:-- | New: --:--</span>
+                </div>
+            </button>
+
+            <div class="card sun-card">
+                <div class="sun-side">
+                    <span class="sun-lbl" id="arcStartLbl">Sunrise</span>
+                    <span class="sun-val tabular" id="sunriseVal">04:49</span>
+                </div>
+                <div class="sun-arc-wrap" id="sunArcWrap">
+                    <svg class="sun-arc-svg" id="sunArcSvg">
+                        <defs>
+                            <clipPath id="sunElapsedClip">
+                                <rect id="sunClipRect" x="0" y="0" width="0" height="120"></rect>
+                            </clipPath>
+                            <clipPath id="sunRemainClip">
+                                <rect id="sunRemClipRect" x="0" y="0" width="0" height="120"></rect>
+                            </clipPath>
+                        </defs>
+                        <path id="sunArcTrack" fill="none" stroke="var(--track-muted)" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" clip-path="url(#sunRemainClip)"></path>
+                        <path id="sunArcFlow"  class="sun-flow-path" stroke="var(--accent-sun-day)" clip-path="url(#sunElapsedClip)"></path>
+                        <g id="celestialBody" transform="translate(0, 0)">
+                            <circle id="sunHaloOuter" cx="0" cy="0" r="18" fill="none" stroke="var(--accent-sun-day)" stroke-width="1.6" opacity="0.25"></circle>
+                            <circle id="sunHaloInner" cx="0" cy="0" r="14" fill="none" stroke="var(--accent-sun-day)" stroke-width="2" opacity="0.45"></circle>
+                            <g id="sunRays" stroke="var(--accent-sun-day)" stroke-width="2.1" stroke-linecap="round">
+                                <line x1="0" y1="-15" x2="0" y2="-19"></line>
+                                <line x1="0" y1="15" x2="0" y2="19"></line>
+                                <line x1="-15" y1="0" x2="-19" y2="0"></line>
+                                <line x1="15" y1="0" x2="19" y2="0"></line>
+                                <line x1="-10.6" y1="-10.6" x2="-13.4" y2="-13.4"></line>
+                                <line x1="10.6" y1="-10.6" x2="13.4" y2="-13.4"></line>
+                                <line x1="-10.6" y1="10.6" x2="-13.4" y2="13.4"></line>
+                                <line x1="10.6" y1="10.6" x2="13.4" y2="13.4"></line>
+                            </g>
+                            <circle id="sunDot" cx="0" cy="0" r="10.5" fill="#fef08a" stroke="var(--accent-sun-day)" stroke-width="2.6"></circle>
+                            <path id="moonCrescent" d="M3 -7.5 A7.5 7.5 0 1 0 3 7.5 A5.8 5.8 0 1 1 3 -7.5 Z" fill="var(--surface)" stroke="none" style="display:none;"></path>
+                        </g>
+                    </svg>
+                    <span class="sun-rem tabular" id="sunRemText">--h --m left</span>
+                </div>
+                <div class="sun-side right">
+                    <span class="sun-lbl" id="arcEndLbl">Sunset</span>
+                    <span class="sun-val tabular" id="sunsetVal">18:41</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM RIGHT: 2x4 STATS GRID (Free Window Chips at Top) -->
+        <section class="stats-grid">
+            <div class="card stat-chip" data-cat="free">
+                <div class="stat-text">
+                    <div class="stat-val-row"><span class="stat-val tabular" id="freeToday">0.00</span><span class="stat-unit">kWh</span></div>
+                    <span class="stat-lbl">Free 11am–3pm</span>
+                </div>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 64 64">
+                        <line x1="26" y1="7" x2="38" y2="7"></line>
+                        <line x1="32" y1="7" x2="32" y2="12"></line>
+                        <circle cx="32" cy="34" r="21"></circle>
+                        <line x1="32" y1="13" x2="32" y2="17"></line>
+                        <line x1="32" y1="51" x2="32" y2="55"></line>
+                        <line x1="11" y1="34" x2="15" y2="34"></line>
+                        <line x1="49" y1="34" x2="53" y2="34"></line>
+                        <g transform="translate(32 34)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card stat-chip" data-cat="free">
+                <div class="stat-text" style="width:100%">
+                    <div class="stat-val-row"><span class="stat-val tabular" id="freeMonth">0.00</span><span class="stat-unit">/ 744</span></div>
+                    <span class="stat-lbl">Free Window Monthly Usage</span>
+                    <div class="free-bar"><div class="free-fill" id="freeMonthFill"></div></div>
+                </div>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 64 64">
+                        <rect x="11" y="15" width="42" height="39" rx="5"></rect>
+                        <line x1="22" y1="9" x2="22" y2="19"></line>
+                        <line x1="42" y1="9" x2="42" y2="19"></line>
+                        <line x1="11" y1="26" x2="53" y2="26"></line>
+                        <g transform="translate(32 40)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card stat-chip" data-cat="solar">
+                <div class="stat-text">
+                    <div class="stat-val-row"><span class="stat-val tabular" id="dProd">0.00</span><span class="stat-unit">kWh</span></div>
+                    <span class="stat-lbl">Daily Production</span>
+                </div>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 64 64">
+                        <polygon points="8,45 18,19 46,19 56,45"></polygon>
+                        <line x1="22" y1="19" x2="18" y2="45"></line>
+                        <line x1="42" y1="19" x2="46" y2="45"></line>
+                        <line x1="32" y1="45" x2="32" y2="55"></line>
+                        <line x1="21" y1="55" x2="43" y2="55"></line>
+                        <circle cx="32" cy="10" r="3.5"></circle>
+                        <g transform="translate(32 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card stat-chip" data-cat="load">
+                <div class="stat-text">
+                    <div class="stat-val-row"><span class="stat-val tabular" id="dCons">0.00</span><span class="stat-unit">kWh</span></div>
+                    <span class="stat-lbl">Daily Consumption</span>
+                </div>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 64 64">
+                        <path d="M10 30 L32 11 L54 30"></path>
+                        <path d="M17 28 V54 H47 V28"></path>
+                        <g transform="translate(32 41)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card stat-chip" data-cat="bat">
+                <div class="stat-text">
+                    <div class="stat-val-row"><span class="stat-val tabular" id="dDis">0.00</span><span class="stat-unit">kWh</span></div>
+                    <span class="stat-lbl">Daily Discharging</span>
+                </div>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 64 64">
+                        <rect x="10" y="16" width="38" height="32" rx="5"></rect>
+                        <line x1="52" y1="26" x2="52" y2="38"></line>
+                        <path d="M19 26 V38 M15 34 L19 38 L23 34"></path>
+                        <g transform="translate(35 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card stat-chip" data-cat="bat">
+                <div class="stat-text">
+                    <div class="stat-val-row"><span class="stat-val tabular" id="dChg">0.00</span><span class="stat-unit">kWh</span></div>
+                    <span class="stat-lbl">Daily Charging</span>
+                </div>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 64 64">
+                        <rect x="10" y="16" width="38" height="32" rx="5"></rect>
+                        <line x1="52" y1="26" x2="52" y2="38"></line>
+                        <path d="M19 38 V26 M15 30 L19 26 L23 30"></path>
+                        <g transform="translate(35 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card stat-chip" data-cat="grid">
+                <div class="stat-text">
+                    <div class="stat-val-row"><span class="stat-val tabular" id="dBuy">0.00</span><span class="stat-unit">kWh</span></div>
+                    <span class="stat-lbl">Daily Purchase</span>
+                </div>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="25" cy="51" r="4"></circle>
+                        <circle cx="45" cy="51" r="4"></circle>
+                        <path d="M7 13 H15 L21 43 H49 L55 18 H17"></path>
+                        <g transform="translate(36 30.5)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card stat-chip" data-cat="grid">
+                <div class="stat-text">
+                    <div class="stat-val-row"><span class="stat-val tabular" id="dFeed">0.00</span><span class="stat-unit">kWh</span></div>
+                    <span class="stat-lbl">Daily Feed-In</span>
+                </div>
+                <div class="stat-icon">
+                    <svg viewBox="0 0 64 64">
+                        <path d="M32 8 L17 55"></path>
+                        <path d="M32 8 L47 55"></path>
+                        <line x1="16" y1="20" x2="48" y2="20"></line>
+                        <line x1="12" y1="30" x2="52" y2="30"></line>
+                        <line x1="13" y1="55" x2="51" y2="55"></line>
+                        <g transform="translate(32 43)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================================
+         BELOW-THE-FOLD DIVIDER, 8 THEMES, 3 PALETTES & API BAR
+         ========================================================================= -->
+    <div class="below-fold-divider"></div>
+    <footer class="settings-panel">
+        <div class="settings-group">
+            <span class="settings-group-lbl">Themes</span>
+            <div class="theme-grid">
+                <button type="button" class="theme-btn" data-theme="tokyonight" style="--chip-tint:#4da6ff">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#4da6ff"></span><span class="swatch-dot" style="background:#ff4da6"></span><span class="swatch-dot" style="background:#2ef5c8"></span></span>
+                    <span>Tokyo Night</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="dracula" style="--chip-tint:#ff385c">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#ff385c"></span><span class="swatch-dot" style="background:#c06bff"></span><span class="swatch-dot" style="background:#ff944d"></span></span>
+                    <span>Dracula</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="bioluminescence" style="--chip-tint:#1ef2c8">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#1ef2c8"></span><span class="swatch-dot" style="background:#5c8dff"></span><span class="swatch-dot" style="background:#ff7766"></span></span>
+                    <span>Bioluminescence</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="cybersavanna" style="--chip-tint:#ffb829">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#ffb829"></span><span class="swatch-dot" style="background:#ff5e3a"></span><span class="swatch-dot" style="background:#34e09e"></span></span>
+                    <span>Cyber Savanna</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="kyotomatcha" style="--chip-tint:#148546">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#148546"></span><span class="swatch-dot" style="background:#db325c"></span><span class="swatch-dot" style="background:#c97704"></span></span>
+                    <span>Kyoto Matcha</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="amalficoast" style="--chip-tint:#0066db">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#0066db"></span><span class="swatch-dot" style="background:#d97d00"></span><span class="swatch-dot" style="background:#dc2e5c"></span></span>
+                    <span>Amalfi Coast</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="bauhaus" style="--chip-tint:#dc261e">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#dc261e"></span><span class="swatch-dot" style="background:#1450cc"></span><span class="swatch-dot" style="background:#c98600"></span></span>
+                    <span>Bauhaus Paper</span>
+                </button>
+                <button type="button" class="theme-btn" data-theme="nordicfrost" style="--chip-tint:#007c94">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#007c94"></span><span class="swatch-dot" style="background:#6e3df5"></span><span class="swatch-dot" style="background:#0e8a5e"></span></span>
+                    <span>Nordic Frost</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <span class="settings-group-lbl">Palette Style</span>
+            <div class="palette-grid">
+                <button type="button" class="palette-btn" data-palette="vibrant">
+                    <span class="swatch-dot" style="background:var(--c1)"></span>
+                    <span>Vibrant</span>
+                </button>
+                <button type="button" class="palette-btn" data-palette="fruitsalad">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:var(--c1)"></span><span class="swatch-dot" style="background:var(--c2)"></span><span class="swatch-dot" style="background:var(--c3)"></span></span>
+                    <span>Fruit Salad</span>
+                </button>
+                <button type="button" class="palette-btn" data-palette="neutral">
+                    <span class="swatch-dot" style="background:var(--c-neutral)"></span>
+                    <span>Neutral</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="api-footer-row">
+            <div class="api-status-wrap">
+                <span class="status-dot" id="apiStatusDot"></span>
+                <span id="apiStatusText">Not connected</span>
+            </div>
+            <button type="button" class="btn-pill" id="openSettingsBtn">API Settings</button>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         SOLARMAN CLOUD API SETTINGS MODAL
+         ========================================================================= -->
+    <div class="modal-backdrop" id="settingsModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <span class="modal-title">Solarman Cloud API Settings</span>
+                <button type="button" class="modal-close" id="closeSettingsBtn">&times;</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="cfgAppId">App ID</label>
+                    <input type="text" id="cfgAppId" placeholder="Solarman App ID">
+                </div>
+                <div class="form-field">
+                    <label for="cfgAppSecret">App Secret</label>
+                    <input type="password" id="cfgAppSecret" placeholder="Solarman App Secret">
+                </div>
+                <div class="form-field">
+                    <label for="cfgEmail">Account Email</label>
+                    <input type="email" id="cfgEmail" placeholder="you@example.com">
+                </div>
+                <div class="form-field">
+                    <label for="cfgPassword">Password (auto SHA-256 hashed)</label>
+                    <input type="password" id="cfgPassword" placeholder="Solarman password">
+                </div>
+                <div class="form-field full">
+                    <label for="cfgProxy">CORS Proxy URL Prefix (Cloudflare Worker)</label>
+                    <input type="text" id="cfgProxy" placeholder="https://your-worker.workers.dev/?url=">
+                </div>
+            </div>
+            <div class="diag-log" id="diagLog">Diagnostic log ready.</div>
+            <div class="modal-actions">
+                <button type="button" class="btn-pill" id="clearCfgBtn">Clear Settings</button>
+                <button type="button" class="btn-pill" id="saveCfgBtn">Save Settings</button>
+                <button type="button" class="btn-pill primary" id="connectBtn">Connect</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            // =====================================================================
+            // DOM HELPER, CONSTANTS & APPLICATION STATE
+            // =====================================================================
+            const $ = (id) => document.getElementById(id);
+
+            const POLL_INTERVAL_SEC = 1800; // 30 minutes
+            const LOGGER_INTERVAL_SEC = 360; // ~6 minutes Solarman logger upload interval
+            const BATTERY_CAPACITY_KWH = 30.0;
+            const RESERVE_PCT = 5;
+            const FREE_MONTHLY_LIMIT_KWH = 744;
+            const CFG_KEY = 'solarman_api_cfg_v1';
+            const TOKEN_KEY = 'solarman_api_token_v1';
+
+            const state = {
+                solarW: 0,
+                loadW: 0,
+                gridW: 0,
+                batW: 0,
+                soc: 0,
+                displayedSoc: 0,
+                hasLiveData: false,
+                isSyncing: false,
+                lastDataTsSec: 0,
+                pollRemainingSec: POLL_INTERVAL_SEC,
+                chartMode: 'day',
+                selectedDateStr: '',
+                dayPoints: [],
+                periodPoints: [],
+                visibleSeries: {
+                    solar: true,
+                    feed: true,
+                    load: true,
+                    batChg: true,
+                    batDis: true,
+                    free: true,
+                    paid: true
+                },
+                sunTimes: {
+                    riseMin: 4 * 60 + 49,
+                    setMin: 18 * 60 + 41,
+                    riseStr: '04:49',
+                    setStr: '18:41'
+                }
+            };
+
+            // =====================================================================
+            // TIME, FORMATTING, QUOTA & DIAGNOSTIC LOG HELPERS
+            // =====================================================================
+            function getBrisbaneNow() {
+                const parts = new Intl.DateTimeFormat('en-AU', {
+                    timeZone: 'Australia/Brisbane',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                }).formatToParts(new Date());
+
+                const map = {};
+                parts.forEach((p) => { map[p.type] = p.value; });
+                const year = Number(map.year);
+                const month = Number(map.month);
+                const day = Number(map.day);
+                const hours = Number(map.hour) % 24;
+                const minutes = Number(map.minute);
+                const seconds = Number(map.second);
+                const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                return { year, month, day, hours, minutes, seconds, dateStr };
+            }
+
+            function formatHHMMFromEpoch(tsSec) {
+                const fmt = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Australia/Brisbane',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                });
+                return fmt.format(new Date(tsSec * 1000));
+            }
+
+            function formatPower(watts) {
+                const absW = Math.abs(Number(watts) || 0);
+                if (absW >= 1000) return `${(absW / 1000).toFixed(2)} kW`;
+                return `${Math.round(absW)} W`;
+            }
+
+            function getQuotaKey() {
+                return `solarman_quota_${getBrisbaneNow().dateStr}`;
+            }
+
+            function bumpQuota(delta = 1) {
+                const key = getQuotaKey();
+                const next = (Number(localStorage.getItem(key)) || 0) + delta;
+                localStorage.setItem(key, String(next));
+                const el = $('quotaText');
+                if (el) el.textContent = `${next}/200000`;
+            }
+
+            function logDiag(msg) {
+                const el = $('diagLog');
+                if (!el) return;
+                const now = getBrisbaneNow();
+                const stamp = `${String(now.hours).padStart(2, '0')}:${String(now.minutes).padStart(2, '0')}`;
+                el.textContent = `[${stamp}] ${msg}\n${el.textContent}`.slice(0, 1200);
+            }
+
+            // =====================================================================
+            // THEME & PALETTE ENGINE (Cached CSS Vars for Zero Per-Frame Style Reads)
+            // =====================================================================
+            const themeCache = {
+                isLight: false,
+                primary: '#4da6ff',
+                tankEmpty: 'rgba(180, 205, 255, 0.065)',
+                chartGrid: 'rgba(180, 205, 255, 0.09)',
+                chartText: 'rgba(185, 205, 240, 0.62)',
+                sunDay: '#4da6ff',
+                sunNight: '#ff4da6'
+            };
+
+            function isLightTheme() {
+                return themeCache.isLight;
+            }
+
+            function refreshThemeCache() {
+                const cs = getComputedStyle(document.documentElement);
+                themeCache.isLight = cs.getPropertyValue('--is-light').trim() === '1';
+                themeCache.primary = cs.getPropertyValue('--primary').trim() || '#4da6ff';
+                themeCache.tankEmpty = cs.getPropertyValue('--tank-empty').trim() || 'rgba(180, 205, 255, 0.065)';
+                themeCache.chartGrid = cs.getPropertyValue('--chart-grid').trim() || 'rgba(180, 205, 255, 0.09)';
+                themeCache.chartText = cs.getPropertyValue('--chart-text').trim() || 'rgba(185, 205, 240, 0.62)';
+                themeCache.sunDay = cs.getPropertyValue('--accent-sun-day').trim() || themeCache.primary;
+                themeCache.sunNight = cs.getPropertyValue('--accent-sun-night').trim() || themeCache.primary;
+            }
+
+            function applyTheme(themeId) {
+                const valid = ['tokyonight', 'dracula', 'bioluminescence', 'cybersavanna', 'kyotomatcha', 'amalficoast', 'bauhaus', 'nordicfrost'];
+                const chosen = valid.includes(themeId) ? themeId : 'tokyonight';
+                document.documentElement.setAttribute('data-theme', chosen);
+                localStorage.setItem('solarman_m3_theme', chosen);
+                document.querySelectorAll('.theme-btn').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.theme === chosen);
+                });
+                refreshThemeCache();
+                if (typeof updateSunArc === 'function') updateSunArc(performance.now() * 0.001, true);
+                if (typeof drawPowerChart === 'function') drawPowerChart();
+            }
+
+            function applyPalette(palId) {
+                const valid = ['vibrant', 'fruitsalad', 'neutral'];
+                const chosen = valid.includes(palId) ? palId : 'vibrant';
+                document.documentElement.setAttribute('data-palette', chosen);
+                localStorage.setItem('solarman_palette_style', chosen);
+                document.querySelectorAll('.palette-btn').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.palette === chosen);
+                });
+                refreshThemeCache();
+                if (typeof updateSunArc === 'function') updateSunArc(performance.now() * 0.001, true);
+                if (typeof drawPowerChart === 'function') drawPowerChart();
+            }
+
+            document.querySelectorAll('.theme-btn').forEach((btn) => {
+                btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+            });
+            document.querySelectorAll('.palette-btn').forEach((btn) => {
+                btn.addEventListener('click', () => applyPalette(btn.dataset.palette));
+            });
+
+            // =====================================================================
+            // POWER FLOW CONNECTOR GEOMETRY & ANIMATED FLOW STATES
+            // =====================================================================
+            function layoutFlowConnectors() {
+                const stage = $('flowStage');
+                const svg = $('flowSvg');
+                if (!stage || !svg) return;
+
+                const sRect = stage.getBoundingClientRect();
+                const W = Math.max(100, sRect.width);
+                const H = Math.max(100, sRect.height);
+                svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+                const rel = (el) => {
+                    const r = el.getBoundingClientRect();
+                    return {
+                        cx: r.left - sRect.left + r.width / 2,
+                        cy: r.top - sRect.top + r.height / 2,
+                        top: r.top - sRect.top,
+                        bottom: r.bottom - sRect.top,
+                        left: r.left - sRect.left,
+                        right: r.right - sRect.left
+                    };
+                };
+
+                const solar = rel($('nodeSolar'));
+                const inv = rel($('nodeInverter'));
+                const invIcon = rel($('nodeInverter').querySelector('.node-icon'));
+                const grid = rel($('nodeGrid'));
+                const load = rel($('nodeLoad'));
+
+                // Solar -> Inverter (vertical)
+                $('pathSolar').setAttribute(
+                    'd',
+                    `M ${inv.cx.toFixed(1)} ${(solar.bottom + 6).toFixed(1)} L ${inv.cx.toFixed(1)} ${(inv.top - 6).toFixed(1)}`
+                );
+
+                // Battery (left edge) -> Inverter (horizontal)
+                $('pathBat').setAttribute(
+                    'd',
+                    `M 0 ${invIcon.cy.toFixed(1)} L ${(invIcon.left - 12).toFixed(1)} ${invIcon.cy.toFixed(1)}`
+                );
+
+                // Inverter -> Grid (curved left branch)
+                const invBotY = inv.bottom + 6;
+                const gridTopY = grid.top - 6;
+                const midGY = (invBotY + gridTopY) / 2;
+                $('pathGrid').setAttribute(
+                    'd',
+                    `M ${(inv.cx - 8).toFixed(1)} ${invBotY.toFixed(1)} C ${(inv.cx - 8).toFixed(1)} ${midGY.toFixed(1)}, ${grid.cx.toFixed(1)} ${midGY.toFixed(1)}, ${grid.cx.toFixed(1)} ${gridTopY.toFixed(1)}`
+                );
+
+                // Inverter -> Consumption (curved right branch)
+                const loadTopY = load.top - 6;
+                const midLY = (invBotY + loadTopY) / 2;
+                $('pathLoad').setAttribute(
+                    'd',
+                    `M ${(inv.cx + 8).toFixed(1)} ${invBotY.toFixed(1)} C ${(inv.cx + 8).toFixed(1)} ${midLY.toFixed(1)}, ${load.cx.toFixed(1)} ${midLY.toFixed(1)}, ${load.cx.toFixed(1)} ${loadTopY.toFixed(1)}`
+                );
+            }
+
+            function updateFlowStates() {
+                const setFlow = (id, active, rev = false) => {
+                    const el = $(id);
+                    if (!el) return;
+                    let cls = 'flow-path';
+                    if (active) cls += rev ? ' active rev' : ' active';
+                    el.setAttribute('class', cls);
+                };
+
+                // Solar -> Inverter
+                setFlow('pathSolar', state.solarW > 30, false);
+                // Battery <-> Inverter (Solarman: positive batW = charging from inverter, negative = discharging to inverter)
+                setFlow('pathBat', Math.abs(state.batW) > 30, state.batW > 30);
+                // Inverter <-> Grid (positive gridW = exporting/feed-in; negative = importing from grid)
+                setFlow('pathGrid', Math.abs(state.gridW) > 30, state.gridW < -30);
+                // Inverter -> Consumption
+                setFlow('pathLoad', state.loadW > 30, false);
+            }
+
+            // =====================================================================
+            // 60FPS DENSE MATRIX MICRO-CELL BATTERY INDICATOR
+            // =====================================================================
+            const batGeom = { W: 180, H: 400, dpr: 1, cols: 16, rows: 36, cellW: 8, cellH: 8, pitchX: 10, pitchY: 10, offX: 8, offY: 8 };
+            let matrixStreams = [];
+
+            function getBatteryRgb(soc) {
+                if (soc >= 70) return { r: 24, g: 220, b: 118 };
+                const t = Math.max(0, Math.min(1, (70 - soc) / 70));
+                const g = [24, 220, 118];
+                const a = [245, 172, 16];
+                const r = [242, 54, 82];
+                const lerp = (x, y, f) => Math.round(x + (y - x) * f);
+                if (t < 0.5) {
+                    const f = t * 2;
+                    return { r: lerp(g[0], a[0], f), g: lerp(g[1], a[1], f), b: lerp(g[2], a[2], f) };
+                }
+                const f = (t - 0.5) * 2;
+                return { r: lerp(a[0], r[0], f), g: lerp(a[1], r[1], f), b: lerp(a[2], r[2], f) };
+            }
+
+            function ensureMatrixStreams(colCount) {
+                if (matrixStreams.length === colCount) return;
+                matrixStreams = [];
+                for (let c = 0; c < colCount; c++) {
+                    matrixStreams.push({
+                        phase: Math.random() * 60,
+                        speed: 2.2 + Math.random() * 3.0,
+                        trail: 4 + Math.floor(Math.random() * 5),
+                        phase2: Math.random() * 60,
+                        speed2: 1.5 + Math.random() * 2.2
+                    });
+                }
+            }
+
+            function resizeBatCanvas() {
+                const wrap = $('batTankWrap');
+                const canvas = $('batCanvas');
+                if (!wrap || !canvas) return;
+
+                const rect = wrap.getBoundingClientRect();
+                const W = Math.max(80, Math.round(rect.width));
+                const H = Math.max(120, Math.round(rect.height));
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(W * dpr);
+                canvas.height = Math.floor(H * dpr);
+
+                const pad = 8;
+                const pitch = 10;
+                const cols = Math.max(8, Math.floor((W - pad * 2) / pitch));
+                const rows = Math.max(16, Math.floor((H - pad * 2) / pitch));
+                const pitchX = (W - pad * 2) / cols;
+                const pitchY = (H - pad * 2) / rows;
+
+                batGeom.W = W;
+                batGeom.H = H;
+                batGeom.dpr = dpr;
+                batGeom.cols = cols;
+                batGeom.rows = rows;
+                batGeom.pitchX = pitchX;
+                batGeom.pitchY = pitchY;
+                batGeom.cellW = Math.max(3, pitchX - 2.4);
+                batGeom.cellH = Math.max(3, pitchY - 2.4);
+                batGeom.offX = pad + (pitchX - batGeom.cellW) / 2;
+                batGeom.offY = pad + (pitchY - batGeom.cellH) / 2;
+
+                ensureMatrixStreams(cols);
+            }
+
+            function updateBatteryBadge() {
+                if (!state.hasLiveData) {
+                    $('batSocText').textContent = '--%';
+                    $('batKwhText').textContent = '-- kWh';
+                    $('batEtaText').textContent = 'Standby';
+                    return;
+                }
+
+                const soc = Math.max(0, Math.min(100, state.soc));
+                const reserveKwh = BATTERY_CAPACITY_KWH * (RESERVE_PCT / 100);
+                const usableKwh = Math.max(0, (BATTERY_CAPACITY_KWH * (soc / 100)) - reserveKwh);
+                $('batSocText').textContent = `${Math.round(soc)}%`;
+                $('batKwhText').textContent = `${usableKwh.toFixed(1)} kWh`;
+
+                const kw = Math.abs(state.batW) / 1000;
+                if (state.batW > 50 && kw > 0.05) {
+                    if (soc >= 99.5) {
+                        $('batEtaText').textContent = 'Full · 100%';
+                    } else {
+                        const remKwh = BATTERY_CAPACITY_KWH * ((100 - soc) / 100);
+                        const mins = Math.max(1, Math.round((remKwh / kw) * 60));
+                        const h = Math.floor(mins / 60);
+                        const m = mins % 60;
+                        $('batEtaText').textContent = `Charging · ${h}h ${m}m`;
+                    }
+                } else if (state.batW < -50 && kw > 0.05) {
+                    if (soc <= RESERVE_PCT + 0.5) {
+                        $('batEtaText').textContent = `At ${RESERVE_PCT}% Reserve`;
+                    } else {
+                        const mins = Math.max(1, Math.round((usableKwh / kw) * 60));
+                        const h = Math.floor(mins / 60);
+                        const m = mins % 60;
+                        $('batEtaText').textContent = `Discharging · ${h}h ${m}m`;
+                    }
+                } else {
+                    $('batEtaText').textContent = 'Standby';
+                }
+            }
+
+            function drawVerticalBattery(tSec) {
+                const canvas = $('batCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const { W, H, dpr, cols, rows, pitchX, pitchY, cellW, cellH, offX, offY } = batGeom;
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, W, H);
+
+                const targetSoc = state.hasLiveData ? Math.max(0, Math.min(100, state.soc)) : 0;
+                state.displayedSoc += (targetSoc - state.displayedSoc) * 0.12;
+                const filledRows = Math.round((state.displayedSoc / 100) * rows);
+                const topLitRow = rows - filledRows;
+
+                const rgb = getBatteryRgb(state.displayedSoc);
+                const isCharging = state.hasLiveData && state.batW > 50;
+                const isDischarging = state.hasLiveData && state.batW < -50;
+                const speedScale = isCharging || isDischarging
+                    ? Math.min(1.35, 0.55 + Math.abs(state.batW) / 6000)
+                    : 0.18;
+                const light = isLightTheme();
+
+                // 1. Draw unlit matrix cells in one batched pass
+                ctx.fillStyle = themeCache.tankEmpty;
+                for (let r = 0; r < topLitRow; r++) {
+                    const y = offY + r * pitchY;
+                    for (let c = 0; c < cols; c++) {
+                        ctx.fillRect(offX + c * pitchX, y, cellW, cellH);
+                    }
+                }
+
+                if (filledRows <= 0) return;
+
+                // 2. Draw lit Matrix cells with higher readability & calm directional rain streams
+                const baseAlpha = light ? 0.58 : 0.48;
+                const headColor = light
+                    ? `rgba(${Math.max(0, rgb.r - 45)}, ${Math.max(0, rgb.g - 45)}, ${Math.max(0, rgb.b - 45)}, 1.0)`
+                    : 'rgba(240, 255, 248, 0.98)';
+
+                for (let c = 0; c < cols; c++) {
+                    const st = matrixStreams[c];
+                    const x = offX + c * pitchX;
+                    const span = Math.max(1, filledRows + st.trail);
+
+                    // Primary & secondary heads moving UP when charging, DOWN when discharging
+                    let head1, head2;
+                    if (isCharging) {
+                        head1 = rows - 1 - ((tSec * st.speed * speedScale + st.phase) % span);
+                        head2 = rows - 1 - ((tSec * st.speed2 * speedScale + st.phase2) % span);
+                    } else if (isDischarging) {
+                        head1 = topLitRow + ((tSec * st.speed * speedScale + st.phase) % span);
+                        head2 = topLitRow + ((tSec * st.speed2 * speedScale + st.phase2) % span);
+                    } else {
+                        head1 = -999;
+                        head2 = -999;
+                    }
+
+                    for (let r = topLitRow; r < rows; r++) {
+                        const y = offY + r * pitchY;
+                        let boost = 0;
+                        let isHead = false;
+
+                        if (isCharging || isDischarging) {
+                            const d1 = isCharging ? (r - head1) : (head1 - r);
+                            const d2 = isCharging ? (r - head2) : (head2 - r);
+                            if (d1 >= 0 && d1 < 1.1) isHead = true;
+                            else if (d1 > 0 && d1 < st.trail) boost = Math.max(boost, (1 - d1 / st.trail) * 0.62);
+                            if (d2 >= 0 && d2 < 0.9) boost = Math.max(boost, 0.55);
+                            else if (d2 > 0 && d2 < st.trail * 0.75) boost = Math.max(boost, (1 - d2 / (st.trail * 0.75)) * 0.38);
+                        } else {
+                            // Calm gentle ambient shimmer on standby
+                            boost = (Math.sin(tSec * 1.8 + c * 0.7 + r * 0.35) * 0.5 + 0.5) * 0.16;
+                        }
+
+                        if (isHead) {
+                            ctx.fillStyle = headColor;
+                        } else {
+                            const alpha = Math.min(0.95, baseAlpha + boost);
+                            ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha.toFixed(2)})`;
+                        }
+                        ctx.fillRect(x, y, cellW, cellH);
+                    }
+                }
+            }
+
+            // =====================================================================
+            // REFRESH BUTTON BORDER COUNTDOWN (30-Min SVG Ring, Flush on Edge)
+            // =====================================================================
+            let refreshPerimeter = 1000;
+            function layoutRefreshBorder() {
+                const btn = $('refreshBtn');
+                const svg = $('refreshBorderSvg');
+                const rect = btn.getBoundingClientRect();
+                const W = Math.max(60, rect.width);
+                const H = Math.max(40, rect.height);
+                const strokeW = 6;
+                const inset = strokeW / 2;
+                const rw = Math.max(10, W - strokeW);
+                const rh = Math.max(10, H - strokeW);
+                const rx = Math.min(22 - inset, rh / 2);
+
+                svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+                ['refreshBorderTrack', 'refreshBorderProg'].forEach((id) => {
+                    const el = $(id);
+                    el.setAttribute('x', inset);
+                    el.setAttribute('y', inset);
+                    el.setAttribute('width', rw);
+                    el.setAttribute('height', rh);
+                    el.setAttribute('rx', rx);
+                    el.setAttribute('ry', rx);
+                });
+
+                refreshPerimeter = 2 * (rw + rh - 4 * rx) + 2 * Math.PI * rx;
+                const prog = $('refreshBorderProg');
+                prog.style.strokeDasharray = `${refreshPerimeter.toFixed(1)}`;
+                updateRefreshBorderProgress();
+            }
+
+            function updateRefreshBorderProgress() {
+                const frac = Math.max(0, Math.min(1, state.pollRemainingSec / POLL_INTERVAL_SEC));
+                const offset = refreshPerimeter * (1 - frac);
+                $('refreshBorderProg').style.strokeDashoffset = `${offset.toFixed(1)}`;
+            }
+
+            function updateRefreshLabels() {
+                const now = getBrisbaneNow();
+                const hh = String(now.hours).padStart(2, '0');
+                const mm = String(now.minutes).padStart(2, '0');
+                $('bneClockText').textContent = `BNE ${hh}:${mm}`;
+
+                if (state.hasLiveData && state.lastDataTsSec) {
+                    const curStr = formatHHMMFromEpoch(state.lastDataTsSec);
+                    const nextStr = formatHHMMFromEpoch(state.lastDataTsSec + LOGGER_INTERVAL_SEC);
+                    $('refreshTimesText').textContent = `Current: ${curStr} | New: ${nextStr}`;
+                } else {
+                    $('refreshTimesText').textContent = 'Current: --:-- | New: --:--';
+                }
+            }
+
+            // =====================================================================
+            // SUNRISE/SUNSET (L->R) & MOONRISE/MOONSET (R->L) HIGH ARC + RADIATION
+            // =====================================================================
+            const sunGeom = { W: 400, H: 100, x0: 16, x1: 384, xm: 200, y0: 84, yc: -38, len: 450, isDay: true };
+            let lastSunMin = -1;
+
+            function layoutSunArc() {
+                const wrap = $('sunArcWrap');
+                const svg = $('sunArcSvg');
+                const rect = wrap.getBoundingClientRect();
+                const W = Math.max(180, Math.round(rect.width || 400));
+                const H = Math.max(76, Math.round(rect.height || 100));
+                svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+                const y0 = H - 14;
+                const yApex = Math.min(24, H * 0.24);
+                const yc = 2 * yApex - y0;
+
+                sunGeom.W = W;
+                sunGeom.H = H;
+                sunGeom.x0 = 16;
+                sunGeom.x1 = W - 16;
+                sunGeom.xm = W / 2;
+                sunGeom.y0 = y0;
+                sunGeom.yc = yc;
+
+                const d = `M ${sunGeom.x0} ${sunGeom.y0} Q ${sunGeom.xm} ${sunGeom.yc} ${sunGeom.x1} ${sunGeom.y0}`;
+                $('sunArcTrack').setAttribute('d', d);
+                const arcFlow = $('sunArcFlow');
+                arcFlow.setAttribute('d', d);
+                sunGeom.len = arcFlow.getTotalLength() || W;
+                $('sunClipRect').setAttribute('height', H + 40);
+                $('sunRemClipRect').setAttribute('height', H + 40);
+                updateSunArc(performance.now() * 0.001, true);
+            }
+
+            function updateSunArc(tSec = 0, forceFull = false) {
+                // Smooth 60fps light radiation waves & gentle ray rotation (zero blur shaders)
+                const waveA = (tSec * 0.45) % 1;
+                const waveB = (tSec * 0.45 + 0.5) % 1;
+                const haloOuter = $('sunHaloOuter');
+                const haloInner = $('sunHaloInner');
+                haloOuter.setAttribute('r', (11 + waveA * 14).toFixed(2));
+                haloOuter.setAttribute('opacity', ((1 - waveA) * 0.55).toFixed(2));
+                haloInner.setAttribute('r', (11 + waveB * 14).toFixed(2));
+                haloInner.setAttribute('opacity', ((1 - waveB) * 0.55).toFixed(2));
+
+                if (sunGeom.isDay) {
+                    const deg = (tSec * 14) % 360;
+                    const rayScale = 1 + Math.sin(tSec * 2.6) * 0.08;
+                    $('sunRays').setAttribute('transform', `rotate(${deg.toFixed(1)}) scale(${rayScale.toFixed(3)})`);
+                }
+
+                const now = getBrisbaneNow();
+                const mins = now.hours * 60 + now.minutes;
+                if (!forceFull && mins === lastSunMin) return;
+                lastSunMin = mins;
+
+                const arcFlow = $('sunArcFlow');
+                const dot = $('sunDot');
+                const rays = $('sunRays');
+                const crescent = $('moonCrescent');
+                const clipRect = $('sunClipRect');
+                const remClipRect = $('sunRemClipRect');
+                const { riseMin, setMin, riseStr, setStr } = state.sunTimes;
+                const isDay = mins >= riseMin && mins < setMin;
+                sunGeom.isDay = isDay;
+                const dayAccent = themeCache.sunDay;
+                const nightAccent = themeCache.sunNight;
+                const light = isLightTheme();
+                let frac = 0;
+
+                if (isDay) {
+                    $('arcStartLbl').textContent = 'Sunrise';
+                    $('arcEndLbl').textContent = 'Sunset';
+                    $('sunriseVal').textContent = riseStr;
+                    $('sunsetVal').textContent = setStr;
+                    frac = Math.max(0, Math.min(1, (mins - riseMin) / Math.max(1, setMin - riseMin)));
+                    const rem = setMin - mins;
+                    $('sunRemText').textContent = `${Math.floor(rem / 60)}h ${rem % 60}m left`;
+
+                    arcFlow.setAttribute('stroke', dayAccent);
+                    arcFlow.setAttribute('class', 'sun-flow-path');
+                    dot.setAttribute('fill', light ? '#f59e0b' : '#fef08a');
+                    dot.setAttribute('stroke', dayAccent);
+                    haloOuter.setAttribute('stroke', dayAccent);
+                    haloInner.setAttribute('stroke', dayAccent);
+                    rays.setAttribute('stroke', dayAccent);
+                    rays.style.display = '';
+                    crescent.style.display = 'none';
+                } else {
+                    $('arcStartLbl').textContent = 'Moonset';
+                    $('arcEndLbl').textContent = 'Moonrise';
+                    $('sunriseVal').textContent = riseStr;
+                    $('sunsetVal').textContent = setStr;
+                    const nightLen = (1440 - setMin) + riseMin;
+                    const elapsed = mins >= setMin ? (mins - setMin) : ((1440 - setMin) + mins);
+                    frac = 1 - Math.max(0, Math.min(1, elapsed / Math.max(1, nightLen))); // R->L
+                    const rem = Math.max(0, nightLen - elapsed);
+                    $('sunRemText').textContent = `${Math.floor(rem / 60)}h ${rem % 60}m left`;
+
+                    arcFlow.setAttribute('stroke', nightAccent);
+                    arcFlow.setAttribute('class', 'sun-flow-path rev');
+                    dot.setAttribute('fill', nightAccent);
+                    dot.setAttribute('stroke', nightAccent);
+                    haloOuter.setAttribute('stroke', nightAccent);
+                    haloInner.setAttribute('stroke', nightAccent);
+                    rays.style.display = 'none';
+                    crescent.style.display = '';
+                }
+
+                const { W, x0, xm, x1, y0, yc, len } = sunGeom;
+                const x = (1 - frac) * (1 - frac) * x0 + 2 * (1 - frac) * frac * xm + frac * frac * x1;
+                const y = (1 - frac) * (1 - frac) * y0 + 2 * (1 - frac) * frac * yc + frac * frac * y0;
+                $('celestialBody').setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+
+                // Clip the animated flowing dashes strictly to the elapsed side,
+                // and the grey dotted track strictly to the remaining side in front of the sun/moon.
+                if (isDay) {
+                    clipRect.setAttribute('x', '0');
+                    clipRect.setAttribute('width', Math.max(0, x).toFixed(1));
+                    remClipRect.setAttribute('x', x.toFixed(1));
+                    remClipRect.setAttribute('width', Math.max(0, W - x).toFixed(1));
+                } else {
+                    clipRect.setAttribute('x', x.toFixed(1));
+                    clipRect.setAttribute('width', Math.max(0, W - x).toFixed(1));
+                    remClipRect.setAttribute('x', '0');
+                    remClipRect.setAttribute('width', Math.max(0, x).toFixed(1));
+                }
+            }
+
+            async function loadOpenMeteoSunTimes() {
+                try {
+                    const url = 'https://api.open-meteo.com/v1/forecast?latitude=-27.47&longitude=153.02&daily=sunrise,sunset&timezone=Australia%2FBrisbane&forecast_days=1';
+                    const res = await fetch(url);
+                    if (!res.ok) return;
+                    const json = await res.json();
+                    const sr = json?.daily?.sunrise?.[0];
+                    const ss = json?.daily?.sunset?.[0];
+                    if (sr && ss) {
+                        const srTime = sr.split('T')[1].slice(0, 5);
+                        const ssTime = ss.split('T')[1].slice(0, 5);
+                        const [rh, rm] = srTime.split(':').map(Number);
+                        const [sh, sm] = ssTime.split(':').map(Number);
+                        state.sunTimes = {
+                            riseMin: rh * 60 + rm,
+                            setMin: sh * 60 + sm,
+                            riseStr: srTime,
+                            setStr: ssTime
+                        };
+                        updateSunArc(performance.now() * 0.001, true);
+                    }
+                } catch (_) {
+                    // Fallback times already set
+                }
+            }
+
+            // =====================================================================
+            // 24-HOUR POWER PROFILE CHART (Day / Week / Month + Hover Tooltip)
+            // =====================================================================
+            const SERIES_COLORS = {
+                dark:  { solar: '#38bdf8', feed: '#a855f7', load: '#f472b6', batChg: '#22c55e', batDis: '#facc15', free: '#e2e8f0', paid: '#fb923c' },
+                light: { solar: '#0284c7', feed: '#7c3aed', load: '#db2777', batChg: '#15803d', batDis: '#b45309', free: '#475569', paid: '#ea580c' }
+            };
+            let chartPlotBox = null;
+
+            function drawPowerChart() {
+                const canvas = $('powerChart');
+                const wrap = $('chartWrap');
+                const rect = wrap.getBoundingClientRect();
+                const W = Math.max(120, rect.width);
+                const H = Math.max(100, rect.height);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(W * dpr);
+                canvas.height = Math.floor(H * dpr);
+                const ctx = canvas.getContext('2d');
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, W, H);
+
+                const isDay = state.chartMode === 'day';
+                const data = isDay ? state.dayPoints : state.periodPoints;
+                const emptyEl = $('chartEmpty');
+
+                if (!data || !data.length) {
+                    emptyEl.style.display = 'flex';
+                    chartPlotBox = null;
+                    return;
+                }
+                emptyEl.style.display = 'none';
+
+                const padL = 38, padR = 14, padT = 12, padB = 24;
+                const pw = Math.max(40, W - padL - padR);
+                const ph = Math.max(40, H - padT - padB);
+                chartPlotBox = { padL, padR, padT, padB, pw, ph, W, H };
+
+                const activeKeys = Object.keys(state.visibleSeries).filter(k => state.visibleSeries[k]);
+                let maxVal = 2;
+                data.forEach((p) => {
+                    activeKeys.forEach((k) => {
+                        if (typeof p[k] === 'number' && p[k] > maxVal) maxVal = p[k];
+                    });
+                });
+                maxVal = Math.max(2, Math.ceil(maxVal * 1.12));
+
+                // Horizontal grid lines & Y axis labels
+                const yTicks = 4;
+                ctx.strokeStyle = themeCache.chartGrid;
+                ctx.fillStyle = themeCache.chartText;
+                ctx.font = '500 11px Inter, system-ui, sans-serif';
+                ctx.lineWidth = 1;
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+
+                for (let i = 0; i <= yTicks; i++) {
+                    const frac = i / yTicks;
+                    const y = padT + ph - frac * ph;
+                    ctx.beginPath();
+                    ctx.moveTo(padL, y);
+                    ctx.lineTo(padL + pw, y);
+                    ctx.stroke();
+                    const lblVal = (maxVal * frac).toFixed(maxVal >= 10 ? 0 : 1);
+                    ctx.fillText(lblVal, padL - 6, y);
+                }
+
+                const light = isLightTheme();
+                const pal = light ? SERIES_COLORS.light : SERIES_COLORS.dark;
+
+                if (isDay) {
+                    // Highlight Free 11:00–15:00 window subtly
+                    const fStart = padL + (11 / 24) * pw;
+                    const fEnd = padL + (15 / 24) * pw;
+                    ctx.fillStyle = light ? 'rgba(16, 185, 129, 0.08)' : 'rgba(255, 255, 255, 0.04)';
+                    ctx.fillRect(fStart, padT, fEnd - fStart, ph);
+
+                    // Draw full 00:00 -> 24:00 X-axis ticks every 3 hours
+                    ctx.fillStyle = themeCache.chartText;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    for (let h = 0; h <= 24; h += 3) {
+                        const x = padL + (h / 24) * pw;
+                        ctx.fillText(`${String(h).padStart(2, '0')}:00`, x, padT + ph + 7);
+                    }
+
+                    // Draw NOW vertical marker if viewing today
+                    const bneNow = getBrisbaneNow();
+                    if (state.selectedDateStr === bneNow.dateStr) {
+                        const nowMin = bneNow.hours * 60 + bneNow.minutes;
+                        const nx = padL + (nowMin / 1440) * pw;
+                        ctx.save();
+                        ctx.strokeStyle = themeCache.primary;
+                        ctx.setLineDash([4, 4]);
+                        ctx.lineWidth = 1.4;
+                        ctx.beginPath();
+                        ctx.moveTo(nx, padT);
+                        ctx.lineTo(nx, padT + ph);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+
+                    const drawLine = (key, color) => {
+                        if (!state.visibleSeries[key]) return;
+                        ctx.beginPath();
+                        let started = false;
+                        for (let i = 0; i < data.length; i++) {
+                            const p = data[i];
+                            const raw = p[key];
+                            if (raw === null || raw === undefined) {
+                                started = false;
+                                continue;
+                            }
+                            const x = padL + (Math.max(0, Math.min(1440, p.minOfDay)) / 1440) * pw;
+                            const v = Math.max(0, raw || 0);
+                            const y = padT + ph - (v / maxVal) * ph;
+                            if (!started) {
+                                if (key === 'free') {
+                                    ctx.moveTo(x, padT + ph);
+                                    ctx.lineTo(x, y);
+                                } else {
+                                    ctx.moveTo(x, y);
+                                }
+                                started = true;
+                            } else {
+                                ctx.lineTo(x, y);
+                            }
+                        }
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = 2;
+                        ctx.lineJoin = 'round';
+                        ctx.stroke();
+                    };
+
+                    drawLine('solar', pal.solar);
+                    drawLine('feed', pal.feed);
+                    drawLine('load', pal.load);
+                    drawLine('batChg', pal.batChg);
+                    drawLine('batDis', pal.batDis);
+                    drawLine('free', pal.free);
+                    drawLine('paid', pal.paid);
+                } else {
+                    // Week / Month grouped bars
+                    const count = data.length;
+                    const slotW = pw / Math.max(1, count);
+                    const keys = activeKeys.length ? activeKeys : ['solar', 'load'];
+                    const barW = Math.max(2, Math.min(14, (slotW * 0.78) / keys.length));
+                    const groupW = barW * keys.length;
+
+                    ctx.fillStyle = themeCache.chartText;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    const labelEvery = count > 14 ? 3 : 1;
+
+                    data.forEach((p, idx) => {
+                        const cx = padL + idx * slotW + slotW / 2;
+                        const x0 = cx - groupW / 2;
+                        keys.forEach((k, ki) => {
+                            const v = Math.max(0, p[k] || 0);
+                            const bh = (v / maxVal) * ph;
+                            ctx.fillStyle = pal[k] || themeCache.primary;
+                            ctx.fillRect(x0 + ki * barW, padT + ph - bh, Math.max(1.5, barW - 1), bh);
+                        });
+                        if (idx % labelEvery === 0) {
+                            ctx.fillStyle = themeCache.chartText;
+                            ctx.fillText(p.label, cx, padT + ph + 7);
+                        }
+                    });
+                }
+            }
+
+            // Chart hover tooltip
+            const chartCanvas = $('powerChart');
+            const tooltipEl = $('chartTooltip');
+            function handleChartPointer(clientX, clientY) {
+                if (!chartPlotBox) { tooltipEl.style.display = 'none'; return; }
+                const rect = chartCanvas.getBoundingClientRect();
+                const mx = clientX - rect.left;
+                const my = clientY - rect.top;
+                const { padL, padT, pw, ph, W } = chartPlotBox;
+                if (mx < padL || mx > padL + pw || my < padT || my > padT + ph) {
+                    tooltipEl.style.display = 'none';
+                    return;
+                }
+
+                const isDay = state.chartMode === 'day';
+                const data = isDay ? state.dayPoints : state.periodPoints;
+                if (!data.length) return;
+
+                let best = null;
+                if (isDay) {
+                    const targetMin = ((mx - padL) / pw) * 1440;
+                    let bestDist = Infinity;
+                    for (let i = 0; i < data.length; i++) {
+                        const d = Math.abs(data[i].minOfDay - targetMin);
+                        if (d < bestDist) { bestDist = d; best = data[i]; }
+                    }
+                    if (bestDist > 45) { tooltipEl.style.display = 'none'; return; }
+                } else {
+                    const idx = Math.max(0, Math.min(data.length - 1, Math.floor(((mx - padL) / pw) * data.length)));
+                    best = data[idx];
+                }
+                if (!best) return;
+
+                const pal = isLightTheme() ? SERIES_COLORS.light : SERIES_COLORS.dark;
+                const unit = isDay ? 'kW' : 'kWh';
+                const labels = {
+                    solar: 'Solar', feed: 'Feed-In', load: 'Load',
+                    batChg: 'Bat Chg', batDis: 'Bat Dis', free: 'Free 11am–3pm', paid: 'Paid Grid'
+                };
+                let html = `<div class="tt-head tabular">${best.label}</div>`;
+                Object.keys(labels).forEach((k) => {
+                    if (!state.visibleSeries[k]) return;
+                    const val = (best[k] || 0).toFixed(2);
+                    html += `<div class="tt-row"><span><span class="legend-dot" style="display:inline-block;margin-right:6px;background:${pal[k]}"></span>${labels[k]}</span><strong class="tabular">${val} ${unit}</strong></div>`;
+                });
+                tooltipEl.innerHTML = html;
+                tooltipEl.style.display = 'block';
+                const tx = mx + 14 + tooltipEl.offsetWidth > W ? Math.max(8, mx - tooltipEl.offsetWidth - 14) : mx + 14;
+                const ty = Math.max(8, Math.min(padT + ph - tooltipEl.offsetHeight, my - 14));
+                tooltipEl.style.left = `${tx}px`;
+                tooltipEl.style.top = `${ty}px`;
+            }
+
+            chartCanvas.addEventListener('mousemove', (e) => handleChartPointer(e.clientX, e.clientY));
+            chartCanvas.addEventListener('mouseleave', () => { tooltipEl.style.display = 'none'; });
+            chartCanvas.addEventListener('touchmove', (e) => {
+                if (e.touches[0]) handleChartPointer(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            chartCanvas.addEventListener('touchend', () => { tooltipEl.style.display = 'none'; });
+
+            // =====================================================================
+            // SOLARMAN CLOUD OPENAPI v1.0 INTEGRATION
+            // =====================================================================
+            function getCfg() {
+                try {
+                    return JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function setApiStatus(mode, text) {
+                const dot = $('apiStatusDot');
+                dot.className = 'status-dot' + (mode === 'ok' ? ' ok' : (mode === 'sync' ? ' sync' : ''));
+                $('apiStatusText').textContent = text;
+            }
+
+            async function sha256Hex(str) {
+                const data = new TextEncoder().encode(str);
+                const buf = await crypto.subtle.digest('SHA-256', data);
+                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+
+            async function solarmanPost(path, body, token = null) {
+                const cfg = getCfg();
+                const base = (cfg.baseUrl || 'https://globalapi.solarmanpv.com').replace(/\/$/, '');
+                const targetUrl = `${base}${path}`;
+                const proxy = (cfg.proxy || '').trim();
+                const fetchUrl = proxy ? `${proxy}${encodeURIComponent(targetUrl)}` : targetUrl;
+                const headers = { 'Content-Type': 'application/json' };
+                if (token) headers['Authorization'] = `bearer ${token}`;
+
+                bumpQuota(1);
+                const res = await fetch(fetchUrl, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify(body)
+                });
+                const json = await res.json();
+                if (!res.ok || json.success === false) {
+                    throw new Error(json.msg || `HTTP ${res.status}`);
+                }
+                return json;
+            }
+
+            async function getAccessToken(forceRefresh = false) {
+                const cfg = getCfg();
+                if (!cfg.appId || !cfg.appSecret || !cfg.email || !cfg.password) {
+                    throw new Error('Missing Solarman API credentials in Settings.');
+                }
+                if (!forceRefresh) {
+                    try {
+                        const cached = JSON.parse(localStorage.getItem(TOKEN_KEY) || '{}');
+                        if (cached.token && cached.exp && Date.now() < cached.exp - 120000) {
+                            return cached.token;
+                        }
+                    } catch (_) {}
+                }
+                const pwHash = await sha256Hex(cfg.password);
+                const data = await solarmanPost(`/account/v1.0/token?appId=${encodeURIComponent(cfg.appId)}&language=en`, {
+                    appSecret: cfg.appSecret,
+                    email: cfg.email,
+                    password: pwHash
+                });
+                const token = data.access_token;
+                const ttl = (Number(data.expires_in) || 7200) * 1000;
+                localStorage.setItem(TOKEN_KEY, JSON.stringify({ token, exp: Date.now() + ttl }));
+                return token;
+            }
+
+            async function ensureStationId(token) {
+                const cfg = getCfg();
+                if (cfg.stationId) return Number(cfg.stationId);
+                const res = await solarmanPost('/station/v1.0/list?language=en', { page: 1, size: 10 }, token);
+                const first = res?.stationList?.[0];
+                if (!first?.id) throw new Error('No Solarman station found for this account.');
+                cfg.stationId = String(first.id);
+                localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+                return Number(first.id);
+            }
+
+            function parseDayRecords(items) {
+                const pts = [];
+                let freeTodayKwh = 0;
+                for (let i = 0; i < items.length; i++) {
+                    const it = items[i];
+                    let tsSec = Number(it.dateTime || it.collectTime || 0);
+                    if (tsSec > 1e12) tsSec = Math.floor(tsSec / 1000);
+                    if (!tsSec) continue;
+
+                    const fmt = new Intl.DateTimeFormat('en-GB', {
+                        timeZone: 'Australia/Brisbane',
+                        hour: '2-digit', minute: '2-digit', hour12: false
+                    });
+                    const hm = fmt.format(new Date(tsSec * 1000));
+                    const [hh, mm] = hm.split(':').map(Number);
+                    const minOfDay = hh * 60 + mm;
+
+                    const solarKw = Math.max(0, Number(it.generationPower || 0) / 1000);
+                    const loadKw = Math.max(0, Number(it.usePower || 0) / 1000);
+                    const gridW = Number(it.wirePower ?? it.gridPower ?? 0);
+                    const feedKw = gridW > 0 ? gridW / 1000 : 0;
+                    const buyKw = gridW < 0 ? Math.abs(gridW) / 1000 : 0;
+                    const batW = Number(it.batteryPower || 0);
+                    const batChgKw = batW > 0 ? batW / 1000 : 0;
+                    const isFreeWindow = minOfDay >= 11 * 60 && minOfDay < 15 * 60;
+                    const batDisKw = isFreeWindow ? null : (batW < 0 ? Math.abs(batW) / 1000 : 0);
+                    const freeKw = isFreeWindow ? buyKw : null;
+                    const paidKw = isFreeWindow ? null : buyKw;
+
+                    if (isFreeWindow && buyKw > 0) {
+                        const prevTs = i > 0 ? Number(items[i - 1].dateTime || items[i - 1].collectTime || 0) : 0;
+                        const prevSec = prevTs > 1e12 ? Math.floor(prevTs / 1000) : prevTs;
+                        const dtHrs = prevSec && tsSec > prevSec && (tsSec - prevSec) < 3600
+                            ? (tsSec - prevSec) / 3600
+                            : (6 / 60);
+                        freeTodayKwh += buyKw * dtHrs;
+                    }
+
+                    pts.push({
+                        tsSec,
+                        minOfDay,
+                        label: hm,
+                        solar: solarKw,
+                        load: loadKw,
+                        feed: feedKw,
+                        batChg: batChgKw,
+                        batDis: batDisKw,
+                        free: freeKw,
+                        paid: paidKw
+                    });
+                }
+                pts.sort((a, b) => a.minOfDay - b.minOfDay);
+                return { pts, freeTodayKwh };
+            }
+
+            async function fetchChartHistory(token, stationId) {
+                const dateStr = state.selectedDateStr || getBrisbaneNow().dateStr;
+                if (state.chartMode === 'day') {
+                    const hist = await solarmanPost('/station/v1.0/history?language=en', {
+                        stationId,
+                        timeType: 1,
+                        startTime: dateStr,
+                        endTime: dateStr
+                    }, token);
+                    const items = hist.stationDataItems || [];
+                    const { pts, freeTodayKwh } = parseDayRecords(items);
+                    state.dayPoints = pts;
+
+                    if (dateStr === getBrisbaneNow().dateStr) {
+                        $('freeToday').textContent = freeTodayKwh.toFixed(2);
+                        const now = getBrisbaneNow();
+                        const cacheKey = `solarman_free_month_${now.year}-${String(now.month).padStart(2, '0')}`;
+                        try {
+                            const cache = JSON.parse(localStorage.getItem(cacheKey) || '{}');
+                            cache[dateStr] = Number(freeTodayKwh.toFixed(3));
+                            localStorage.setItem(cacheKey, JSON.stringify(cache));
+                        } catch (_) {}
+                        updateFreeMonthDisplay();
+                        if (!state.lastDataTsSec && pts.length) {
+                            state.lastDataTsSec = pts[pts.length - 1].tsSec;
+                        }
+                    }
+                } else {
+                    const [y, m, d] = dateStr.split('-').map(Number);
+                    let startTime, endTime;
+                    if (state.chartMode === 'week') {
+                        const endDt = new Date(Date.UTC(y, m - 1, d));
+                        const startDt = new Date(endDt.getTime() - 6 * 86400000);
+                        startTime = startDt.toISOString().slice(0, 10);
+                        endTime = dateStr;
+                    } else {
+                        const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+                        startTime = `${y}-${String(m).padStart(2, '0')}-01`;
+                        endTime = `${y}-${String(m).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+                    }
+                    const hist = await solarmanPost('/station/v1.0/history?language=en', {
+                        stationId,
+                        timeType: 2,
+                        startTime,
+                        endTime
+                    }, token);
+                    const items = hist.stationDataItems || [];
+                    state.periodPoints = items.map((it) => {
+                        const lbl = it.day ? `${String(it.day).padStart(2, '0')}/${String(it.month).padStart(2, '0')}` : (it.dateTime || '');
+                        return {
+                            label: lbl,
+                            solar: Number(it.generationValue || 0),
+                            load: Number(it.useValue || 0),
+                            feed: Number(it.gridValue || 0),
+                            batChg: Number(it.chargeValue || 0),
+                            batDis: Number(it.dischargeValue || 0),
+                            free: 0,
+                            paid: Number(it.buyValue || 0)
+                        };
+                    });
+                }
+                drawPowerChart();
+            }
+
+            async function fetchDailyAndMonthlyTotals(token, stationId) {
+                const now = getBrisbaneNow();
+                const startMonth = `${now.year}-${String(now.month).padStart(2, '0')}-01`;
+                const hist = await solarmanPost('/station/v1.0/history?language=en', {
+                    stationId,
+                    timeType: 2,
+                    startTime: startMonth,
+                    endTime: now.dateStr
+                }, token);
+                const items = hist.stationDataItems || [];
+                const todayItem = items.find(it => Number(it.day) === now.day && Number(it.month) === now.month) || items[items.length - 1];
+                if (todayItem) {
+                    $('dProd').textContent = Number(todayItem.generationValue || 0).toFixed(2);
+                    $('dCons').textContent = Number(todayItem.useValue || 0).toFixed(2);
+                    $('dDis').textContent  = Number(todayItem.dischargeValue || 0).toFixed(2);
+                    $('dChg').textContent  = Number(todayItem.chargeValue || 0).toFixed(2);
+                    $('dBuy').textContent  = Number(todayItem.buyValue || 0).toFixed(2);
+                    $('dFeed').textContent = Number(todayItem.gridValue || 0).toFixed(2);
+                }
+                // Monthly Free 11am–3pm usage: sum cached per-day free window totals
+                updateFreeMonthDisplay();
+                // Backfill any uncached earlier days of the current month in the background
+                backfillFreeMonthCache(token, stationId);
+            }
+
+            let isBackfillingFreeMonth = false;
+            async function backfillFreeMonthCache(token, stationId) {
+                if (isBackfillingFreeMonth) return;
+                const now = getBrisbaneNow();
+                if (now.day <= 1) return;
+                const ym = `${now.year}-${String(now.month).padStart(2, '0')}`;
+                const cacheKey = `solarman_free_month_${ym}`;
+                let cache = {};
+                try { cache = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (_) { cache = {}; }
+
+                const missingDates = [];
+                for (let d = 1; d < now.day; d++) {
+                    const ds = `${ym}-${String(d).padStart(2, '0')}`;
+                    if (typeof cache[ds] !== 'number') missingDates.push(ds);
+                }
+                if (!missingDates.length) return;
+
+                isBackfillingFreeMonth = true;
+                try {
+                    for (const ds of missingDates) {
+                        const hist = await solarmanPost('/station/v1.0/history?language=en', {
+                            stationId,
+                            timeType: 1,
+                            startTime: ds,
+                            endTime: ds
+                        }, token);
+                        const items = hist.stationDataItems || [];
+                        const { freeTodayKwh } = parseDayRecords(items);
+                        cache[ds] = Number(freeTodayKwh.toFixed(3));
+                        localStorage.setItem(cacheKey, JSON.stringify(cache));
+                        updateFreeMonthDisplay();
+                    }
+                    logDiag(`Backfilled ${missingDates.length} earlier day(s) for monthly free window.`);
+                } catch (err) {
+                    logDiag(`Free month backfill paused: ${err.message}`);
+                } finally {
+                    isBackfillingFreeMonth = false;
+                }
+            }
+
+            function updateFreeMonthDisplay() {
+                const now = getBrisbaneNow();
+                const cacheKey = `solarman_free_month_${now.year}-${String(now.month).padStart(2, '0')}`;
+                let cache = {};
+                try { cache = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (_) { cache = {}; }
+                const freeMonthSum = Object.values(cache).reduce((acc, v) => acc + (Number(v) || 0), 0);
+                $('freeMonth').textContent = freeMonthSum.toFixed(2);
+                const pct = Math.max(0, Math.min(100, (freeMonthSum / FREE_MONTHLY_LIMIT_KWH) * 100));
+                $('freeMonthFill').style.width = `${pct.toFixed(1)}%`;
+            }
+
+            async function fetchLiveSolarmanData() {
+                if (state.isSyncing) return;
+                state.isSyncing = true;
+                $('refreshBtn').classList.add('spinning');
+                setApiStatus('sync', 'Syncing with Solarman Cloud…');
+
+                try {
+                    const token = await getAccessToken(false);
+                    const stationId = await ensureStationId(token);
+                    const rt = await solarmanPost('/station/v1.0/realTime?language=en', { stationId }, token);
+
+                    state.solarW = Number(rt.generationPower || 0);
+                    state.loadW = Number(rt.usePower || 0);
+                    state.gridW = Number(rt.wirePower ?? rt.gridPower ?? 0);
+                    state.batW = Number(rt.batteryPower || 0);
+                    state.soc = Number(rt.batterySoc ?? state.soc);
+                    state.hasLiveData = true;
+
+                    let ts = Number(rt.lastUpdateTime || 0);
+                    if (ts > 1e12) ts = Math.floor(ts / 1000);
+                    state.lastDataTsSec = ts || Math.floor(Date.now() / 1000);
+
+                    $('solarVal').textContent = formatPower(state.solarW);
+                    $('gridVal').textContent = formatPower(state.gridW);
+                    $('loadVal').textContent = formatPower(state.loadW);
+
+                    updateBatteryBadge();
+                    updateFlowStates();
+
+                    await Promise.all([
+                        fetchChartHistory(token, stationId),
+                        fetchDailyAndMonthlyTotals(token, stationId)
+                    ]);
+
+                    state.pollRemainingSec = POLL_INTERVAL_SEC;
+                    updateRefreshBorderProgress();
+                    updateRefreshLabels();
+                    setApiStatus('ok', `Connected · Station ${stationId}`);
+                    logDiag(`Synced station ${stationId} successfully.`);
+                } catch (err) {
+                    setApiStatus('err', `Error: ${err.message}`);
+                    logDiag(`Error: ${err.message}`);
+                } finally {
+                    state.isSyncing = false;
+                    $('refreshBtn').classList.remove('spinning');
+                }
+            }
+
+            // =====================================================================
+            // UI CONTROLS & EVENT LISTENERS
+            // =====================================================================
+            $('refreshBtn').addEventListener('click', () => {
+                if (getCfg().appId) {
+                    fetchLiveSolarmanData();
+                } else {
+                    openModal();
+                }
+            });
+
+            // Chart mode & date controls
+            function syncTodayBtn() {
+                const isToday = state.selectedDateStr === getBrisbaneNow().dateStr;
+                $('todayBtn').style.display = isToday ? 'none' : 'inline-flex';
+            }
+
+            function shiftSelectedDate(delta) {
+                const [y, m, d] = state.selectedDateStr.split('-').map(Number);
+                const dt = new Date(Date.UTC(y, m - 1, d));
+                if (state.chartMode === 'day') dt.setUTCDate(dt.getUTCDate() + delta);
+                else if (state.chartMode === 'week') dt.setUTCDate(dt.getUTCDate() + delta * 7);
+                else dt.setUTCMonth(dt.getUTCMonth() + delta);
+                state.selectedDateStr = dt.toISOString().slice(0, 10);
+                $('chartDateInput').value = state.selectedDateStr;
+                syncTodayBtn();
+                triggerHistoryOnly();
+            }
+
+            async function triggerHistoryOnly() {
+                if (!getCfg().appId) return;
+                try {
+                    const token = await getAccessToken(false);
+                    const stationId = await ensureStationId(token);
+                    await fetchChartHistory(token, stationId);
+                } catch (err) {
+                    logDiag(`History fetch error: ${err.message}`);
+                }
+            }
+
+            document.querySelectorAll('.seg-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    state.chartMode = btn.dataset.mode;
+                    document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+                    triggerHistoryOnly();
+                });
+            });
+
+            $('datePrevBtn').addEventListener('click', () => shiftSelectedDate(-1));
+            $('dateNextBtn').addEventListener('click', () => shiftSelectedDate(1));
+            $('chartDateInput').addEventListener('change', (e) => {
+                if (!e.target.value) return;
+                state.selectedDateStr = e.target.value;
+                syncTodayBtn();
+                triggerHistoryOnly();
+            });
+            $('todayBtn').addEventListener('click', () => {
+                state.selectedDateStr = getBrisbaneNow().dateStr;
+                $('chartDateInput').value = state.selectedDateStr;
+                syncTodayBtn();
+                triggerHistoryOnly();
+            });
+
+            document.querySelectorAll('.legend-pill').forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    const s = pill.dataset.series;
+                    state.visibleSeries[s] = !state.visibleSeries[s];
+                    pill.classList.toggle('off', !state.visibleSeries[s]);
+                    drawPowerChart();
+                });
+            });
+
+            // Settings modal
+            function openModal() {
+                const cfg = getCfg();
+                $('cfgAppId').value = cfg.appId || '';
+                $('cfgAppSecret').value = cfg.appSecret || '';
+                $('cfgEmail').value = cfg.email || '';
+                $('cfgPassword').value = cfg.password || '';
+                $('cfgProxy').value = cfg.proxy || '';
+                $('settingsModal').classList.add('open');
+            }
+
+            function closeModal() {
+                $('settingsModal').classList.remove('open');
+            }
+
+            function saveCfgFromModal() {
+                const prev = getCfg();
+                const cfg = {
+                    baseUrl: prev.baseUrl || 'https://globalapi.solarmanpv.com',
+                    stationId: prev.stationId || '',
+                    appId: $('cfgAppId').value.trim(),
+                    appSecret: $('cfgAppSecret').value.trim(),
+                    email: $('cfgEmail').value.trim(),
+                    password: $('cfgPassword').value,
+                    proxy: $('cfgProxy').value.trim()
+                };
+                localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+                localStorage.removeItem(TOKEN_KEY);
+                logDiag('Settings saved to localStorage.');
+            }
+
+            $('openSettingsBtn').addEventListener('click', openModal);
+            $('closeSettingsBtn').addEventListener('click', closeModal);
+            $('settingsModal').addEventListener('click', (e) => { if (e.target === $('settingsModal')) closeModal(); });
+            $('saveCfgBtn').addEventListener('click', saveCfgFromModal);
+            $('connectBtn').addEventListener('click', () => {
+                saveCfgFromModal();
+                closeModal();
+                fetchLiveSolarmanData();
+            });
+            $('clearCfgBtn').addEventListener('click', () => {
+                localStorage.removeItem(CFG_KEY);
+                localStorage.removeItem(TOKEN_KEY);
+                ['cfgAppId', 'cfgAppSecret', 'cfgEmail', 'cfgPassword', 'cfgProxy'].forEach(id => $(id).value = '');
+                setApiStatus('err', 'Settings cleared');
+                logDiag('Saved API settings cleared.');
+            });
+
+            // =====================================================================
+            // 1-SECOND CLOCK + 30-MINUTE AUTO-REFRESH TICKER
+            // =====================================================================
+            setInterval(() => {
+                updateRefreshLabels();
+                if (getCfg().appId && !state.isSyncing) {
+                    state.pollRemainingSec = Math.max(0, state.pollRemainingSec - 1);
+                    updateRefreshBorderProgress();
+                    if (state.pollRemainingSec <= 0) {
+                        state.pollRemainingSec = POLL_INTERVAL_SEC;
+                        fetchLiveSolarmanData();
+                    }
+                }
+            }, 1000);
+
+            // =====================================================================
+            // LIGHTWEIGHT 60FPS ANIMATION LOOP (Matrix Battery + Sun/Moon Pulse Only)
+            // =====================================================================
+            function animationLoop(ts) {
+                const tSec = ts * 0.001;
+                drawVerticalBattery(tSec);
+                updateSunArc(tSec, false);
+                requestAnimationFrame(animationLoop);
+            }
+
+            window.addEventListener('resize', () => {
+                layoutFlowConnectors();
+                resizeBatCanvas();
+                drawVerticalBattery(performance.now() * 0.001);
+                layoutSunArc();
+                layoutRefreshBorder();
+                drawPowerChart();
+            });
+
+            window.onload = () => {
+                const todayStr = getBrisbaneNow().dateStr;
+                state.selectedDateStr = todayStr;
+                $('chartDateInput').value = todayStr;
+                syncTodayBtn();
+
+                $('quotaText').textContent = `${localStorage.getItem(getQuotaKey()) || 0}/200000`;
+                applyTheme(localStorage.getItem('solarman_m3_theme') || 'tokyonight');
+                applyPalette(localStorage.getItem('solarman_palette_style') || 'vibrant');
+
+                resizeBatCanvas();
+                layoutFlowConnectors();
+                layoutSunArc();
+                layoutRefreshBorder();
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(() => {
+                        layoutFlowConnectors();
+                        layoutSunArc();
+                        layoutRefreshBorder();
+                    });
+                }
+                updateRefreshLabels();
+                updateBatteryBadge();
+                drawPowerChart();
+                loadOpenMeteoSunTimes();
+
+                if (getCfg().appId) {
+                    fetchLiveSolarmanData();
+                }
+                requestAnimationFrame(animationLoop);
+            };
+        })();
+    </script>
+</body>
+</html>
