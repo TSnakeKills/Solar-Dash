@@ -9,199 +9,227 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* =========================================================================
-           1. THEME TOKENS (8 Curated Themes: 4 Deep + 4 Bright, Color-Theory Triads)
+           1. THEME TOKENS (4 Color-Theory Dark/Light Sister Pairs, Low-Glare Light)
            ========================================================================= */
+        /* PAIR 1: Tokyo Night (Dark) & Kyoto Day (Light) — Cobalt / Sakura / Lantern Gold */
         :root,
         [data-theme="tokyonight"] {
             --is-light: 0;
             --color-scheme: dark;
-            --bg: #0a0e18;
-            --surface: #121826;
-            --surface-high: #1a2338;
-            --on-surface: #edf2ff;
-            --on-surface-variant: #8fa3c7;
-            --border-neutral: rgba(165, 190, 240, 0.14);
-            --border: 1px solid rgba(165, 190, 240, 0.14);
-            --tank-bg: #080c14;
-            --tank-empty: rgba(180, 205, 255, 0.065);
-            --badge-bg: rgba(9, 13, 22, 0.80);
-            --badge-border: rgba(180, 205, 255, 0.18);
-            --track-muted: rgba(180, 205, 255, 0.18);
-            --chart-grid: rgba(180, 205, 255, 0.09);
-            --chart-text: rgba(185, 205, 240, 0.62);
-            --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
-            --c1: #4da6ff;
-            --c2: #ff4da6;
-            --c3: #2ef5c8;
-            --c-neutral: #8ea4c8;
+            --bg: #090d1a;
+            --surface: #11182b;
+            --surface-high: #1a243e;
+            --on-surface: #eef3ff;
+            --on-surface-variant: #93a8cc;
+            --border-neutral: rgba(150, 185, 250, 0.15);
+            --border: 1px solid rgba(150, 185, 250, 0.15);
+            --tank-bg: #060913;
+            --tank-empty: rgba(160, 195, 255, 0.08);
+            --badge-bg: rgba(7, 11, 22, 0.68);
+            --badge-border: rgba(160, 195, 255, 0.22);
+            --track-muted: rgba(160, 195, 255, 0.19);
+            --chart-grid: rgba(160, 195, 255, 0.09);
+            --chart-text: rgba(185, 208, 244, 0.68);
+            --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+            --c1: #38b6ff;
+            --c2: #ff4d8d;
+            --c3: #ffc145;
+            --c-neutral: #8fa6cc;
+            --bat-high: #38b6ff;
+            --bat-mid: #ffc145;
+            --bat-low: #ff4d8d;
         }
 
+        [data-theme="kyotoday"] {
+            --is-light: 1;
+            --color-scheme: light;
+            --bg: #d4deec;
+            --surface: #e2eaf4;
+            --surface-high: #c8d5e7;
+            --on-surface: #0f1c33;
+            --on-surface-variant: #3f5578;
+            --border-neutral: rgba(18, 44, 88, 0.16);
+            --border: 1px solid rgba(18, 44, 88, 0.16);
+            --tank-bg: #becce0;
+            --tank-empty: rgba(18, 44, 88, 0.12);
+            --badge-bg: rgba(226, 234, 244, 0.72);
+            --badge-border: rgba(18, 44, 88, 0.22);
+            --track-muted: rgba(18, 44, 88, 0.22);
+            --chart-grid: rgba(18, 44, 88, 0.12);
+            --chart-text: rgba(22, 44, 78, 0.78);
+            --sun-text-shadow: none;
+            --c1: #1665eb;
+            --c2: #cf2663;
+            --c3: #c77600;
+            --c-neutral: #4b6182;
+            --bat-high: #1665eb;
+            --bat-mid: #d98200;
+            --bat-low: #cf2663;
+        }
+
+        /* PAIR 2: Dracula (Dark) & Crimson Dawn (Light) — Velvet Crimson / Violet / Candle Amber */
         [data-theme="dracula"] {
             --is-light: 0;
             --color-scheme: dark;
-            --bg: #0f0a10;
-            --surface: #19111b;
-            --surface-high: #26192a;
-            --on-surface: #f8eff6;
-            --on-surface-variant: #b79eb8;
-            --border-neutral: rgba(255, 160, 190, 0.14);
-            --border: 1px solid rgba(255, 160, 190, 0.14);
-            --tank-bg: #0a060b;
-            --tank-empty: rgba(255, 190, 210, 0.06);
-            --badge-bg: rgba(14, 8, 16, 0.82);
-            --badge-border: rgba(255, 175, 200, 0.18);
-            --track-muted: rgba(255, 180, 205, 0.18);
-            --chart-grid: rgba(255, 180, 205, 0.08);
-            --chart-text: rgba(225, 195, 220, 0.62);
+            --bg: #100912;
+            --surface: #1b1020;
+            --surface-high: #291830;
+            --on-surface: #f9eff6;
+            --on-surface-variant: #bfa3c2;
+            --border-neutral: rgba(255, 155, 190, 0.15);
+            --border: 1px solid rgba(255, 155, 190, 0.15);
+            --tank-bg: #0a050c;
+            --tank-empty: rgba(255, 180, 210, 0.08);
+            --badge-bg: rgba(14, 7, 17, 0.68);
+            --badge-border: rgba(255, 170, 200, 0.22);
+            --track-muted: rgba(255, 175, 205, 0.19);
+            --chart-grid: rgba(255, 175, 205, 0.09);
+            --chart-text: rgba(228, 196, 224, 0.68);
             --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
-            --c1: #ff385c;
-            --c2: #c06bff;
-            --c3: #ff944d;
-            --c-neutral: #b69ab8;
+            --c1: #ff3366;
+            --c2: #b774ff;
+            --c3: #ff9e44;
+            --c-neutral: #ba9ec0;
+            --bat-high: #ff3366;
+            --bat-mid: #ff9e44;
+            --bat-low: #b774ff;
         }
 
+        [data-theme="crimsondawn"] {
+            --is-light: 1;
+            --color-scheme: light;
+            --bg: #e2d4dc;
+            --surface: #ece1e7;
+            --surface-high: #d5c3ce;
+            --on-surface: #27111e;
+            --on-surface-variant: #654558;
+            --border-neutral: rgba(68, 22, 48, 0.16);
+            --border: 1px solid rgba(68, 22, 48, 0.16);
+            --tank-bg: #ccb8c4;
+            --tank-empty: rgba(68, 22, 48, 0.12);
+            --badge-bg: rgba(236, 225, 231, 0.72);
+            --badge-border: rgba(68, 22, 48, 0.22);
+            --track-muted: rgba(68, 22, 48, 0.22);
+            --chart-grid: rgba(68, 22, 48, 0.12);
+            --chart-text: rgba(68, 28, 52, 0.78);
+            --sun-text-shadow: none;
+            --c1: #c81b4b;
+            --c2: #7534c7;
+            --c3: #c76214;
+            --c-neutral: #705264;
+            --bat-high: #c81b4b;
+            --bat-mid: #c76214;
+            --bat-low: #7534c7;
+        }
+
+        /* PAIR 3: Bioluminescence (Dark) & Tidal Lagoon (Light) — Seafoam Teal / Reef Coral / Sun Gold */
         [data-theme="bioluminescence"] {
             --is-light: 0;
             --color-scheme: dark;
-            --bg: #061015;
-            --surface: #0d1b22;
-            --surface-high: #142731;
+            --bg: #051116;
+            --surface: #0c1e26;
+            --surface-high: #142d38;
             --on-surface: #e8fbfc;
-            --on-surface-variant: #82b1bd;
-            --border-neutral: rgba(120, 235, 230, 0.13);
-            --border: 1px solid rgba(120, 235, 230, 0.13);
-            --tank-bg: #040b0f;
-            --tank-empty: rgba(140, 240, 235, 0.06);
-            --badge-bg: rgba(5, 14, 19, 0.82);
-            --badge-border: rgba(120, 235, 230, 0.18);
-            --track-muted: rgba(130, 235, 230, 0.18);
-            --chart-grid: rgba(130, 235, 230, 0.08);
-            --chart-text: rgba(165, 220, 228, 0.62);
+            --on-surface-variant: #84b6c2;
+            --border-neutral: rgba(110, 235, 225, 0.15);
+            --border: 1px solid rgba(110, 235, 225, 0.15);
+            --tank-bg: #030b0f;
+            --tank-empty: rgba(120, 240, 230, 0.08);
+            --badge-bg: rgba(5, 15, 20, 0.68);
+            --badge-border: rgba(110, 235, 225, 0.22);
+            --track-muted: rgba(120, 235, 225, 0.19);
+            --chart-grid: rgba(120, 235, 225, 0.09);
+            --chart-text: rgba(168, 224, 232, 0.68);
             --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
-            --c1: #1ef2c8;
-            --c2: #5c8dff;
-            --c3: #ff7766;
-            --c-neutral: #84aeb8;
+            --c1: #00e5be;
+            --c2: #ff5e6c;
+            --c3: #ffd166;
+            --c-neutral: #84b2bd;
+            --bat-high: #00e5be;
+            --bat-mid: #ffd166;
+            --bat-low: #ff5e6c;
         }
 
-        [data-theme="cybersavanna"] {
+        [data-theme="tidallagoon"] {
+            --is-light: 1;
+            --color-scheme: light;
+            --bg: #cfe2e3;
+            --surface: #deecec;
+            --surface-high: #bed6d8;
+            --on-surface: #0c262a;
+            --on-surface-variant: #385e64;
+            --border-neutral: rgba(12, 60, 66, 0.16);
+            --border: 1px solid rgba(12, 60, 66, 0.16);
+            --tank-bg: #b4cfd1;
+            --tank-empty: rgba(12, 60, 66, 0.12);
+            --badge-bg: rgba(222, 236, 236, 0.72);
+            --badge-border: rgba(12, 60, 66, 0.22);
+            --track-muted: rgba(12, 60, 66, 0.22);
+            --chart-grid: rgba(12, 60, 66, 0.12);
+            --chart-text: rgba(18, 58, 64, 0.78);
+            --sun-text-shadow: none;
+            --c1: #007d71;
+            --c2: #d13847;
+            --c3: #c27800;
+            --c-neutral: #45686e;
+            --bat-high: #007d71;
+            --bat-mid: #c27800;
+            --bat-low: #d13847;
+        }
+
+        /* PAIR 4: Nordic Pine (Dark) & Matcha Grove (Light) — Botanical Emerald / Persimmon / Sunlit Yuzu */
+        [data-theme="nordicpine"] {
             --is-light: 0;
             --color-scheme: dark;
-            --bg: #110d08;
-            --surface: #1b150e;
-            --surface-high: #281f15;
-            --on-surface: #faf3e8;
-            --on-surface-variant: #bfa88d;
-            --border-neutral: rgba(255, 200, 120, 0.14);
-            --border: 1px solid rgba(255, 200, 120, 0.14);
-            --tank-bg: #0c0905;
-            --tank-empty: rgba(255, 215, 150, 0.06);
-            --badge-bg: rgba(16, 12, 7, 0.82);
-            --badge-border: rgba(255, 205, 130, 0.18);
-            --track-muted: rgba(255, 205, 135, 0.18);
-            --chart-grid: rgba(255, 205, 135, 0.08);
-            --chart-text: rgba(225, 202, 172, 0.62);
+            --bg: #08120e;
+            --surface: #102019;
+            --surface-high: #193026;
+            --on-surface: #eaf8f0;
+            --on-surface-variant: #8cb89f;
+            --border-neutral: rgba(130, 235, 175, 0.15);
+            --border: 1px solid rgba(130, 235, 175, 0.15);
+            --tank-bg: #050c09;
+            --tank-empty: rgba(140, 240, 185, 0.08);
+            --badge-bg: rgba(7, 17, 12, 0.68);
+            --badge-border: rgba(130, 235, 175, 0.22);
+            --track-muted: rgba(130, 235, 175, 0.19);
+            --chart-grid: rgba(130, 235, 175, 0.09);
+            --chart-text: rgba(176, 224, 198, 0.68);
             --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
-            --c1: #ffb829;
-            --c2: #ff5e3a;
-            --c3: #34e09e;
-            --c-neutral: #bca78d;
+            --c1: #22e58b;
+            --c2: #ff5a5f;
+            --c3: #f5b82e;
+            --c-neutral: #8db39d;
+            --bat-high: #22e58b;
+            --bat-mid: #f5b82e;
+            --bat-low: #ff5a5f;
         }
 
-        [data-theme="kyotomatcha"] {
+        [data-theme="matchagrove"] {
             --is-light: 1;
             --color-scheme: light;
-            --bg: #f1f0e8;
-            --surface: #fbfaf5;
-            --surface-high: #ecebe0;
-            --on-surface: #18231b;
-            --on-surface-variant: #526356;
-            --border-neutral: rgba(24, 48, 32, 0.13);
-            --border: 1px solid rgba(24, 48, 32, 0.13);
-            --tank-bg: #e7e7dc;
-            --tank-empty: rgba(24, 48, 32, 0.085);
-            --badge-bg: rgba(251, 250, 245, 0.90);
-            --badge-border: rgba(24, 48, 32, 0.16);
-            --track-muted: rgba(24, 48, 32, 0.18);
-            --chart-grid: rgba(24, 48, 32, 0.10);
-            --chart-text: rgba(34, 52, 39, 0.70);
+            --bg: #d4e0d2;
+            --surface: #e2ebe0;
+            --surface-high: #c4d5c1;
+            --on-surface: #122417;
+            --on-surface-variant: #415e48;
+            --border-neutral: rgba(18, 56, 30, 0.16);
+            --border: 1px solid rgba(18, 56, 30, 0.16);
+            --tank-bg: #b9cbb6;
+            --tank-empty: rgba(18, 56, 30, 0.12);
+            --badge-bg: rgba(226, 235, 224, 0.72);
+            --badge-border: rgba(18, 56, 30, 0.22);
+            --track-muted: rgba(18, 56, 30, 0.22);
+            --chart-grid: rgba(18, 56, 30, 0.12);
+            --chart-text: rgba(24, 58, 34, 0.78);
             --sun-text-shadow: none;
-            --c1: #148546;
-            --c2: #db325c;
-            --c3: #c97704;
-            --c-neutral: #586c5c;
-        }
-
-        [data-theme="amalficoast"] {
-            --is-light: 1;
-            --color-scheme: light;
-            --bg: #eef4fa;
-            --surface: #fafdff;
-            --surface-high: #e3edf7;
-            --on-surface: #102033;
-            --on-surface-variant: #4a637d;
-            --border-neutral: rgba(16, 48, 92, 0.13);
-            --border: 1px solid rgba(16, 48, 92, 0.13);
-            --tank-bg: #dfeaf5;
-            --tank-empty: rgba(16, 48, 92, 0.085);
-            --badge-bg: rgba(250, 253, 255, 0.90);
-            --badge-border: rgba(16, 48, 92, 0.16);
-            --track-muted: rgba(16, 48, 92, 0.18);
-            --chart-grid: rgba(16, 48, 92, 0.10);
-            --chart-text: rgba(28, 52, 80, 0.70);
-            --sun-text-shadow: none;
-            --c1: #0066db;
-            --c2: #d97d00;
-            --c3: #dc2e5c;
-            --c-neutral: #566d85;
-        }
-
-        [data-theme="bauhaus"] {
-            --is-light: 1;
-            --color-scheme: light;
-            --bg: #efece4;
-            --surface: #faf8f2;
-            --surface-high: #e8e4d8;
-            --on-surface: #1a1917;
-            --on-surface-variant: #5e5a52;
-            --border-neutral: rgba(30, 28, 24, 0.14);
-            --border: 1px solid rgba(30, 28, 24, 0.14);
-            --tank-bg: #e4e0d5;
-            --tank-empty: rgba(30, 28, 24, 0.085);
-            --badge-bg: rgba(250, 248, 242, 0.92);
-            --badge-border: rgba(30, 28, 24, 0.16);
-            --track-muted: rgba(30, 28, 24, 0.20);
-            --chart-grid: rgba(30, 28, 24, 0.10);
-            --chart-text: rgba(45, 42, 36, 0.70);
-            --sun-text-shadow: none;
-            --c1: #dc261e;
-            --c2: #1450cc;
-            --c3: #c98600;
-            --c-neutral: #635e54;
-        }
-
-        [data-theme="nordicfrost"] {
-            --is-light: 1;
-            --color-scheme: light;
-            --bg: #ecf4f7;
-            --surface: #f8fcfd;
-            --surface-high: #e0eef2;
-            --on-surface: #10242c;
-            --on-surface-variant: #496773;
-            --border-neutral: rgba(16, 56, 72, 0.13);
-            --border: 1px solid rgba(16, 56, 72, 0.13);
-            --tank-bg: #dcebf0;
-            --tank-empty: rgba(16, 56, 72, 0.085);
-            --badge-bg: rgba(248, 252, 253, 0.90);
-            --badge-border: rgba(16, 56, 72, 0.16);
-            --track-muted: rgba(16, 56, 72, 0.18);
-            --chart-grid: rgba(16, 56, 72, 0.10);
-            --chart-text: rgba(28, 56, 68, 0.70);
-            --sun-text-shadow: none;
-            --c1: #007c94;
-            --c2: #6e3df5;
-            --c3: #0e8a5e;
-            --c-neutral: #546d78;
+            --c1: #167a46;
+            --c2: #c93732;
+            --c3: #ba7c00;
+            --c-neutral: #4b6652;
+            --bat-high: #167a46;
+            --bat-mid: #ba7c00;
+            --bat-low: #c93732;
         }
 
         /* =========================================================================
@@ -213,6 +241,8 @@
             --tertiary: var(--c1);
             --primary-container: color-mix(in srgb, var(--c1) 20%, var(--surface-high));
             --on-primary-container: var(--on-surface);
+            --icon-color: var(--c1);
+            --free-val-color: var(--c3);
             --accent-refresh: var(--c1);
             --accent-flow-solar: var(--c1);
             --accent-flow-grid: var(--c1);
@@ -233,10 +263,12 @@
             --tertiary: var(--c3);
             --primary-container: color-mix(in srgb, var(--c2) 20%, var(--surface-high));
             --on-primary-container: var(--on-surface);
+            --icon-color: var(--c2);
+            --free-val-color: var(--c3);
             --accent-refresh: var(--c2);
             --accent-flow-solar: var(--c3);
-            --accent-flow-grid: var(--c1);
-            --accent-flow-load: var(--c2);
+            --accent-flow-grid: var(--c3);
+            --accent-flow-load: var(--c3);
             --accent-flow-bat: var(--c3);
             --accent-sun-day: var(--c3);
             --accent-sun-night: var(--c2);
@@ -253,6 +285,8 @@
             --tertiary: var(--c-neutral);
             --primary-container: color-mix(in srgb, var(--c-neutral) 18%, var(--surface-high));
             --on-primary-container: var(--on-surface);
+            --icon-color: var(--c-neutral);
+            --free-val-color: var(--c3);
             --accent-refresh: var(--c-neutral);
             --accent-flow-solar: var(--c-neutral);
             --accent-flow-grid: var(--c-neutral);
@@ -266,49 +300,19 @@
             --bolt-color: #f59e0b;
             --card-border-accent: var(--border-neutral);
         }
-        [data-theme="kyotomatcha"][data-palette="fruitsalad"],
-        [data-theme="amalficoast"][data-palette="fruitsalad"],
-        [data-theme="bauhaus"][data-palette="fruitsalad"],
-        [data-theme="nordicfrost"][data-palette="fruitsalad"] {
-            --bolt-color: #d97706;
+
+        [data-theme="kyotoday"][data-palette="fruitsalad"],
+        [data-theme="crimsondawn"][data-palette="fruitsalad"],
+        [data-theme="tidallagoon"][data-palette="fruitsalad"],
+        [data-theme="matchagrove"][data-palette="fruitsalad"] {
+            --bolt-color: #b45309;
         }
 
-        [data-palette="fruitsalad"] {
-            --primary: var(--c1);
-            --secondary: var(--c2);
-            --tertiary: var(--c3);
-            --primary-container: color-mix(in srgb, var(--c2) 20%, var(--surface-high));
-            --on-primary-container: var(--on-surface);
-            --accent-refresh: var(--c2);
-            --accent-flow-solar: var(--c3);
-            --accent-flow-grid: var(--c1);
-            --accent-flow-load: var(--c2);
-            --accent-flow-bat: var(--c3);
-            --accent-sun-day: var(--c3);
-            --accent-sun-night: var(--c2);
-            --accent-stat-a: var(--c1);
-            --accent-stat-b: var(--c2);
-            --accent-stat-c: var(--c3);
-            --card-border-accent: color-mix(in srgb, var(--c2) 22%, var(--border-neutral));
-        }
-
-        [data-palette="neutral"] {
-            --primary: var(--c-neutral);
-            --secondary: var(--c-neutral);
-            --tertiary: var(--c-neutral);
-            --primary-container: color-mix(in srgb, var(--c-neutral) 18%, var(--surface-high));
-            --on-primary-container: var(--on-surface);
-            --accent-refresh: var(--c-neutral);
-            --accent-flow-solar: var(--c-neutral);
-            --accent-flow-grid: var(--c-neutral);
-            --accent-flow-load: var(--c-neutral);
-            --accent-flow-bat: var(--c-neutral);
-            --accent-sun-day: var(--c-neutral);
-            --accent-sun-night: var(--c-neutral);
-            --accent-stat-a: var(--c-neutral);
-            --accent-stat-b: var(--c-neutral);
-            --accent-stat-c: var(--c-neutral);
-            --card-border-accent: var(--border-neutral);
+        [data-theme="kyotoday"],
+        [data-theme="crimsondawn"],
+        [data-theme="tidallagoon"],
+        [data-theme="matchagrove"] {
+            --free-val-color: color-mix(in srgb, var(--c3) 82%, var(--on-surface));
         }
 
         /* =========================================================================
@@ -336,6 +340,8 @@
             grid-template-rows: 2.15fr 1fr;
             gap: clamp(8px, 0.9vw, 14px);
             --icon-size: clamp(38px, 4.5vh, 58px);
+            --bold-size: clamp(1.32rem, 1.62vw, 1.98rem);
+            --sub-size: clamp(0.80rem, 0.88vw, 1.06rem);
         }
 
         .card {
@@ -363,7 +369,7 @@
             flex-shrink: 0;
             border-radius: 16px;
             background: var(--tank-bg);
-            border: var(--border);
+            border: 1.5px solid color-mix(in srgb, var(--c1) 52%, var(--border-neutral));
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -391,21 +397,21 @@
             max-width: 92%;
         }
         .bat-pct {
-            font-size: clamp(1.35rem, 1.85vw, 2.25rem);
+            font-size: var(--bold-size);
             font-weight: 700;
             line-height: 1.05;
             letter-spacing: -0.02em;
             color: var(--on-surface);
         }
         .bat-kwh {
-            font-size: clamp(0.76rem, 0.88vw, 1.02rem);
-            font-weight: 500;
+            font-size: var(--sub-size);
+            font-weight: 400;
             color: var(--on-surface-variant);
         }
         .bat-eta {
-            font-size: clamp(0.70rem, 0.78vw, 0.90rem);
-            font-weight: 600;
-            color: var(--primary);
+            font-size: var(--sub-size);
+            font-weight: 400;
+            color: var(--on-surface-variant);
             margin-top: 2px;
         }
 
@@ -426,18 +432,21 @@
         .flow-path {
             fill: none;
             stroke: var(--track-muted);
-            stroke-width: 2.2;
-            stroke-dasharray: 5 6;
+            stroke-width: 2.6;
+            stroke-dasharray: 6 10;
             stroke-linecap: round;
         }
         .flow-path.active {
             stroke: var(--primary);
-            stroke-width: 2.8;
-            stroke-dasharray: 7 7;
-            animation: flowDashFwd 1.15s linear infinite;
+            stroke-width: 4.1;
+            stroke-dasharray: 8.5 13.5;
+            animation: flowDashFwd 1.35s linear infinite;
         }
         .flow-path.active.rev {
-            animation: flowDashRev 1.15s linear infinite;
+            animation: flowDashRev 1.35s linear infinite;
+        }
+        #pathBat:not(.active) {
+            animation: none;
         }
         #pathSolar.active { stroke: var(--accent-flow-solar); }
         #pathGrid.active  { stroke: var(--accent-flow-grid); }
@@ -445,12 +454,12 @@
         #pathBat.active   { stroke: var(--accent-flow-bat); }
 
         @keyframes flowDashFwd {
-            from { stroke-dashoffset: 28; }
+            from { stroke-dashoffset: 44; }
             to   { stroke-dashoffset: 0; }
         }
         @keyframes flowDashRev {
             from { stroke-dashoffset: 0; }
-            to   { stroke-dashoffset: 28; }
+            to   { stroke-dashoffset: 44; }
         }
 
         .flow-node {
@@ -474,7 +483,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--primary);
+            color: var(--icon-color, var(--primary));
         }
         .node-icon svg {
             width: 100%;
@@ -489,12 +498,13 @@
         .stat-icon svg g path {
             fill: var(--bolt-color, #facc15);
         }
-        [data-palette="fruitsalad"] #nodeSolar .node-icon { color: var(--accent-flow-solar); }
-        [data-palette="fruitsalad"] #nodeInverter .node-icon { color: var(--primary); }
-        [data-palette="fruitsalad"] #nodeGrid .node-icon  { color: var(--accent-flow-grid); }
-        [data-palette="fruitsalad"] #nodeLoad .node-icon  { color: var(--accent-flow-load); }
+        .node-lbl {
+            font-size: var(--sub-size);
+            font-weight: 400;
+            color: var(--on-surface-variant);
+        }
         .node-val {
-            font-size: clamp(1.32rem, 1.62vw, 1.98rem);
+            font-size: var(--bold-size);
             font-weight: 700;
             color: var(--on-surface);
             line-height: 1.1;
@@ -577,7 +587,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            color: var(--accent-refresh);
+            color: var(--icon-color, var(--accent-refresh));
         }
         .refresh-icon-wrap svg {
             width: 56%;
@@ -601,14 +611,14 @@
             gap: 2px;
         }
         .refresh-main-lbl {
-            font-size: clamp(1.1rem, 1.35vw, 1.65rem);
+            font-size: var(--bold-size);
             font-weight: 700;
             line-height: 1.1;
             color: var(--on-surface);
         }
         .refresh-quota {
-            font-size: clamp(0.78rem, 0.86vw, 1.02rem);
-            font-weight: 500;
+            font-size: var(--sub-size);
+            font-weight: 400;
             color: var(--on-surface-variant);
         }
         .refresh-right {
@@ -622,15 +632,15 @@
             min-width: 0;
         }
         .refresh-bne {
-            font-size: clamp(1.12rem, 1.38vw, 1.68rem);
+            font-size: var(--bold-size);
             font-weight: 700;
             line-height: 1.1;
             color: var(--on-surface);
             white-space: nowrap;
         }
         .refresh-times {
-            font-size: clamp(0.84rem, 0.96vw, 1.16rem);
-            font-weight: 600;
+            font-size: var(--sub-size);
+            font-weight: 400;
             color: var(--on-surface-variant);
             white-space: nowrap;
         }
@@ -654,12 +664,12 @@
         }
         .sun-side.right { text-align: right; }
         .sun-lbl {
-            font-size: clamp(0.76rem, 0.86vw, 1.04rem);
-            font-weight: 500;
+            font-size: var(--sub-size);
+            font-weight: 400;
             color: var(--on-surface-variant);
         }
         .sun-val {
-            font-size: clamp(1.05rem, 1.28vw, 1.58rem);
+            font-size: var(--bold-size);
             font-weight: 700;
             line-height: 1.05;
             color: var(--on-surface);
@@ -681,31 +691,31 @@
         }
         .sun-flow-path {
             fill: none;
-            stroke-width: 3.4;
-            stroke-dasharray: 7 11;
+            stroke-width: 4.1;
+            stroke-dasharray: 8.5 13.5;
             stroke-linecap: round;
-            opacity: 0.92;
+            opacity: 0.94;
             animation: sunFlowFwd 1.35s linear infinite;
         }
         .sun-flow-path.rev {
             animation: sunFlowRev 1.35s linear infinite;
         }
         @keyframes sunFlowFwd {
-            from { stroke-dashoffset: 36; }
+            from { stroke-dashoffset: 44; }
             to   { stroke-dashoffset: 0; }
         }
         @keyframes sunFlowRev {
             from { stroke-dashoffset: 0; }
-            to   { stroke-dashoffset: 36; }
+            to   { stroke-dashoffset: 44; }
         }
         .sun-rem {
             position: absolute;
             bottom: clamp(4px, 0.7vh, 10px);
             left: 50%;
             transform: translateX(-50%);
-            font-size: clamp(0.82rem, 0.92vw, 1.14rem);
-            font-weight: 600;
-            color: var(--on-surface);
+            font-size: var(--sub-size);
+            font-weight: 400;
+            color: var(--on-surface-variant);
             white-space: nowrap;
             text-shadow: var(--sun-text-shadow);
             pointer-events: none;
@@ -721,12 +731,37 @@
             gap: 8px;
             min-height: 0;
         }
+        .chart-card.zoomed {
+            position: fixed;
+            inset: clamp(8px, 1vw, 16px);
+            z-index: 90;
+            contain: none;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
+            border-color: color-mix(in srgb, var(--primary) 42%, var(--border-neutral));
+        }
+        .chart-zoom-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.68);
+            z-index: 85;
+            display: none;
+        }
+        .chart-zoom-backdrop.open {
+            display: block;
+        }
         .chart-header {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+        }
+        .chart-top-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
+            width: 100%;
             flex-wrap: wrap;
-            gap: 6px;
         }
         .chart-controls {
             display: flex;
@@ -734,117 +769,183 @@
             gap: 5px;
             flex-wrap: wrap;
         }
+        .zoom-graph-btn {
+            height: 35px;
+            padding: 0 15px;
+            border-radius: 999px;
+            background: var(--surface-high);
+            border: var(--border);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .zoom-graph-btn:hover {
+            border-color: var(--primary);
+        }
+        .zoom-graph-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        [data-theme="bioluminescence"] .zoom-graph-btn.active,
+        [data-theme="nordicpine"] .zoom-graph-btn.active {
+            color: #061411;
+        }
+        .zoom-graph-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
         .seg-group {
             display: inline-flex;
             align-items: center;
+            gap: 3px;
+            padding: 3px;
+            border-radius: 999px;
             background: var(--surface-high);
             border: var(--border);
-            border-radius: 999px;
-            padding: 2px;
         }
         .seg-btn {
-            height: 26px;
-            padding: 0 11px;
+            height: 30px;
+            padding: 0 14px;
             border-radius: 999px;
             border: none;
             background: transparent;
             color: var(--on-surface-variant);
             font-family: inherit;
-            font-size: 0.78rem;
-            font-weight: 600;
+            font-size: 0.94rem;
+            font-weight: 500;
             cursor: pointer;
             transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .seg-btn:hover {
+            color: var(--on-surface);
         }
         .seg-btn.active {
             background: var(--primary);
             color: #ffffff;
+            font-weight: 600;
         }
         [data-theme="bioluminescence"] .seg-btn.active,
-        [data-theme="cybersavanna"] .seg-btn.active {
-            color: #0b1114;
+        [data-theme="nordicpine"] .seg-btn.active {
+            color: #061411;
         }
         .nav-icon-btn {
-            width: 28px;
-            height: 28px;
+            width: 35px;
+            height: 35px;
             border-radius: 50%;
-            border: var(--border);
             background: var(--surface-high);
+            border: var(--border);
             color: var(--on-surface);
             font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-size: 1.2rem;
+            line-height: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .nav-icon-btn:hover {
+            border-color: var(--primary);
         }
         .date-input {
-            height: 28px;
-            padding: 0 10px;
+            height: 35px;
+            padding: 0 12px;
             border-radius: 999px;
             background: var(--surface-high);
             border: var(--border);
             color: var(--on-surface);
             font-family: inherit;
-            font-size: 0.78rem;
-            font-weight: 600;
+            font-size: 0.92rem;
+            font-weight: 500;
             color-scheme: var(--color-scheme);
             outline: none;
             cursor: pointer;
         }
+        .date-input:focus {
+            border-color: var(--primary);
+        }
         .today-btn {
-            height: 28px;
-            padding: 0 10px;
+            height: 35px;
+            padding: 0 14px;
             border-radius: 999px;
             background: var(--primary-container);
-            border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+            border: 1px solid color-mix(in srgb, var(--primary) 36%, transparent);
             color: var(--on-primary-container);
             font-family: inherit;
-            font-size: 0.76rem;
+            font-size: 0.92rem;
             font-weight: 600;
-            cursor: pointer;
             display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .today-btn:hover {
+            border-color: var(--primary);
         }
         .legend-row {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
         .legend-pill {
-            height: 26px;
-            padding: 0 9px;
+            height: 33px;
+            padding: 0 13px;
             border-radius: 999px;
             background: var(--surface-high);
             border: var(--border);
             color: var(--on-surface);
             font-family: inherit;
-            font-size: 0.75rem;
-            font-weight: 600;
+            font-size: 0.90rem;
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 7px;
             cursor: pointer;
-            transition: opacity 0.15s ease;
+            transition: opacity 0.15s ease, border-color 0.15s ease;
         }
-        .legend-pill.off { opacity: 0.35; }
+        .legend-pill:hover {
+            border-color: var(--primary);
+        }
+        .legend-pill.off {
+            opacity: 0.36;
+        }
         .legend-dot {
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
             flex-shrink: 0;
         }
-
+        [data-theme="kyotoday"] .legend-pill[data-series="free"] .legend-dot,
+        [data-theme="crimsondawn"] .legend-pill[data-series="free"] .legend-dot,
+        [data-theme="tidallagoon"] .legend-pill[data-series="free"] .legend-dot,
+        [data-theme="matchagrove"] .legend-pill[data-series="free"] .legend-dot {
+            background: #334155 !important;
+        }
         .chart-canvas-wrap {
             position: relative;
             flex: 1;
             min-height: 0;
             width: 100%;
+            overflow: hidden;
         }
         #powerChart {
+            display: block;
             width: 100%;
             height: 100%;
-            display: block;
         }
         .chart-empty {
             position: absolute;
@@ -854,26 +955,27 @@
             justify-content: center;
             text-align: center;
             padding: 16px;
+            font-size: var(--sub-size);
             color: var(--on-surface-variant);
-            font-size: 0.9rem;
             pointer-events: none;
         }
         .chart-tooltip {
             position: absolute;
             display: none;
-            z-index: 10;
-            min-width: 168px;
+            z-index: 12;
+            min-width: 175px;
             padding: 10px 12px;
             border-radius: 12px;
-            background: var(--badge-bg);
-            border: 1px solid var(--badge-border);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+            background: var(--surface-high);
+            border: 1px solid var(--border-neutral);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
             pointer-events: none;
-            font-size: 0.78rem;
+            color: var(--on-surface);
         }
         .tt-head {
+            font-size: 0.80rem;
             font-weight: 700;
-            color: var(--on-surface);
+            color: var(--on-surface-variant);
             margin-bottom: 5px;
             padding-bottom: 4px;
             border-bottom: 1px solid var(--border-neutral);
@@ -882,74 +984,88 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding: 1.5px 0;
+            gap: 12px;
+            font-size: 0.80rem;
+            padding: 2px 0;
             color: var(--on-surface);
         }
 
-        /* --- BOTTOM RIGHT: 2x4 COMPACT STATS GRID --- */
+        /* --- BOTTOM RIGHT: 2x4 STATS GRID --- */
         .stats-grid {
             grid-column: 2;
             grid-row: 2;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: repeat(4, 1fr);
-            gap: clamp(6px, 0.65vw, 10px);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(4, minmax(0, 1fr));
+            gap: clamp(8px, 0.9vw, 14px);
             min-height: 0;
         }
         .stat-chip {
-            padding: clamp(3px, 0.4vh, 7px) clamp(10px, 1vw, 16px);
+            padding: clamp(4px, 0.45vh, 8px) clamp(8px, 0.78vw, 14px);
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             min-height: 0;
+            min-width: 0;
         }
         .stat-text {
             display: flex;
             flex-direction: column;
             justify-content: center;
+            flex: 1;
             min-width: 0;
-            gap: 1px;
+            gap: 2px;
         }
-        .stat-val-row {
+        .stat-inline-row {
             display: flex;
             align-items: baseline;
-            gap: 4px;
+            flex-wrap: nowrap;
+            gap: 5px;
+            min-width: 0;
+            overflow: hidden;
         }
         .stat-val {
-            font-size: clamp(1rem, 1.25vw, 1.5rem);
+            font-size: var(--bold-size);
             font-weight: 700;
             line-height: 1.05;
             color: var(--on-surface);
+            flex-shrink: 0;
+        }
+        #freeToday,
+        #freeMonth {
+            color: var(--free-val-color, var(--c3));
         }
         .stat-unit {
-            font-size: clamp(0.70rem, 0.78vw, 0.88rem);
-            font-weight: 500;
+            font-size: var(--sub-size);
+            font-weight: 400;
             color: var(--on-surface-variant);
+            flex-shrink: 0;
+            white-space: nowrap;
         }
         .stat-lbl {
-            font-size: clamp(0.68rem, 0.76vw, 0.88rem);
-            font-weight: 500;
+            font-size: var(--sub-size);
+            font-weight: 400;
             color: var(--on-surface-variant);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            min-width: 0;
         }
         .free-bar {
             width: 100%;
             height: 4px;
             border-radius: 999px;
             background: var(--track-muted);
-            margin-top: 3px;
+            margin-top: 2px;
             overflow: hidden;
         }
         .free-fill {
             height: 100%;
             width: 0%;
             border-radius: 999px;
-            background: var(--accent-stat-b);
+            background: var(--free-val-color, var(--accent-stat-b));
             transition: width 0.35s ease;
         }
         .stat-icon {
@@ -959,13 +1075,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--primary);
+            color: var(--icon-color, var(--primary));
         }
-        [data-palette="fruitsalad"] .stat-chip[data-cat="solar"] .stat-icon { color: var(--accent-flow-solar); }
-        [data-palette="fruitsalad"] .stat-chip[data-cat="load"] .stat-icon  { color: var(--accent-flow-load); }
-        [data-palette="fruitsalad"] .stat-chip[data-cat="grid"] .stat-icon  { color: var(--accent-flow-grid); }
-        [data-palette="fruitsalad"] .stat-chip[data-cat="bat"] .stat-icon   { color: var(--accent-flow-bat); }
-        [data-palette="fruitsalad"] .stat-chip[data-cat="free"] .stat-icon  { color: var(--accent-stat-b); }
         .stat-icon svg {
             width: 100%;
             height: 100%;
@@ -975,15 +1086,11 @@
             stroke-linecap: round;
             stroke-linejoin: round;
         }
-
-        /* =========================================================================
-           4. OFF-SCREEN BELOW-FOLD DIVIDER, THEMES, PALETTES & API BAR
-           ========================================================================= */
         .below-fold-divider {
             width: 100%;
             height: 1px;
             background: var(--border-neutral);
-            margin: 6px 0 0;
+            margin: 4px 0 0;
         }
         .settings-panel {
             width: 100%;
@@ -1107,8 +1214,8 @@
             color: #ffffff;
         }
         [data-theme="bioluminescence"] .btn-pill.primary,
-        [data-theme="cybersavanna"] .btn-pill.primary {
-            color: #0b1114;
+        [data-theme="nordicpine"] .btn-pill.primary {
+            color: #061411;
         }
 
         /* =========================================================================
@@ -1227,6 +1334,7 @@
             .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .palette-grid { grid-template-columns: 1fr; }
             .form-grid { grid-template-columns: 1fr; }
+            .stat-inline-row { flex-wrap: wrap; }
         }
     </style>
 </head>
@@ -1301,7 +1409,7 @@
                         <svg viewBox="0 0 64 64">
                             <path d="M10 30 L32 11 L54 30"></path>
                             <path d="M17 28 V54 H47 V28"></path>
-                            <g transform="translate(32 41)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                            <g transform="translate(32 35)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
                         </svg>
                     </div>
                     <span class="node-lbl">Consumption</span>
@@ -1311,18 +1419,29 @@
         </section>
 
         <!-- TOP RIGHT: 24-HOUR POWER PROFILE GRAPH -->
-        <section class="card chart-card">
+        <section class="card chart-card" id="chartCard">
             <div class="chart-header">
-                <div class="chart-controls">
-                    <div class="seg-group">
-                        <button type="button" class="seg-btn active" data-mode="day">Day</button>
-                        <button type="button" class="seg-btn" data-mode="week">Week</button>
-                        <button type="button" class="seg-btn" data-mode="month">Month</button>
+                <div class="chart-top-row">
+                    <div class="chart-controls">
+                        <div class="seg-group">
+                            <button type="button" class="seg-btn active" data-mode="day">Day</button>
+                            <button type="button" class="seg-btn" data-mode="week">Week</button>
+                            <button type="button" class="seg-btn" data-mode="month">Month</button>
+                        </div>
+                        <button type="button" class="nav-icon-btn" id="datePrevBtn" aria-label="Previous">&#8249;</button>
+                        <input type="date" class="date-input" id="chartDateInput">
+                        <button type="button" class="nav-icon-btn" id="dateNextBtn" aria-label="Next">&#8250;</button>
+                        <button type="button" class="today-btn" id="todayBtn">Today</button>
                     </div>
-                    <button type="button" class="nav-icon-btn" id="datePrevBtn" aria-label="Previous">&#8249;</button>
-                    <input type="date" class="date-input" id="chartDateInput">
-                    <button type="button" class="nav-icon-btn" id="dateNextBtn" aria-label="Next">&#8250;</button>
-                    <button type="button" class="today-btn" id="todayBtn">Today</button>
+                    <button type="button" class="zoom-graph-btn" id="zoomGraphBtn" aria-label="Zoom Graph">
+                        <svg id="zoomGraphIcon" viewBox="0 0 24 24">
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <polyline points="9 21 3 21 3 15"></polyline>
+                            <line x1="21" y1="3" x2="14" y2="10"></line>
+                            <line x1="3" y1="21" x2="10" y2="14"></line>
+                        </svg>
+                        <span id="zoomGraphLabel">Zoom Graph</span>
+                    </button>
                 </div>
 
                 <div class="legend-row" id="legendRow">
@@ -1383,7 +1502,7 @@
                                 <rect id="sunRemClipRect" x="0" y="0" width="0" height="120"></rect>
                             </clipPath>
                         </defs>
-                        <path id="sunArcTrack" fill="none" stroke="var(--track-muted)" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" clip-path="url(#sunRemainClip)"></path>
+                        <path id="sunArcTrack" fill="none" stroke="var(--track-muted)" stroke-width="3.6" stroke-dasharray="6 9" stroke-linecap="round" clip-path="url(#sunRemainClip)"></path>
                         <path id="sunArcFlow"  class="sun-flow-path" stroke="var(--accent-sun-day)" clip-path="url(#sunElapsedClip)"></path>
                         <g id="celestialBody" transform="translate(0, 0)">
                             <circle id="sunHaloOuter" cx="0" cy="0" r="18" fill="none" stroke="var(--accent-sun-day)" stroke-width="1.6" opacity="0.25"></circle>
@@ -1415,8 +1534,11 @@
         <section class="stats-grid">
             <div class="card stat-chip" data-cat="free">
                 <div class="stat-text">
-                    <div class="stat-val-row"><span class="stat-val tabular" id="freeToday">0.00</span><span class="stat-unit">kWh</span></div>
-                    <span class="stat-lbl">Free 11am–3pm</span>
+                    <div class="stat-inline-row">
+                        <span class="stat-val tabular" id="freeToday">0.00</span>
+                        <span class="stat-unit">kWh</span>
+                        <span class="stat-lbl">Free 11am–3pm</span>
+                    </div>
                 </div>
                 <div class="stat-icon">
                     <svg viewBox="0 0 64 64">
@@ -1433,9 +1555,12 @@
             </div>
 
             <div class="card stat-chip" data-cat="free">
-                <div class="stat-text" style="width:100%">
-                    <div class="stat-val-row"><span class="stat-val tabular" id="freeMonth">0.00</span><span class="stat-unit">/ 744</span></div>
-                    <span class="stat-lbl">Free Window Monthly Usage</span>
+                <div class="stat-text">
+                    <div class="stat-inline-row">
+                        <span class="stat-val tabular" id="freeMonth">0.00</span>
+                        <span class="stat-unit">/ 744</span>
+                        <span class="stat-lbl">Free Monthly Usage</span>
+                    </div>
                     <div class="free-bar"><div class="free-fill" id="freeMonthFill"></div></div>
                 </div>
                 <div class="stat-icon">
@@ -1451,8 +1576,11 @@
 
             <div class="card stat-chip" data-cat="solar">
                 <div class="stat-text">
-                    <div class="stat-val-row"><span class="stat-val tabular" id="dProd">0.00</span><span class="stat-unit">kWh</span></div>
-                    <span class="stat-lbl">Daily Production</span>
+                    <div class="stat-inline-row">
+                        <span class="stat-val tabular" id="dProd">0.00</span>
+                        <span class="stat-unit">kWh</span>
+                        <span class="stat-lbl">Daily Production</span>
+                    </div>
                 </div>
                 <div class="stat-icon">
                     <svg viewBox="0 0 64 64">
@@ -1469,22 +1597,28 @@
 
             <div class="card stat-chip" data-cat="load">
                 <div class="stat-text">
-                    <div class="stat-val-row"><span class="stat-val tabular" id="dCons">0.00</span><span class="stat-unit">kWh</span></div>
-                    <span class="stat-lbl">Daily Consumption</span>
+                    <div class="stat-inline-row">
+                        <span class="stat-val tabular" id="dCons">0.00</span>
+                        <span class="stat-unit">kWh</span>
+                        <span class="stat-lbl">Daily Consumption</span>
+                    </div>
                 </div>
                 <div class="stat-icon">
                     <svg viewBox="0 0 64 64">
                         <path d="M10 30 L32 11 L54 30"></path>
                         <path d="M17 28 V54 H47 V28"></path>
-                        <g transform="translate(32 41)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        <g transform="translate(32 35)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
                     </svg>
                 </div>
             </div>
 
             <div class="card stat-chip" data-cat="bat">
                 <div class="stat-text">
-                    <div class="stat-val-row"><span class="stat-val tabular" id="dDis">0.00</span><span class="stat-unit">kWh</span></div>
-                    <span class="stat-lbl">Daily Discharging</span>
+                    <div class="stat-inline-row">
+                        <span class="stat-val tabular" id="dDis">0.00</span>
+                        <span class="stat-unit">kWh</span>
+                        <span class="stat-lbl">Daily Discharging</span>
+                    </div>
                 </div>
                 <div class="stat-icon">
                     <svg viewBox="0 0 64 64">
@@ -1498,8 +1632,11 @@
 
             <div class="card stat-chip" data-cat="bat">
                 <div class="stat-text">
-                    <div class="stat-val-row"><span class="stat-val tabular" id="dChg">0.00</span><span class="stat-unit">kWh</span></div>
-                    <span class="stat-lbl">Daily Charging</span>
+                    <div class="stat-inline-row">
+                        <span class="stat-val tabular" id="dChg">0.00</span>
+                        <span class="stat-unit">kWh</span>
+                        <span class="stat-lbl">Daily Charging</span>
+                    </div>
                 </div>
                 <div class="stat-icon">
                     <svg viewBox="0 0 64 64">
@@ -1513,8 +1650,11 @@
 
             <div class="card stat-chip" data-cat="grid">
                 <div class="stat-text">
-                    <div class="stat-val-row"><span class="stat-val tabular" id="dBuy">0.00</span><span class="stat-unit">kWh</span></div>
-                    <span class="stat-lbl">Daily Purchase</span>
+                    <div class="stat-inline-row">
+                        <span class="stat-val tabular" id="dBuy">0.00</span>
+                        <span class="stat-unit">kWh</span>
+                        <span class="stat-lbl">Daily Purchase</span>
+                    </div>
                 </div>
                 <div class="stat-icon">
                     <svg viewBox="0 0 64 64">
@@ -1528,8 +1668,11 @@
 
             <div class="card stat-chip" data-cat="grid">
                 <div class="stat-text">
-                    <div class="stat-val-row"><span class="stat-val tabular" id="dFeed">0.00</span><span class="stat-unit">kWh</span></div>
-                    <span class="stat-lbl">Daily Feed-In</span>
+                    <div class="stat-inline-row">
+                        <span class="stat-val tabular" id="dFeed">0.00</span>
+                        <span class="stat-unit">kWh</span>
+                        <span class="stat-lbl">Daily Feed-In</span>
+                    </div>
                 </div>
                 <div class="stat-icon">
                     <svg viewBox="0 0 64 64">
@@ -1553,37 +1696,37 @@
         <div class="settings-group">
             <span class="settings-group-lbl">Themes</span>
             <div class="theme-grid">
-                <button type="button" class="theme-btn" data-theme="tokyonight" style="--chip-tint:#4da6ff">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#4da6ff"></span><span class="swatch-dot" style="background:#ff4da6"></span><span class="swatch-dot" style="background:#2ef5c8"></span></span>
+                <button type="button" class="theme-btn" data-theme="tokyonight" style="--chip-tint:#38b6ff">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#38b6ff"></span><span class="swatch-dot" style="background:#ff4d8d"></span><span class="swatch-dot" style="background:#ffc145"></span></span>
                     <span>Tokyo Night</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="dracula" style="--chip-tint:#ff385c">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#ff385c"></span><span class="swatch-dot" style="background:#c06bff"></span><span class="swatch-dot" style="background:#ff944d"></span></span>
+                <button type="button" class="theme-btn" data-theme="dracula" style="--chip-tint:#ff3366">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#ff3366"></span><span class="swatch-dot" style="background:#b774ff"></span><span class="swatch-dot" style="background:#ff9e44"></span></span>
                     <span>Dracula</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="bioluminescence" style="--chip-tint:#1ef2c8">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#1ef2c8"></span><span class="swatch-dot" style="background:#5c8dff"></span><span class="swatch-dot" style="background:#ff7766"></span></span>
+                <button type="button" class="theme-btn" data-theme="bioluminescence" style="--chip-tint:#00e5be">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#00e5be"></span><span class="swatch-dot" style="background:#ff5e6c"></span><span class="swatch-dot" style="background:#ffd166"></span></span>
                     <span>Bioluminescence</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="cybersavanna" style="--chip-tint:#ffb829">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#ffb829"></span><span class="swatch-dot" style="background:#ff5e3a"></span><span class="swatch-dot" style="background:#34e09e"></span></span>
-                    <span>Cyber Savanna</span>
+                <button type="button" class="theme-btn" data-theme="nordicpine" style="--chip-tint:#22e58b">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#22e58b"></span><span class="swatch-dot" style="background:#ff5a5f"></span><span class="swatch-dot" style="background:#f5b82e"></span></span>
+                    <span>Nordic Pine</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="kyotomatcha" style="--chip-tint:#148546">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#148546"></span><span class="swatch-dot" style="background:#db325c"></span><span class="swatch-dot" style="background:#c97704"></span></span>
-                    <span>Kyoto Matcha</span>
+                <button type="button" class="theme-btn" data-theme="kyotoday" style="--chip-tint:#1665eb">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#1665eb"></span><span class="swatch-dot" style="background:#cf2663"></span><span class="swatch-dot" style="background:#c77600"></span></span>
+                    <span>Kyoto Day</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="amalficoast" style="--chip-tint:#0066db">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#0066db"></span><span class="swatch-dot" style="background:#d97d00"></span><span class="swatch-dot" style="background:#dc2e5c"></span></span>
-                    <span>Amalfi Coast</span>
+                <button type="button" class="theme-btn" data-theme="crimsondawn" style="--chip-tint:#c81b4b">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#c81b4b"></span><span class="swatch-dot" style="background:#7534c7"></span><span class="swatch-dot" style="background:#c76214"></span></span>
+                    <span>Crimson Dawn</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="bauhaus" style="--chip-tint:#dc261e">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#dc261e"></span><span class="swatch-dot" style="background:#1450cc"></span><span class="swatch-dot" style="background:#c98600"></span></span>
-                    <span>Bauhaus Paper</span>
+                <button type="button" class="theme-btn" data-theme="tidallagoon" style="--chip-tint:#007d71">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#007d71"></span><span class="swatch-dot" style="background:#d13847"></span><span class="swatch-dot" style="background:#c27800"></span></span>
+                    <span>Tidal Lagoon</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="nordicfrost" style="--chip-tint:#007c94">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#007c94"></span><span class="swatch-dot" style="background:#6e3df5"></span><span class="swatch-dot" style="background:#0e8a5e"></span></span>
-                    <span>Nordic Frost</span>
+                <button type="button" class="theme-btn" data-theme="matchagrove" style="--chip-tint:#167a46">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#167a46"></span><span class="swatch-dot" style="background:#c93732"></span><span class="swatch-dot" style="background:#ba7c00"></span></span>
+                    <span>Matcha Grove</span>
                 </button>
             </div>
         </div>
@@ -1614,6 +1757,9 @@
             <button type="button" class="btn-pill" id="openSettingsBtn">API Settings</button>
         </div>
     </footer>
+
+    <!-- FULLSCREEN GRAPH ZOOM BACKDROP -->
+    <div class="chart-zoom-backdrop" id="chartZoomBackdrop"></div>
 
     <!-- =========================================================================
          SOLARMAN CLOUD API SETTINGS MODAL
@@ -1668,6 +1814,7 @@
             const LOGGER_INTERVAL_SEC = 360; // ~6 minutes Solarman logger upload interval
             const BATTERY_CAPACITY_KWH = 30.0;
             const RESERVE_PCT = 5;
+            const BAT_ACTIVE_THRESHOLD_W = 80; // Unified standby deadzone across badge, line & tank
             const FREE_MONTHLY_LIMIT_KWH = 744;
             const CFG_KEY = 'solarman_api_cfg_v1';
             const TOKEN_KEY = 'solarman_api_token_v1';
@@ -1770,14 +1917,29 @@
             // =====================================================================
             // THEME & PALETTE ENGINE (Cached CSS Vars for Zero Per-Frame Style Reads)
             // =====================================================================
+            function hexToRgb(hex, fallback) {
+                const h = (hex || '').trim().replace('#', '');
+                if (h.length === 6) {
+                    const n = parseInt(h, 16);
+                    if (!Number.isNaN(n)) return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+                }
+                return fallback;
+            }
+
             const themeCache = {
                 isLight: false,
-                primary: '#4da6ff',
-                tankEmpty: 'rgba(180, 205, 255, 0.065)',
-                chartGrid: 'rgba(180, 205, 255, 0.09)',
-                chartText: 'rgba(185, 205, 240, 0.62)',
-                sunDay: '#4da6ff',
-                sunNight: '#ff4da6'
+                primary: '#38b6ff',
+                c1Hex: '#38b6ff',
+                c2Hex: '#ff4d8d',
+                c3Hex: '#ffc145',
+                batHigh: { r: 56, g: 182, b: 255 },
+                batMid:  { r: 255, g: 193, b: 69 },
+                batLow:  { r: 255, g: 77, b: 141 },
+                tankEmpty: 'rgba(160, 195, 255, 0.08)',
+                chartGrid: 'rgba(160, 195, 255, 0.09)',
+                chartText: 'rgba(185, 208, 244, 0.68)',
+                sunDay: '#38b6ff',
+                sunNight: '#ff4d8d'
             };
 
             function isLightTheme() {
@@ -1787,17 +1949,31 @@
             function refreshThemeCache() {
                 const cs = getComputedStyle(document.documentElement);
                 themeCache.isLight = cs.getPropertyValue('--is-light').trim() === '1';
-                themeCache.primary = cs.getPropertyValue('--primary').trim() || '#4da6ff';
-                themeCache.tankEmpty = cs.getPropertyValue('--tank-empty').trim() || 'rgba(180, 205, 255, 0.065)';
-                themeCache.chartGrid = cs.getPropertyValue('--chart-grid').trim() || 'rgba(180, 205, 255, 0.09)';
-                themeCache.chartText = cs.getPropertyValue('--chart-text').trim() || 'rgba(185, 205, 240, 0.62)';
+                themeCache.primary = cs.getPropertyValue('--primary').trim() || '#38b6ff';
+                themeCache.c1Hex = cs.getPropertyValue('--c1').trim() || '#38b6ff';
+                themeCache.c2Hex = cs.getPropertyValue('--c2').trim() || '#ff4d8d';
+                themeCache.c3Hex = cs.getPropertyValue('--c3').trim() || '#ffc145';
+                themeCache.batHigh = hexToRgb(cs.getPropertyValue('--bat-high'), { r: 56, g: 182, b: 255 });
+                themeCache.batMid  = hexToRgb(cs.getPropertyValue('--bat-mid'),  { r: 255, g: 193, b: 69 });
+                themeCache.batLow  = hexToRgb(cs.getPropertyValue('--bat-low'),  { r: 255, g: 77, b: 141 });
+                themeCache.tankEmpty = cs.getPropertyValue('--tank-empty').trim() || 'rgba(160, 195, 255, 0.08)';
+                themeCache.chartGrid = cs.getPropertyValue('--chart-grid').trim() || 'rgba(160, 195, 255, 0.09)';
+                themeCache.chartText = cs.getPropertyValue('--chart-text').trim() || 'rgba(185, 208, 244, 0.68)';
                 themeCache.sunDay = cs.getPropertyValue('--accent-sun-day').trim() || themeCache.primary;
                 themeCache.sunNight = cs.getPropertyValue('--accent-sun-night').trim() || themeCache.primary;
             }
 
             function applyTheme(themeId) {
-                const valid = ['tokyonight', 'dracula', 'bioluminescence', 'cybersavanna', 'kyotomatcha', 'amalficoast', 'bauhaus', 'nordicfrost'];
-                const chosen = valid.includes(themeId) ? themeId : 'tokyonight';
+                const legacyMap = {
+                    cybersavanna: 'nordicpine',
+                    kyotomatcha: 'matchagrove',
+                    amalficoast: 'kyotoday',
+                    bauhaus: 'crimsondawn',
+                    nordicfrost: 'tidallagoon'
+                };
+                const mapped = legacyMap[themeId] || themeId;
+                const valid = ['tokyonight', 'dracula', 'bioluminescence', 'nordicpine', 'kyotoday', 'crimsondawn', 'tidallagoon', 'matchagrove'];
+                const chosen = valid.includes(mapped) ? mapped : 'tokyonight';
                 document.documentElement.setAttribute('data-theme', chosen);
                 localStorage.setItem('solarman_m3_theme', chosen);
                 document.querySelectorAll('.theme-btn').forEach((btn) => {
@@ -1898,10 +2074,18 @@
                     el.setAttribute('class', cls);
                 };
 
+                if (!state.hasLiveData) {
+                    setFlow('pathSolar', false);
+                    setFlow('pathBat', false);
+                    setFlow('pathGrid', false);
+                    setFlow('pathLoad', false);
+                    return;
+                }
+
                 // Solar -> Inverter
                 setFlow('pathSolar', state.solarW > 30, false);
-                // Battery <-> Inverter (Solarman: positive batW = charging from inverter, negative = discharging to inverter)
-                setFlow('pathBat', Math.abs(state.batW) > 30, state.batW > 30);
+                // Battery <-> Inverter (stops traversing completely whenever battery is in standby)
+                setFlow('pathBat', Math.abs(state.batW) > BAT_ACTIVE_THRESHOLD_W, state.batW > BAT_ACTIVE_THRESHOLD_W);
                 // Inverter <-> Grid (positive gridW = exporting/feed-in; negative = importing from grid)
                 setFlow('pathGrid', Math.abs(state.gridW) > 30, state.gridW < -30);
                 // Inverter -> Consumption
@@ -1909,24 +2093,192 @@
             }
 
             // =====================================================================
-            // 60FPS DENSE MATRIX MICRO-CELL BATTERY INDICATOR
+            // 60FPS DENSE MATRIX MICRO-CELL BATTERY INDICATOR + 100% AUTONOMOUS SNAKE
             // =====================================================================
-            const batGeom = { W: 180, H: 400, dpr: 1, cols: 16, rows: 36, cellW: 8, cellH: 8, pitchX: 10, pitchY: 10, offX: 8, offY: 8 };
+            const batGeom = {
+                W: 180, H: 400, dpr: 1, cols: 16, rows: 36,
+                cellW: 8, cellH: 8, pitchX: 10, pitchY: 10, offX: 8, offY: 8,
+                badge: { c0: 3, c1: 12, r0: 15, r1: 21 }
+            };
             let matrixStreams = [];
 
+            // Self-playing retro Snake mini-game that wakes up at 100% SOC
+            const snake = {
+                body: [],
+                dir: { dc: 1, dr: 0 },
+                food: { c: 5, r: 5 },
+                lastStep: 0,
+                stepInterval: 0.125, // 8 moves/sec — smooth, crisp, tablet-friendly
+                eaten: 0,
+                maxEaten: 100, // Eats 100 blocks before resetting
+                resetFlash: 0,
+                initialized: false
+            };
+
+            function isInBadge(c, r) {
+                const b = batGeom.badge;
+                return c >= b.c0 && c <= b.c1 && r >= b.r0 && r <= b.r1;
+            }
+
+            function isSnakeCell(c, r, ignoreTail = false) {
+                const end = ignoreTail ? Math.max(0, snake.body.length - 1) : snake.body.length;
+                for (let i = 0; i < end; i++) {
+                    if (snake.body[i].c === c && snake.body[i].r === r) return true;
+                }
+                return false;
+            }
+
+            function placeSnakeFood(prefC = null, prefR = null) {
+                const { cols, rows } = batGeom;
+                if (prefC !== null && prefR !== null &&
+                    prefC >= 0 && prefC < cols && prefR >= 0 && prefR < rows &&
+                    !isSnakeCell(prefC, prefR)) {
+                    snake.food = { c: prefC, r: prefR };
+                    return;
+                }
+                // Spawn visible apples outside the badge first so they're easy to spot
+                for (let tries = 0; tries < 180; tries++) {
+                    const c = Math.floor(Math.random() * cols);
+                    const r = Math.floor(Math.random() * rows);
+                    if (!isInBadge(c, r) && !isSnakeCell(c, r)) {
+                        snake.food = { c, r };
+                        return;
+                    }
+                }
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        if (!isSnakeCell(c, r)) {
+                            snake.food = { c, r };
+                            return;
+                        }
+                    }
+                }
+            }
+
+            function resetSnake(tSec = 0) {
+                const { cols, rows } = batGeom;
+                const startR = Math.max(2, Math.min(rows - 3, batGeom.badge.r0 - 3 > 2 ? batGeom.badge.r0 - 3 : 2));
+                const startC = Math.max(5, Math.floor(cols / 2));
+                snake.body = [];
+                for (let i = 0; i < 5; i++) {
+                    snake.body.push({ c: Math.max(0, startC - i), r: startR });
+                }
+                snake.dir = { dc: 1, dr: 0 };
+                snake.eaten = 0;
+                snake.lastStep = tSec;
+                snake.initialized = true;
+                placeSnakeFood();
+            }
+
+            // Bounded BFS across the full grid (snake glides freely through the center badge!)
+            function countSafeSpace(sc, sr, limit = 64) {
+                const { cols, rows } = batGeom;
+                const visited = new Set([`${sc},${sr}`]);
+                const q = [[sc, sr]];
+                let head = 0;
+                const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+                while (head < q.length && visited.size < limit) {
+                    const [c, r] = q[head++];
+                    for (let i = 0; i < 4; i++) {
+                        const nc = c + dirs[i][0];
+                        const nr = r + dirs[i][1];
+                        if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
+                        if (isSnakeCell(nc, nr, true)) continue;
+                        const k = `${nc},${nr}`;
+                        if (!visited.has(k)) {
+                            visited.add(k);
+                            q.push([nc, nr]);
+                        }
+                    }
+                }
+                return visited.size;
+            }
+
+            function stepSnake(tSec) {
+                const { cols, rows } = batGeom;
+                if (!snake.initialized || snake.body.length === 0) {
+                    resetSnake(tSec);
+                    return;
+                }
+                const head = snake.body[0];
+                const dirs = [
+                    { dc: 1, dr: 0 },
+                    { dc: -1, dr: 0 },
+                    { dc: 0, dr: 1 },
+                    { dc: 0, dr: -1 }
+                ];
+
+                const minSafe = Math.min(56, Math.max(12, Math.floor(snake.body.length * 0.75)));
+                let best = null;
+                let bestScore = -1e9;
+                for (let i = 0; i < 4; i++) {
+                    const d = dirs[i];
+                    const nc = head.c + d.dc;
+                    const nr = head.r + d.dr;
+                    if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
+                    const willEat = (nc === snake.food.c && nr === snake.food.r);
+                    if (isSnakeCell(nc, nr, !willEat)) continue;
+
+                    const space = countSafeSpace(nc, nr, 64);
+                    const dist = Math.abs(nc - snake.food.c) + Math.abs(nr - snake.food.r);
+                    const straight = (d.dc === snake.dir.dc && d.dr === snake.dir.dr) ? 0.35 : 0;
+                    const jitter = (Math.random() - 0.5) * 0.12;
+                    const score = (space < minSafe ? space * 20 : 1200) - dist + straight + jitter;
+                    if (score > bestScore) {
+                        bestScore = score;
+                        best = { d, nc, nr, willEat };
+                    }
+                }
+
+                if (!best) {
+                    snake.resetFlash = 0.45;
+                    resetSnake(tSec);
+                    return;
+                }
+
+                snake.dir = best.d;
+                snake.body.unshift({ c: best.nc, r: best.nr });
+                if (best.willEat) {
+                    snake.eaten += 1;
+                    if (snake.eaten >= snake.maxEaten) {
+                        snake.resetFlash = 0.45;
+                        resetSnake(tSec);
+                    } else {
+                        placeSnakeFood();
+                    }
+                } else {
+                    snake.body.pop();
+                }
+            }
+
+            // Easter egg: tapping/clicking the 100% battery tank moves the Snake apple there!
+            const batWrapEl = $('batTankWrap');
+            if (batWrapEl) {
+                batWrapEl.addEventListener('click', (e) => {
+                    const isFullSnake = state.hasLiveData && Math.round(state.soc) >= 100 && state.batW >= -BAT_ACTIVE_THRESHOLD_W;
+                    if (!isFullSnake) return;
+                    const rect = batWrapEl.getBoundingClientRect();
+                    const lx = e.clientX - rect.left;
+                    const ly = e.clientY - rect.top;
+                    const c = Math.floor((lx - batGeom.offX) / batGeom.pitchX);
+                    const r = Math.floor((ly - batGeom.offY) / batGeom.pitchY);
+                    placeSnakeFood(c, r);
+                });
+            }
+
             function getBatteryRgb(soc) {
-                if (soc >= 70) return { r: 24, g: 220, b: 118 };
+                const hi = themeCache.batHigh;
+                const mid = themeCache.batMid;
+                const lo = themeCache.batLow;
+                if (soc >= 70) return hi;
                 const t = Math.max(0, Math.min(1, (70 - soc) / 70));
-                const g = [24, 220, 118];
-                const a = [245, 172, 16];
-                const r = [242, 54, 82];
                 const lerp = (x, y, f) => Math.round(x + (y - x) * f);
                 if (t < 0.5) {
                     const f = t * 2;
-                    return { r: lerp(g[0], a[0], f), g: lerp(g[1], a[1], f), b: lerp(g[2], a[2], f) };
+                    return { r: lerp(hi.r, mid.r, f), g: lerp(hi.g, mid.g, f), b: lerp(hi.b, mid.b, f) };
                 }
                 const f = (t - 0.5) * 2;
-                return { r: lerp(a[0], r[0], f), g: lerp(a[1], r[1], f), b: lerp(a[2], r[2], f) };
+                return { r: lerp(mid.r, lo.r, f), g: lerp(mid.g, lo.g, f), b: lerp(mid.b, lo.b, f) };
             }
 
             function ensureMatrixStreams(colCount) {
@@ -1975,7 +2327,22 @@
                 batGeom.offX = pad + (pitchX - batGeom.cellW) / 2;
                 batGeom.offY = pad + (pitchY - batGeom.cellH) / 2;
 
+                // Cache badge obstacle box in grid coordinates (zero per-frame layout reads!)
+                const badgeEl = wrap.querySelector('.bat-badge');
+                if (badgeEl) {
+                    const br = badgeEl.getBoundingClientRect();
+                    batGeom.badge = {
+                        c0: Math.max(0, Math.floor((br.left - rect.left - batGeom.offX) / pitchX) - 1),
+                        c1: Math.min(cols - 1, Math.ceil((br.right - rect.left - batGeom.offX) / pitchX)),
+                        r0: Math.max(0, Math.floor((br.top - rect.top - batGeom.offY) / pitchY) - 1),
+                        r1: Math.min(rows - 1, Math.ceil((br.bottom - rect.top - batGeom.offY) / pitchY))
+                    };
+                }
+
                 ensureMatrixStreams(cols);
+                if (snake.initialized) {
+                    resetSnake(performance.now() * 0.001);
+                }
             }
 
             function updateBatteryBadge() {
@@ -1993,7 +2360,7 @@
                 $('batKwhText').textContent = `${usableKwh.toFixed(1)} kWh`;
 
                 const kw = Math.abs(state.batW) / 1000;
-                if (state.batW > 50 && kw > 0.05) {
+                if (state.batW > BAT_ACTIVE_THRESHOLD_W && kw > 0.08) {
                     if (soc >= 99.5) {
                         $('batEtaText').textContent = 'Full · 100%';
                     } else {
@@ -2003,7 +2370,7 @@
                         const m = mins % 60;
                         $('batEtaText').textContent = `Charging · ${h}h ${m}m`;
                     }
-                } else if (state.batW < -50 && kw > 0.05) {
+                } else if (state.batW < -BAT_ACTIVE_THRESHOLD_W && kw > 0.08) {
                     if (soc <= RESERVE_PCT + 0.5) {
                         $('batEtaText').textContent = `At ${RESERVE_PCT}% Reserve`;
                     } else {
@@ -2013,7 +2380,7 @@
                         $('batEtaText').textContent = `Discharging · ${h}h ${m}m`;
                     }
                 } else {
-                    $('batEtaText').textContent = 'Standby';
+                    $('batEtaText').textContent = Math.round(soc) >= 100 ? 'Full · Standby' : 'Standby';
                 }
             }
 
@@ -2032,12 +2399,65 @@
                 const topLitRow = rows - filledRows;
 
                 const rgb = getBatteryRgb(state.displayedSoc);
-                const isCharging = state.hasLiveData && state.batW > 50;
-                const isDischarging = state.hasLiveData && state.batW < -50;
+                const isCharging = state.hasLiveData && state.batW > BAT_ACTIVE_THRESHOLD_W;
+                const isDischarging = state.hasLiveData && state.batW < -BAT_ACTIVE_THRESHOLD_W;
+                const light = isLightTheme();
+
+                // At 100% SOC (when not actively discharging), play autonomous Matrix Snake!
+                const playSnake = state.hasLiveData && Math.round(state.soc) >= 100 && !isDischarging && filledRows >= rows - 1;
+                if (playSnake) {
+                    if (!snake.initialized) resetSnake(tSec);
+                    if (tSec - snake.lastStep >= snake.stepInterval) {
+                        stepSnake(tSec);
+                        snake.lastStep = tSec;
+                    }
+                    if (snake.resetFlash > 0) snake.resetFlash = Math.max(0, snake.resetFlash - 0.016);
+
+                    // Bold, unmistakable primary-color 100% backdrop so the battery dominates at a glance
+                    const flashBoost = snake.resetFlash * 0.25;
+                    for (let r = 0; r < rows; r++) {
+                        const y = offY + r * pitchY;
+                        for (let c = 0; c < cols; c++) {
+                            const wave = Math.sin(tSec * 2.1 - r * 0.22 + c * 0.18) * 0.5 + 0.5;
+                            const alpha = Math.min(0.95, (light ? 0.58 : 0.52) + wave * 0.18 + flashBoost);
+                            ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha.toFixed(2)})`;
+                            ctx.fillRect(offX + c * pitchX, y, cellW, cellH);
+                        }
+                    }
+
+                    // Crisp single edible pixel (no surrounding glow/halo)
+                    const f = snake.food;
+                    ctx.fillStyle = light ? themeCache.c2Hex : '#fde047';
+                    ctx.fillRect(offX + f.c * pitchX, offY + f.r * pitchY, cellW, cellH);
+
+                    // High-contrast snake body sliding smoothly across the full tank (including behind the badge)
+                    const len = snake.body.length;
+                    const sRgb = themeCache.batLow;
+                    for (let i = len - 1; i >= 0; i--) {
+                        const seg = snake.body[i];
+                        const frac = 1 - i / Math.max(1, len);
+                        if (i === 0) {
+                            ctx.fillStyle = light ? '#0b1017' : '#ffffff';
+                            ctx.fillRect(offX + seg.c * pitchX - 0.5, offY + seg.r * pitchY - 0.5, cellW + 1, cellH + 1);
+                        } else if (i === 1) {
+                            ctx.fillStyle = light ? '#1e293b' : '#f1f5f9';
+                            ctx.fillRect(offX + seg.c * pitchX, offY + seg.r * pitchY, cellW, cellH);
+                        } else {
+                            const alpha = 0.78 + frac * 0.22;
+                            ctx.fillStyle = light
+                                ? `rgba(15, 23, 42, ${alpha.toFixed(2)})`
+                                : `rgba(${Math.min(255, sRgb.r + 50)}, ${Math.min(255, sRgb.g + 50)}, ${Math.min(255, sRgb.b + 50)}, ${alpha.toFixed(2)})`;
+                            ctx.fillRect(offX + seg.c * pitchX, offY + seg.r * pitchY, cellW, cellH);
+                        }
+                    }
+                    return;
+                }
+
+                snake.initialized = false;
+
                 const speedScale = isCharging || isDischarging
                     ? Math.min(1.35, 0.55 + Math.abs(state.batW) / 6000)
-                    : 0.18;
-                const light = isLightTheme();
+                    : 0.25;
 
                 // 1. Draw unlit matrix cells in one batched pass
                 ctx.fillStyle = themeCache.tankEmpty;
@@ -2050,18 +2470,17 @@
 
                 if (filledRows <= 0) return;
 
-                // 2. Draw lit Matrix cells with higher readability & calm directional rain streams
-                const baseAlpha = light ? 0.58 : 0.48;
+                // 2. Draw vibrant, high-prominence primary-themed Matrix cells
+                const baseAlpha = light ? 0.78 : 0.72;
                 const headColor = light
-                    ? `rgba(${Math.max(0, rgb.r - 45)}, ${Math.max(0, rgb.g - 45)}, ${Math.max(0, rgb.b - 45)}, 1.0)`
-                    : 'rgba(240, 255, 248, 0.98)';
+                    ? '#ffffff'
+                    : 'rgba(255, 255, 255, 0.98)';
 
                 for (let c = 0; c < cols; c++) {
                     const st = matrixStreams[c];
                     const x = offX + c * pitchX;
                     const span = Math.max(1, filledRows + st.trail);
 
-                    // Primary & secondary heads moving UP when charging, DOWN when discharging
                     let head1, head2;
                     if (isCharging) {
                         head1 = rows - 1 - ((tSec * st.speed * speedScale + st.phase) % span);
@@ -2083,18 +2502,20 @@
                             const d1 = isCharging ? (r - head1) : (head1 - r);
                             const d2 = isCharging ? (r - head2) : (head2 - r);
                             if (d1 >= 0 && d1 < 1.1) isHead = true;
-                            else if (d1 > 0 && d1 < st.trail) boost = Math.max(boost, (1 - d1 / st.trail) * 0.62);
-                            if (d2 >= 0 && d2 < 0.9) boost = Math.max(boost, 0.55);
-                            else if (d2 > 0 && d2 < st.trail * 0.75) boost = Math.max(boost, (1 - d2 / (st.trail * 0.75)) * 0.38);
+                            else if (d1 > 0 && d1 < st.trail) boost = Math.max(boost, (1 - d1 / st.trail) * 0.28);
+                            if (d2 >= 0 && d2 < 0.9) boost = Math.max(boost, 0.26);
+                            else if (d2 > 0 && d2 < st.trail * 0.75) boost = Math.max(boost, (1 - d2 / (st.trail * 0.75)) * 0.18);
                         } else {
-                            // Calm gentle ambient shimmer on standby
-                            boost = (Math.sin(tSec * 1.8 + c * 0.7 + r * 0.35) * 0.5 + 0.5) * 0.16;
+                            // Pronounced breathing wave + bright shimmer glints on standby
+                            const wave = Math.sin(tSec * 2.4 - r * 0.28 + Math.sin(c * 0.45 + tSec * 0.8)) * 0.5 + 0.5;
+                            const sparkle = Math.pow(Math.sin(tSec * 3.1 + c * 1.9 + r * 1.3) * 0.5 + 0.5, 5);
+                            boost = wave * 0.16 + sparkle * 0.22;
                         }
 
                         if (isHead) {
                             ctx.fillStyle = headColor;
                         } else {
-                            const alpha = Math.min(0.95, baseAlpha + boost);
+                            const alpha = Math.min(1.0, baseAlpha + boost);
                             ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha.toFixed(2)})`;
                         }
                         ctx.fillRect(x, y, cellW, cellH);
@@ -2879,6 +3300,34 @@
                 }
             });
 
+            // Zoom Graph fullscreen toggle
+            let isChartZoomed = false;
+            function toggleChartZoom(forceState) {
+                const next = typeof forceState === 'boolean' ? forceState : !isChartZoomed;
+                isChartZoomed = next;
+                const card = $('chartCard');
+                const backdrop = $('chartZoomBackdrop');
+                const btn = $('zoomGraphBtn');
+                const lbl = $('zoomGraphLabel');
+                const icon = $('zoomGraphIcon');
+
+                card.classList.toggle('zoomed', next);
+                backdrop.classList.toggle('open', next);
+                btn.classList.toggle('active', next);
+                lbl.textContent = next ? 'Exit Zoom' : 'Zoom Graph';
+                icon.innerHTML = next
+                    ? '<polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>'
+                    : '<polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>';
+                tooltipEl.style.display = 'none';
+                requestAnimationFrame(() => drawPowerChart());
+            }
+
+            $('zoomGraphBtn').addEventListener('click', () => toggleChartZoom());
+            $('chartZoomBackdrop').addEventListener('click', () => toggleChartZoom(false));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isChartZoomed) toggleChartZoom(false);
+            });
+
             // Chart mode & date controls
             function syncTodayBtn() {
                 const isToday = state.selectedDateStr === getBrisbaneNow().dateStr;
@@ -3038,6 +3487,7 @@
                 layoutRefreshBorder();
                 if (document.fonts && document.fonts.ready) {
                     document.fonts.ready.then(() => {
+                        resizeBatCanvas();
                         layoutFlowConnectors();
                         layoutSunArc();
                         layoutRefreshBorder();
