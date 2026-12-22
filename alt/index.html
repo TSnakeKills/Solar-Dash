@@ -337,8 +337,9 @@
             padding: clamp(8px, 0.9vw, 14px);
             display: grid;
             grid-template-columns: 1fr 1fr;
-            grid-template-rows: 2.15fr 1fr;
+            grid-template-rows: minmax(0, 2.15fr) minmax(0, 1fr);
             gap: clamp(8px, 0.9vw, 14px);
+            align-items: stretch;
             --icon-size: clamp(38px, 4.5vh, 58px);
             --bold-size: clamp(1.32rem, 1.62vw, 1.98rem);
             --sub-size: clamp(0.80rem, 0.88vw, 1.06rem);
@@ -755,6 +756,64 @@
             align-items: stretch;
             gap: 6px;
         }
+        .chart-collapse-toggle {
+            display: none;
+            width: 100%;
+            min-height: 44px;
+            padding: 6px 14px 6px 8px;
+            border-radius: 14px;
+            background: var(--surface-high);
+            border: var(--border);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 600;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .chart-collapse-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chart-mode-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 30px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+        [data-theme="bioluminescence"] .chart-mode-pill,
+        [data-theme="nordicpine"] .chart-mode-pill {
+            color: #061411;
+        }
+        .chart-collapse-toggle svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.2s ease;
+        }
+        .chart-header.controls-open .chart-collapse-toggle svg {
+            transform: rotate(180deg);
+        }
+        .chart-controls-body {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
         .chart-top-row {
             display: flex;
             align-items: center;
@@ -1139,6 +1198,16 @@
             gap: 9px;
             transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
         }
+        .theme-btn {
+            justify-content: flex-start;
+        }
+        .palette-btn-inner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 9px;
+            min-width: 118px;
+        }
         .theme-btn:hover, .palette-btn:hover {
             background: color-mix(in srgb, var(--chip-tint, var(--primary)) 13%, var(--surface-high));
             border-color: color-mix(in srgb, var(--chip-tint, var(--primary)) 42%, var(--border-neutral));
@@ -1320,21 +1389,92 @@
         @media (max-width: 960px) {
             .dash-grid {
                 height: auto;
+                min-height: 0;
                 grid-template-columns: 1fr;
                 grid-template-rows: auto;
+                gap: 8px;
+                padding: 8px;
+                --bold-size: 1.08rem;
+                --sub-size: 0.76rem;
+                --icon-size: 32px;
             }
-            .flow-card, .left-bottom-stack, .chart-card, .stats-grid {
+            /* Flatten wrapper on phone so Refresh (top) and Sun/Moon (bottom) reorder independently */
+            .left-bottom-stack {
+                display: contents;
+            }
+            #refreshBtn {
+                order: 1;
+                height: 70px;
+                min-height: 70px;
+                padding: 10px 16px;
+                border-radius: 18px;
+                grid-column: 1;
+            }
+            .refresh-icon-wrap {
+                width: 40px;
+                height: 40px;
+            }
+            .refresh-border-track,
+            .refresh-border-prog {
+                stroke-width: 4;
+            }
+            .flow-card {
+                order: 2;
                 grid-column: 1;
                 grid-row: auto;
+                min-height: 330px;
             }
-            .flow-card { min-height: 380px; }
-            .chart-card { min-height: 340px; }
-            .left-bottom-stack { min-height: 185px; }
-            .stats-grid { min-height: 260px; }
+            .chart-card {
+                order: 3;
+                grid-column: 1;
+                grid-row: auto;
+                min-height: 300px;
+                padding: 10px;
+            }
+            .chart-collapse-toggle {
+                display: flex;
+            }
+            .chart-controls-body {
+                display: none;
+            }
+            .chart-header.controls-open .chart-controls-body {
+                display: flex;
+                padding-top: 4px;
+            }
+            .stats-grid {
+                order: 4;
+                grid-column: 1;
+                grid-row: auto;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: auto;
+                gap: 8px;
+                min-height: 0;
+            }
+            .stat-chip {
+                height: 54px;
+                min-height: 54px;
+                padding: 6px 10px;
+            }
+            .sun-card {
+                order: 5;
+                grid-column: 1;
+                height: 108px;
+                min-height: 108px;
+                padding: 8px 14px;
+                border-radius: 18px;
+            }
+            .sun-arc-wrap {
+                min-height: 88px;
+                height: 88px;
+            }
+            .sun-rem {
+                bottom: 6px;
+                font-size: 0.76rem;
+            }
             .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .palette-grid { grid-template-columns: 1fr; }
             .form-grid { grid-template-columns: 1fr; }
-            .stat-inline-row { flex-wrap: wrap; }
+            .stat-inline-row { flex-wrap: nowrap; }
         }
     </style>
 </head>
@@ -1420,38 +1560,47 @@
 
         <!-- TOP RIGHT: 24-HOUR POWER PROFILE GRAPH -->
         <section class="card chart-card" id="chartCard">
-            <div class="chart-header">
-                <div class="chart-top-row">
-                    <div class="chart-controls">
-                        <div class="seg-group">
-                            <button type="button" class="seg-btn active" data-mode="day">Day</button>
-                            <button type="button" class="seg-btn" data-mode="week">Week</button>
-                            <button type="button" class="seg-btn" data-mode="month">Month</button>
+            <div class="chart-header" id="chartHeader">
+                <button type="button" class="chart-collapse-toggle" id="chartCollapseToggle" aria-expanded="false">
+                    <span class="chart-collapse-left">
+                        <span class="chart-mode-pill" id="chartModePill">Day</span>
+                        <span>Graph Options</span>
+                    </span>
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="chart-controls-body" id="chartControlsBody">
+                    <div class="chart-top-row">
+                        <div class="chart-controls">
+                            <div class="seg-group">
+                                <button type="button" class="seg-btn active" data-mode="day">Day</button>
+                                <button type="button" class="seg-btn" data-mode="week">Week</button>
+                                <button type="button" class="seg-btn" data-mode="month">Month</button>
+                            </div>
+                            <button type="button" class="nav-icon-btn" id="datePrevBtn" aria-label="Previous">&#8249;</button>
+                            <input type="date" class="date-input" id="chartDateInput">
+                            <button type="button" class="nav-icon-btn" id="dateNextBtn" aria-label="Next">&#8250;</button>
+                            <button type="button" class="today-btn" id="todayBtn">Today</button>
                         </div>
-                        <button type="button" class="nav-icon-btn" id="datePrevBtn" aria-label="Previous">&#8249;</button>
-                        <input type="date" class="date-input" id="chartDateInput">
-                        <button type="button" class="nav-icon-btn" id="dateNextBtn" aria-label="Next">&#8250;</button>
-                        <button type="button" class="today-btn" id="todayBtn">Today</button>
+                        <button type="button" class="zoom-graph-btn" id="zoomGraphBtn" aria-label="Zoom Graph">
+                            <svg id="zoomGraphIcon" viewBox="0 0 24 24">
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <polyline points="9 21 3 21 3 15"></polyline>
+                                <line x1="21" y1="3" x2="14" y2="10"></line>
+                                <line x1="3" y1="21" x2="10" y2="14"></line>
+                            </svg>
+                            <span id="zoomGraphLabel">Zoom Graph</span>
+                        </button>
                     </div>
-                    <button type="button" class="zoom-graph-btn" id="zoomGraphBtn" aria-label="Zoom Graph">
-                        <svg id="zoomGraphIcon" viewBox="0 0 24 24">
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <polyline points="9 21 3 21 3 15"></polyline>
-                            <line x1="21" y1="3" x2="14" y2="10"></line>
-                            <line x1="3" y1="21" x2="10" y2="14"></line>
-                        </svg>
-                        <span id="zoomGraphLabel">Zoom Graph</span>
-                    </button>
-                </div>
 
-                <div class="legend-row" id="legendRow">
-                    <button type="button" class="legend-pill" data-series="solar"><span class="legend-dot" style="background:#38bdf8"></span>Solar</button>
-                    <button type="button" class="legend-pill" data-series="feed"><span class="legend-dot" style="background:#a855f7"></span>Feed-In</button>
-                    <button type="button" class="legend-pill" data-series="load"><span class="legend-dot" style="background:#f472b6"></span>Load</button>
-                    <button type="button" class="legend-pill" data-series="batChg"><span class="legend-dot" style="background:#22c55e"></span>Bat Chg</button>
-                    <button type="button" class="legend-pill" data-series="batDis"><span class="legend-dot" style="background:#facc15"></span>Bat Dis</button>
-                    <button type="button" class="legend-pill" data-series="free"><span class="legend-dot" style="background:#e2e8f0"></span>Free 11am–3pm</button>
-                    <button type="button" class="legend-pill" data-series="paid"><span class="legend-dot" style="background:#fb923c"></span>Paid Grid</button>
+                    <div class="legend-row" id="legendRow">
+                        <button type="button" class="legend-pill" data-series="solar"><span class="legend-dot" style="background:#38bdf8"></span>Solar</button>
+                        <button type="button" class="legend-pill" data-series="feed"><span class="legend-dot" style="background:#a855f7"></span>Feed-In</button>
+                        <button type="button" class="legend-pill" data-series="load"><span class="legend-dot" style="background:#f472b6"></span>Load</button>
+                        <button type="button" class="legend-pill" data-series="batChg"><span class="legend-dot" style="background:#22c55e"></span>Bat Chg</button>
+                        <button type="button" class="legend-pill" data-series="batDis"><span class="legend-dot" style="background:#facc15"></span>Bat Dis</button>
+                        <button type="button" class="legend-pill" data-series="free"><span class="legend-dot" style="background:#e2e8f0"></span>Free 11am–3pm</button>
+                        <button type="button" class="legend-pill" data-series="paid"><span class="legend-dot" style="background:#fb923c"></span>Paid Grid</button>
+                    </div>
                 </div>
             </div>
 
@@ -1735,16 +1884,22 @@
             <span class="settings-group-lbl">Palette Style</span>
             <div class="palette-grid">
                 <button type="button" class="palette-btn" data-palette="vibrant">
-                    <span class="swatch-dot" style="background:var(--c1)"></span>
-                    <span>Vibrant</span>
+                    <span class="palette-btn-inner">
+                        <span class="swatch-dot" style="background:var(--c1)"></span>
+                        <span>Vibrant</span>
+                    </span>
                 </button>
                 <button type="button" class="palette-btn" data-palette="fruitsalad">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:var(--c1)"></span><span class="swatch-dot" style="background:var(--c2)"></span><span class="swatch-dot" style="background:var(--c3)"></span></span>
-                    <span>Fruit Salad</span>
+                    <span class="palette-btn-inner">
+                        <span class="swatch-trio"><span class="swatch-dot" style="background:var(--c1)"></span><span class="swatch-dot" style="background:var(--c2)"></span><span class="swatch-dot" style="background:var(--c3)"></span></span>
+                        <span>Fruit Salad</span>
+                    </span>
                 </button>
                 <button type="button" class="palette-btn" data-palette="neutral">
-                    <span class="swatch-dot" style="background:var(--c-neutral)"></span>
-                    <span>Neutral</span>
+                    <span class="palette-btn-inner">
+                        <span class="swatch-dot" style="background:var(--c-neutral)"></span>
+                        <span>Neutral</span>
+                    </span>
                 </button>
             </div>
         </div>
@@ -3310,6 +3465,11 @@
                 const btn = $('zoomGraphBtn');
                 const lbl = $('zoomGraphLabel');
                 const icon = $('zoomGraphIcon');
+                const canvas = $('powerChart');
+
+                // Reset canvas backing buffer before layout reflow so unzoom never locks the zoomed size
+                canvas.width = 0;
+                canvas.height = 0;
 
                 card.classList.toggle('zoomed', next);
                 backdrop.classList.toggle('open', next);
@@ -3327,6 +3487,17 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && isChartZoomed) toggleChartZoom(false);
             });
+
+            // Collapsible graph controls toggle (phone only)
+            const chartCollapseBtn = $('chartCollapseToggle');
+            if (chartCollapseBtn) {
+                chartCollapseBtn.addEventListener('click', () => {
+                    const hdr = $('chartHeader');
+                    const isOpen = hdr.classList.toggle('controls-open');
+                    chartCollapseBtn.setAttribute('aria-expanded', String(isOpen));
+                    requestAnimationFrame(() => drawPowerChart());
+                });
+            }
 
             // Chart mode & date controls
             function syncTodayBtn() {
@@ -3361,6 +3532,8 @@
                 btn.addEventListener('click', () => {
                     state.chartMode = btn.dataset.mode;
                     document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+                    const modePill = $('chartModePill');
+                    if (modePill) modePill.textContent = btn.textContent.trim();
                     triggerHistoryOnly();
                 });
             });
