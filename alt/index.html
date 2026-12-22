@@ -1431,15 +1431,73 @@
                 min-height: 300px;
                 padding: 10px;
             }
+            .chart-canvas-wrap {
+                order: 1;
+                min-height: 220px;
+            }
+            .chart-header {
+                order: 2;
+            }
             .chart-collapse-toggle {
                 display: flex;
             }
             .chart-controls-body {
                 display: none;
+                gap: 8px;
             }
             .chart-header.controls-open .chart-controls-body {
                 display: flex;
                 padding-top: 4px;
+            }
+            .chart-top-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+            }
+            .chart-controls {
+                display: contents;
+            }
+            .seg-group {
+                order: 1;
+                flex: 1 1 auto;
+                justify-content: space-between;
+            }
+            .seg-btn {
+                flex: 1;
+                padding: 0 10px;
+                font-size: 0.86rem;
+                text-align: center;
+            }
+            .zoom-graph-btn {
+                order: 2;
+                height: 36px;
+                padding: 0 12px;
+                font-size: 0.86rem;
+            }
+            #datePrevBtn {
+                order: 3;
+            }
+            #chartDateInput {
+                order: 4;
+                flex: 1 1 140px;
+                min-width: 0;
+                text-align: center;
+            }
+            #dateNextBtn {
+                order: 5;
+            }
+            #todayBtn {
+                order: 6;
+            }
+            .legend-row {
+                gap: 5px;
+            }
+            .legend-pill {
+                height: 30px;
+                padding: 0 10px;
+                font-size: 0.80rem;
+                gap: 5px;
             }
             .stats-grid {
                 order: 4;
