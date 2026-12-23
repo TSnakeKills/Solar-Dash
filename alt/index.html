@@ -421,15 +421,11 @@
             color: var(--on-surface-variant);
             white-space: nowrap;
         }
-        .bat-power {
-            font-size: var(--bold-size);
-            font-weight: 700;
-            line-height: 1.05;
-            color: var(--on-surface);
-            margin-top: 2px;
+        .bat-power-badge {
+            display: none;
         }
         .bat-power-flow {
-            display: none;
+            display: block;
             position: absolute;
             left: 8px;
             top: calc(50% - 36px);
@@ -851,13 +847,13 @@
             justify-content: space-between;
             gap: 8px;
             width: 100%;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
         }
         .chart-controls {
             display: flex;
             align-items: center;
             gap: 5px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
         }
         .zoom-graph-btn {
             height: 35px;
@@ -987,23 +983,31 @@
         }
         .legend-row {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
+            width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .legend-row::-webkit-scrollbar {
+            display: none;
         }
         .legend-pill {
-            height: 33px;
-            padding: 0 13px;
+            height: 30px;
+            padding: 0 9px;
             border-radius: 999px;
             background: var(--surface-high);
             border: var(--border);
             color: var(--on-surface);
             font-family: inherit;
-            font-size: 0.90rem;
+            font-size: clamp(0.72rem, 0.78vw, 0.84rem);
             font-weight: 500;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 5px;
+            white-space: nowrap;
+            flex: 0 0 auto;
             cursor: pointer;
             transition: opacity 0.15s ease, border-color 0.15s ease;
         }
@@ -1014,8 +1018,8 @@
             opacity: 0.36;
         }
         .legend-dot {
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             flex-shrink: 0;
         }
@@ -1462,12 +1466,6 @@
                 grid-row: auto;
                 min-height: 330px;
             }
-            .bat-power-badge {
-                display: none;
-            }
-            .bat-power-flow {
-                display: block;
-            }
             .chart-card {
                 order: 3;
                 grid-column: 1;
@@ -1535,6 +1533,7 @@
                 order: 6;
             }
             .legend-row {
+                flex-wrap: wrap;
                 gap: 5px;
             }
             .legend-pill {
@@ -1700,7 +1699,7 @@
 
                     <div class="legend-row" id="legendRow">
                         <button type="button" class="legend-pill" data-series="solar"><span class="legend-dot" style="background:#38bdf8"></span>Solar</button>
-                        <button type="button" class="legend-pill" data-series="feed"><span class="legend-dot" style="background:#a855f7"></span>Feed-In</button>
+                        <button type="button" class="legend-pill" data-series="feed"><span class="legend-dot" style="background:#a855f7"></span>Feed In</button>
                         <button type="button" class="legend-pill" data-series="load"><span class="legend-dot" style="background:#f472b6"></span>Load</button>
                         <button type="button" class="legend-pill" data-series="batChg"><span class="legend-dot" style="background:#22c55e"></span>Bat Chg</button>
                         <button type="button" class="legend-pill" data-series="batDis"><span class="legend-dot" style="background:#facc15"></span>Bat Dis</button>
@@ -1926,8 +1925,9 @@
                     <div class="stat-inline-row">
                         <span class="stat-val tabular" id="dFeed">0.00</span>
                         <span class="stat-unit">kWh</span>
-                        <span class="stat-lbl">Daily Feed-In</span>
+                        <span class="stat-lbl">Feed In</span>
                     </div>
+                    <span class="stat-lbl tabular" id="dFeedLbl" style="font-size: calc(var(--sub-size) * 0.9); white-space: nowrap;">$0.00 for the month</span>
                 </div>
                 <div class="stat-icon">
                     <svg viewBox="0 0 64 64">
@@ -2077,6 +2077,7 @@
             const RESERVE_PCT = 5;
             const BAT_ACTIVE_THRESHOLD_W = 80; // Unified standby deadzone across badge, line & tank
             const FREE_MONTHLY_LIMIT_KWH = 744;
+            const FEED_IN_RATE_PER_KWH = 0.01; // $0.01 (1 cent) per kWh
             const CFG_KEY = 'solarman_api_cfg_v1';
             const TOKEN_KEY = 'solarman_api_token_v1';
 
@@ -3141,20 +3142,15 @@
                         for (let i = 0; i < data.length; i++) {
                             const p = data[i];
                             const raw = p[key];
-                            if (raw === null || raw === undefined || p.minOfDay < minStart || p.minOfDay > minEnd) {
+                            if (raw === null || raw === undefined || raw <= 0.005 || p.minOfDay < minStart || p.minOfDay > minEnd) {
                                 started = false;
                                 continue;
                             }
                             const x = padL + ((p.minOfDay - minStart) / minSpan) * pw;
-                            const v = Math.max(0, raw || 0);
+                            const v = raw;
                             const y = padT + ph - (v / maxVal) * ph;
                             if (!started) {
-                                if (key === 'free') {
-                                    ctx.moveTo(x, padT + ph);
-                                    ctx.lineTo(x, y);
-                                } else {
-                                    ctx.moveTo(x, y);
-                                }
+                                ctx.moveTo(x, y);
                                 started = true;
                             } else {
                                 ctx.lineTo(x, y);
@@ -3242,7 +3238,7 @@
                 const pal = isLightTheme() ? SERIES_COLORS.light : SERIES_COLORS.dark;
                 const unit = isDay ? 'kW' : 'kWh';
                 const labels = {
-                    solar: 'Solar', feed: 'Feed-In', load: 'Load',
+                    solar: 'Solar', feed: 'Feed In', load: 'Load',
                     batChg: 'Bat Chg', batDis: 'Bat Dis', free: 'Free 11am–3pm', paid: 'Paid Grid'
                 };
                 let html = `<div class="tt-head tabular">${best.label}</div>`;
@@ -3491,6 +3487,13 @@
                     $('dChg').textContent  = Number(todayItem.chargeValue || 0).toFixed(2);
                     $('dBuy').textContent  = Number(todayItem.buyValue || 0).toFixed(2);
                     $('dFeed').textContent = Number(todayItem.gridValue || 0).toFixed(2);
+                }
+                // Monthly feed-in cash at $0.01 / kWh
+                const monthlyFeedKwh = items.reduce((sum, it) => sum + (Number(it.gridValue) || 0), 0);
+                const monthlyFeedCash = monthlyFeedKwh * FEED_IN_RATE_PER_KWH;
+                const dFeedLbl = $('dFeedLbl');
+                if (dFeedLbl) {
+                    dFeedLbl.textContent = `$${monthlyFeedCash.toFixed(2)} for the month`;
                 }
                 // Monthly Free 11am–3pm usage: sum cached per-day free window totals
                 updateFreeMonthDisplay();
