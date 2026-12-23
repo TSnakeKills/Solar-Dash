@@ -122,59 +122,59 @@
             --bat-low: #7534c7;
         }
 
-        /* PAIR 3: Bioluminescence (Dark) & Tidal Lagoon (Light) — Seafoam Teal / Reef Coral / Sun Gold */
+        /* PAIR 3: Solar Amber (Dark) & Sunlit Dune (Light) — Warm Gold / Deep Teal / Terracotta */
         [data-theme="bioluminescence"] {
             --is-light: 0;
             --color-scheme: dark;
-            --bg: #051116;
-            --surface: #0c1e26;
-            --surface-high: #142d38;
-            --on-surface: #e8fbfc;
-            --on-surface-variant: #84b6c2;
-            --border-neutral: rgba(110, 235, 225, 0.15);
-            --border: 1px solid rgba(110, 235, 225, 0.15);
-            --tank-bg: #030b0f;
-            --tank-empty: rgba(120, 240, 230, 0.08);
-            --badge-bg: rgba(5, 15, 20, 0.68);
-            --badge-border: rgba(110, 235, 225, 0.22);
-            --track-muted: rgba(120, 235, 225, 0.19);
-            --chart-grid: rgba(120, 235, 225, 0.09);
-            --chart-text: rgba(168, 224, 232, 0.68);
+            --bg: #120f06;
+            --surface: #1e190b;
+            --surface-high: #2e2612;
+            --on-surface: #fcf7e6;
+            --on-surface-variant: #c4b589;
+            --border-neutral: rgba(255, 209, 102, 0.16);
+            --border: 1px solid rgba(255, 209, 102, 0.16);
+            --tank-bg: #0b0903;
+            --tank-empty: rgba(255, 214, 102, 0.08);
+            --badge-bg: rgba(14, 11, 4, 0.68);
+            --badge-border: rgba(255, 209, 102, 0.24);
+            --track-muted: rgba(255, 209, 102, 0.19);
+            --chart-grid: rgba(255, 209, 102, 0.09);
+            --chart-text: rgba(235, 218, 172, 0.72);
             --sun-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
-            --c1: #00e5be;
-            --c2: #ff5e6c;
-            --c3: #ffd166;
-            --c-neutral: #84b2bd;
-            --bat-high: #00e5be;
-            --bat-mid: #ffd166;
-            --bat-low: #ff5e6c;
+            --c1: #ffc83d;
+            --c2: #2dd4bf;
+            --c3: #ff6b4a;
+            --c-neutral: #b5a882;
+            --bat-high: #ffc83d;
+            --bat-mid: #ff6b4a;
+            --bat-low: #2dd4bf;
         }
 
         [data-theme="tidallagoon"] {
             --is-light: 1;
             --color-scheme: light;
-            --bg: #cfe2e3;
-            --surface: #deecec;
-            --surface-high: #bed6d8;
-            --on-surface: #0c262a;
-            --on-surface-variant: #385e64;
-            --border-neutral: rgba(12, 60, 66, 0.16);
-            --border: 1px solid rgba(12, 60, 66, 0.16);
-            --tank-bg: #b4cfd1;
-            --tank-empty: rgba(12, 60, 66, 0.12);
-            --badge-bg: rgba(222, 236, 236, 0.72);
-            --badge-border: rgba(12, 60, 66, 0.22);
-            --track-muted: rgba(12, 60, 66, 0.22);
-            --chart-grid: rgba(12, 60, 66, 0.12);
-            --chart-text: rgba(18, 58, 64, 0.78);
+            --bg: #e6dec8;
+            --surface: #efe9d8;
+            --surface-high: #d8ceb2;
+            --on-surface: #241d0b;
+            --on-surface-variant: #5e5032;
+            --border-neutral: rgba(74, 56, 12, 0.16);
+            --border: 1px solid rgba(74, 56, 12, 0.16);
+            --tank-bg: #cfc3a3;
+            --tank-empty: rgba(74, 56, 12, 0.12);
+            --badge-bg: rgba(239, 233, 216, 0.74);
+            --badge-border: rgba(74, 56, 12, 0.22);
+            --track-muted: rgba(74, 56, 12, 0.22);
+            --chart-grid: rgba(74, 56, 12, 0.12);
+            --chart-text: rgba(64, 48, 14, 0.78);
             --sun-text-shadow: none;
-            --c1: #007d71;
-            --c2: #d13847;
-            --c3: #c27800;
-            --c-neutral: #45686e;
-            --bat-high: #007d71;
-            --bat-mid: #c27800;
-            --bat-low: #d13847;
+            --c1: #b87a00;
+            --c2: #0f766e;
+            --c3: #c2410c;
+            --c-neutral: #6b5e42;
+            --bat-high: #b87a00;
+            --bat-mid: #c2410c;
+            --bat-low: #0f766e;
         }
 
         /* PAIR 4: Nordic Pine (Dark) & Matcha Grove (Light) — Botanical Emerald / Persimmon / Sunlit Yuzu */
@@ -386,16 +386,26 @@
         .bat-badge {
             position: relative;
             z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
             padding: 10px 14px;
             border-radius: 14px;
             background: var(--badge-bg);
             border: 1px solid var(--badge-border);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            max-width: 92%;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            pointer-events: none;
+            max-width: 90%;
+        }
+        .bat-badge-row {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 5px;
+            flex-wrap: nowrap;
         }
         .bat-pct {
             font-size: var(--bold-size);
@@ -408,6 +418,7 @@
             font-size: var(--sub-size);
             font-weight: 400;
             color: var(--on-surface-variant);
+            white-space: nowrap;
         }
         .bat-power {
             font-size: var(--bold-size);
@@ -415,6 +426,19 @@
             line-height: 1.05;
             color: var(--on-surface);
             margin-top: 2px;
+        }
+        .bat-power-flow {
+            display: none;
+            position: absolute;
+            left: 8px;
+            top: calc(50% - 28px);
+            font-size: var(--bold-size);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--on-surface);
+            white-space: nowrap;
+            z-index: 3;
+            pointer-events: none;
         }
         .bat-eta {
             font-size: var(--sub-size);
@@ -766,45 +790,44 @@
         .chart-collapse-toggle {
             display: none;
             width: 100%;
-            min-height: 44px;
-            padding: 6px 14px 6px 8px;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+        .graph-theme-btn {
+            min-height: 40px;
+            padding: 6px 14px;
             border-radius: 14px;
-            background: var(--surface-high);
-            border: var(--border);
+            background: color-mix(in srgb, var(--primary) 7%, var(--surface-high));
+            border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border-neutral));
             color: var(--on-surface);
             font-family: inherit;
-            font-size: 0.94rem;
+            font-size: 0.86rem;
             font-weight: 600;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            cursor: pointer;
-        }
-        .chart-collapse-left {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .chart-mode-pill {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            height: 30px;
-            padding: 0 14px;
-            border-radius: 999px;
-            background: var(--primary);
-            color: #ffffff;
-            font-size: 0.92rem;
-            font-weight: 600;
-            line-height: 1;
+            gap: 6px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
         }
-        [data-theme="bioluminescence"] .chart-mode-pill,
-        [data-theme="nordicpine"] .chart-mode-pill {
-            color: #061411;
+        .graph-theme-btn:hover {
+            background: color-mix(in srgb, var(--primary) 13%, var(--surface-high));
+            border-color: color-mix(in srgb, var(--primary) 42%, var(--border-neutral));
         }
-        .chart-collapse-toggle svg {
-            width: 18px;
-            height: 18px;
+        .graph-theme-btn:active { transform: scale(0.985); }
+        .graph-theme-btn.active {
+            background: color-mix(in srgb, var(--primary) 16%, var(--surface-high));
+            border: 1.5px solid var(--primary);
+            color: var(--on-surface);
+            font-weight: 700;
+        }
+        .graph-theme-btn svg {
+            width: 16px;
+            height: 16px;
             fill: none;
             stroke: currentColor;
             stroke-width: 2.3;
@@ -812,7 +835,7 @@
             stroke-linejoin: round;
             transition: transform 0.2s ease;
         }
-        .chart-header.controls-open .chart-collapse-toggle svg {
+        .chart-header.controls-open .graph-more-btn svg {
             transform: rotate(180deg);
         }
         .chart-controls-body {
@@ -1206,6 +1229,14 @@
         }
         .theme-btn {
             justify-content: flex-start;
+            overflow: hidden;
+        }
+        .theme-btn span:last-child {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: clamp(0.72rem, 0.86rem, 0.86rem);
+            min-width: 0;
         }
         .palette-btn-inner {
             display: inline-flex;
@@ -1430,6 +1461,12 @@
                 grid-row: auto;
                 min-height: 330px;
             }
+            .bat-power-badge {
+                display: none;
+            }
+            .bat-power-flow {
+                display: block;
+            }
             .chart-card {
                 order: 3;
                 grid-column: 1;
@@ -1547,19 +1584,22 @@
          MAIN 100VH ZERO-SCROLL SPLIT DASHBOARD
          ========================================================================= -->
     <main class="dash-grid">
-        <!-- TOP LEFT: VERTICAL 60FPS MATRIX BATTERY + POWER FLOW -->
+        <!-- TOP LEFT: BATTERY TANK + POWER FLOW -->
         <section class="card flow-card">
-            <div class="bat-tank-wrap" id="batTankWrap">
+            <div class="bat-tank-wrap" id="batTankWrap" title="Tap to toggle Snake mode">
                 <canvas id="batCanvas"></canvas>
                 <div class="bat-badge">
-                    <span class="bat-pct tabular" id="batSocText">--%</span>
-                    <span class="bat-kwh tabular" id="batKwhText">-- kWh</span>
-                    <span class="bat-power tabular" id="batPowerText">-- W</span>
+                    <div class="bat-badge-row">
+                        <span class="bat-pct tabular" id="batSocText">--%</span>
+                        <span class="bat-kwh tabular" id="batKwhText">-- kWh</span>
+                    </div>
+                    <span class="bat-power bat-power-badge tabular" id="batPowerText">-- W</span>
                     <span class="bat-eta tabular" id="batEtaText">Idle</span>
                 </div>
             </div>
 
             <div class="flow-stage" id="flowStage">
+                <span class="bat-power-flow tabular" id="batPowerFlowText">-- W</span>
                 <svg class="flow-svg" id="flowSvg">
                     <path id="pathSolar" class="flow-path" d=""></path>
                     <path id="pathBat"   class="flow-path" d=""></path>
@@ -1626,13 +1666,13 @@
         <!-- TOP RIGHT: 24-HOUR POWER PROFILE GRAPH -->
         <section class="card chart-card" id="chartCard">
             <div class="chart-header" id="chartHeader">
-                <button type="button" class="chart-collapse-toggle" id="chartCollapseToggle" aria-expanded="false">
-                    <span class="chart-collapse-left">
-                        <span class="chart-mode-pill" id="chartFocusBtn" role="button" tabindex="0" aria-pressed="false">Focus</span>
-                        <span>Graph Options</span>
-                    </span>
-                    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
+                <div class="chart-collapse-toggle" id="chartCollapseRow">
+                    <button type="button" class="graph-theme-btn" id="chartFocusBtn" aria-pressed="false">Focus</button>
+                    <button type="button" class="graph-theme-btn graph-more-btn" id="chartCollapseToggle" aria-expanded="false">
+                        <span>More</span>
+                        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                </div>
                 <div class="chart-controls-body" id="chartControlsBody">
                     <div class="chart-top-row">
                         <div class="chart-controls">
@@ -1918,9 +1958,9 @@
                     <span class="swatch-trio"><span class="swatch-dot" style="background:#ff3366"></span><span class="swatch-dot" style="background:#b774ff"></span><span class="swatch-dot" style="background:#ff9e44"></span></span>
                     <span>Dracula</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="bioluminescence" style="--chip-tint:#00e5be">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#00e5be"></span><span class="swatch-dot" style="background:#ff5e6c"></span><span class="swatch-dot" style="background:#ffd166"></span></span>
-                    <span>Bioluminescence</span>
+                <button type="button" class="theme-btn" data-theme="bioluminescence" style="--chip-tint:#ffc83d">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#ffc83d"></span><span class="swatch-dot" style="background:#2dd4bf"></span><span class="swatch-dot" style="background:#ff6b4a"></span></span>
+                    <span>Solar Amber</span>
                 </button>
                 <button type="button" class="theme-btn" data-theme="nordicpine" style="--chip-tint:#22e58b">
                     <span class="swatch-trio"><span class="swatch-dot" style="background:#22e58b"></span><span class="swatch-dot" style="background:#ff5a5f"></span><span class="swatch-dot" style="background:#f5b82e"></span></span>
@@ -1934,9 +1974,9 @@
                     <span class="swatch-trio"><span class="swatch-dot" style="background:#c81b4b"></span><span class="swatch-dot" style="background:#7534c7"></span><span class="swatch-dot" style="background:#c76214"></span></span>
                     <span>Crimson Dawn</span>
                 </button>
-                <button type="button" class="theme-btn" data-theme="tidallagoon" style="--chip-tint:#007d71">
-                    <span class="swatch-trio"><span class="swatch-dot" style="background:#007d71"></span><span class="swatch-dot" style="background:#d13847"></span><span class="swatch-dot" style="background:#c27800"></span></span>
-                    <span>Tidal Lagoon</span>
+                <button type="button" class="theme-btn" data-theme="tidallagoon" style="--chip-tint:#b87a00">
+                    <span class="swatch-trio"><span class="swatch-dot" style="background:#b87a00"></span><span class="swatch-dot" style="background:#0f766e"></span><span class="swatch-dot" style="background:#c2410c"></span></span>
+                    <span>Sunlit Dune</span>
                 </button>
                 <button type="button" class="theme-btn" data-theme="matchagrove" style="--chip-tint:#167a46">
                     <span class="swatch-trio"><span class="swatch-dot" style="background:#167a46"></span><span class="swatch-dot" style="background:#c93732"></span><span class="swatch-dot" style="background:#ba7c00"></span></span>
@@ -2046,6 +2086,7 @@
                 batW: 0,
                 soc: 0,
                 displayedSoc: 0,
+                manualSnakeSoc: null,
                 hasLiveData: false,
                 isSyncing: false,
                 lastDataTsSec: 0,
@@ -2462,7 +2503,7 @@
                 if (best.willEat) {
                     snake.eaten += 1;
                     if (snake.eaten >= snake.maxEaten) {
-                        snake.resetFlash = 0.45;
+                        snake.resetFlash = 0.65;
                         resetSnake(tSec);
                     } else {
                         placeSnakeFood();
@@ -2472,12 +2513,23 @@
                 }
             }
 
-            // Easter egg: tapping/clicking the 100% battery tank moves the Snake apple there!
+            // Tap/click the battery at any time to toggle Snake mode until the SOC % shifts
             const batWrapEl = $('batTankWrap');
             if (batWrapEl) {
                 batWrapEl.addEventListener('click', (e) => {
-                    const isFullSnake = state.hasLiveData && Math.round(state.soc) >= 100 && state.batW >= -BAT_ACTIVE_THRESHOLD_W;
-                    if (!isFullSnake) return;
+                    const isCharging = state.hasLiveData && state.batW > BAT_ACTIVE_THRESHOLD_W;
+                    const isDischarging = state.hasLiveData && state.batW < -BAT_ACTIVE_THRESHOLD_W;
+                    const currentSocInt = Math.round(state.soc);
+                    const snakeActive = state.hasLiveData && ((!isCharging && !isDischarging) || state.manualSnakeSoc === currentSocInt);
+                    if (snakeActive && state.manualSnakeSoc === currentSocInt) {
+                        state.manualSnakeSoc = null;
+                        return;
+                    }
+                    if (!snakeActive) {
+                        state.manualSnakeSoc = currentSocInt;
+                        resetSnake(performance.now() * 0.001);
+                        return;
+                    }
                     const rect = batWrapEl.getBoundingClientRect();
                     const lx = e.clientX - rect.left;
                     const ly = e.clientY - rect.top;
@@ -2571,6 +2623,7 @@
                     $('batSocText').textContent = '--%';
                     $('batKwhText').textContent = '-- kWh';
                     $('batPowerText').textContent = '-- W';
+                    if ($('batPowerFlowText')) $('batPowerFlowText').textContent = '-- W';
                     $('batEtaText').textContent = 'Idle';
                     return;
                 }
@@ -2578,9 +2631,11 @@
                 const soc = Math.max(0, Math.min(100, state.soc));
                 const reserveKwh = BATTERY_CAPACITY_KWH * (RESERVE_PCT / 100);
                 const usableKwh = Math.max(0, (BATTERY_CAPACITY_KWH * (soc / 100)) - reserveKwh);
+                const pwrStr = Math.abs(state.batW) > BAT_ACTIVE_THRESHOLD_W ? formatPower(state.batW) : '0 W';
                 $('batSocText').textContent = `${Math.round(soc)}%`;
                 $('batKwhText').textContent = `${usableKwh.toFixed(1)} kWh`;
-                $('batPowerText').textContent = Math.abs(state.batW) > BAT_ACTIVE_THRESHOLD_W ? formatPower(state.batW) : '0 W';
+                $('batPowerText').textContent = pwrStr;
+                if ($('batPowerFlowText')) $('batPowerFlowText').textContent = pwrStr;
 
                 const kw = Math.abs(state.batW) / 1000;
                 if (state.batW > BAT_ACTIVE_THRESHOLD_W && kw > 0.08) {
@@ -2591,7 +2646,7 @@
                         const mins = Math.max(1, Math.round((remKwh / kw) * 60));
                         const h = Math.floor(mins / 60);
                         const m = mins % 60;
-                        $('batEtaText').textContent = `Charging · ${h}h ${m}m`;
+                        $('batEtaText').textContent = `${h}h ${m}m till full`;
                     }
                 } else if (state.batW < -BAT_ACTIVE_THRESHOLD_W && kw > 0.08) {
                     if (soc <= RESERVE_PCT + 0.5) {
@@ -2600,7 +2655,7 @@
                         const mins = Math.max(1, Math.round((usableKwh / kw) * 60));
                         const h = Math.floor(mins / 60);
                         const m = mins % 60;
-                        $('batEtaText').textContent = `Discharging · ${h}h ${m}m`;
+                        $('batEtaText').textContent = `${h}h ${m}m till empty`;
                     }
                 } else {
                     $('batEtaText').textContent = Math.round(soc) >= 100 ? 'Full · Idle' : 'Idle';
@@ -2626,8 +2681,11 @@
                 const isDischarging = state.hasLiveData && state.batW < -BAT_ACTIVE_THRESHOLD_W;
                 const light = isLightTheme();
 
-                // Whenever the battery is idle (not charging or discharging), play autonomous Matrix Snake!
-                const playSnake = state.hasLiveData && !isCharging && !isDischarging;
+                // Play autonomous Matrix Snake when idle OR when manually toggled until SOC % changes
+                if (state.manualSnakeSoc !== null && Math.round(state.soc) !== state.manualSnakeSoc) {
+                    state.manualSnakeSoc = null;
+                }
+                const playSnake = state.hasLiveData && ((!isCharging && !isDischarging) || state.manualSnakeSoc === Math.round(state.soc));
                 if (playSnake) {
                     if (!snake.initialized) resetSnake(tSec);
                     if (tSec - snake.lastStep >= snake.stepInterval) {
@@ -3527,8 +3585,8 @@
                     state.pollRemainingSec = POLL_INTERVAL_SEC;
                     updateRefreshBorderProgress();
                     updateRefreshLabels();
-                    setApiStatus('ok', `Connected · Station ${stationId}`);
-                    logDiag(`Synced station ${stationId} successfully.`);
+                    setApiStatus('ok', 'Connected · The Maggot Lair Lvl 3');
+                    logDiag('Synced The Maggot Lair Lvl 3 successfully.');
                 } catch (err) {
                     setApiStatus('err', `Error: ${err.message}`);
                     logDiag(`Error: ${err.message}`);
@@ -3590,10 +3648,9 @@
                     e.stopPropagation();
                     state.chartFocus = !state.chartFocus;
                     chartFocusBtn.setAttribute('aria-pressed', String(state.chartFocus));
-                    chartFocusBtn.style.opacity = state.chartFocus ? '1' : '0.5';
+                    chartFocusBtn.classList.toggle('active', state.chartFocus);
                     drawPowerChart();
                 };
-                chartFocusBtn.style.opacity = '0.5';
                 chartFocusBtn.addEventListener('click', toggleFocus);
                 chartFocusBtn.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') toggleFocus(e);
