@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" data-theme="tokyonight" data-palette="vibrant">
 <head>
@@ -659,6 +658,25 @@
             gap: 3px;
             text-align: right;
             min-width: 0;
+        }
+        .refresh-bne-row {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: flex-end;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .refresh-source {
+            font-size: var(--sub-size);
+            font-weight: 400;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+        [data-theme="kyotoday"] .refresh-source,
+        [data-theme="crimsondawn"] .refresh-source,
+        [data-theme="tidallagoon"] .refresh-source,
+        [data-theme="matchagrove"] .refresh-source {
+            color: var(--on-surface);
         }
         .refresh-bne {
             font-size: var(--bold-size);
@@ -1736,7 +1754,10 @@
                     </div>
                 </div>
                 <div class="refresh-right">
-                    <span class="refresh-bne tabular" id="bneClockText">BNE --:--</span>
+                    <div class="refresh-bne-row">
+                        <span class="refresh-source" id="dataSourceText">Cloud</span>
+                        <span class="refresh-bne tabular" id="bneClockText">BNE --:--</span>
+                    </div>
                     <span class="refresh-times tabular" id="refreshTimesText">Current: --:-- | New: --:--</span>
                 </div>
             </button>
@@ -2072,6 +2093,10 @@
             const $ = (id) => document.getElementById(id);
 
             const POLL_INTERVAL_SEC = 1800; // 30 minutes
+            const LOCAL_API_URL = 'http://127.0.0.1:8080/api/realtime';
+            const LOCAL_TIMEOUT_MS = 15000; // Covers bridge auto-retry (5s + 3s + 5s); refused localhost fails in <50ms
+            const LOCAL_OFFLINE_BACKOFF_MS = 60000; // Re-probe interval when away/phone or bridge stopped
+            const LOCAL_STALE_SEC = 90; // Consider local inactive if no valid sample within 90s
             const LOGGER_INTERVAL_SEC = 360; // ~6 minutes Solarman logger upload interval
             const BATTERY_CAPACITY_KWH = 30.0;
             const RESERVE_PCT = 5;
@@ -2091,11 +2116,22 @@
                 manualSnakeSoc: null,
                 hasLiveData: false,
                 isSyncing: false,
+                isLocalSyncing: false,
+                isLocalActive: false,
+                localReachable: false,
+                localScreenLocked: false,
+                lastLocalOkMs: 0,
                 lastDataTsSec: 0,
                 pollRemainingSec: POLL_INTERVAL_SEC,
+                nextCloudSyncAtMs: Date.now() + POLL_INTERVAL_SEC * 1000,
+                dataSource: 'cloud',
+                isPageVisible: !document.hidden,
                 chartMode: 'day',
                 chartFocus: false,
                 selectedDateStr: '',
+                cloudDayPoints: [],
+                localDayPoints: [],
+                localPointsDateStr: '',
                 dayPoints: [],
                 periodPoints: [],
                 visibleSeries: {
@@ -2980,7 +3016,7 @@
                     crescent.style.display = '';
                 }
 
-                const { W, x0, xm, x1, y0, yc, len } = sunGeom;
+                const { W, x0, xm, x1, y0, yc } = sunGeom;
                 const x = (1 - frac) * (1 - frac) * x0 + 2 * (1 - frac) * frac * xm + frac * frac * x1;
                 const y = (1 - frac) * (1 - frac) * y0 + 2 * (1 - frac) * frac * yc + frac * frac * y0;
                 $('celestialBody').setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
@@ -3405,6 +3441,66 @@
                 return { pts, freeTodayKwh };
             }
 
+            function updateFreeMonthDisplay() {
+                const now = getBrisbaneNow();
+                const cacheKey = `solarman_free_month_${now.year}-${String(now.month).padStart(2, '0')}`;
+                let total = 0;
+                try {
+                    const cache = JSON.parse(localStorage.getItem(cacheKey) || '{}');
+                    Object.values(cache).forEach((v) => {
+                        const n = Number(v);
+                        if (!Number.isNaN(n) && n > 0) total += n;
+                    });
+                } catch (_) {}
+                if ($('freeMonth')) $('freeMonth').textContent = total.toFixed(2);
+                if ($('freeMonthFill')) {
+                    const pct = Math.max(0, Math.min(100, (total / FREE_MONTHLY_LIMIT_KWH) * 100));
+                    $('freeMonthFill').style.width = `${pct.toFixed(1)}%`;
+                }
+            }
+
+            async function fetchDailyAndMonthlyTotals(token, stationId) {
+                const now = getBrisbaneNow();
+                const monthStr = `${now.year}-${String(now.month).padStart(2, '0')}`;
+                try {
+                    const [dayRes, monthRes] = await Promise.all([
+                        solarmanPost('/station/v1.0/history?language=en', {
+                            stationId,
+                            timeType: 2,
+                            startTime: now.dateStr,
+                            endTime: now.dateStr
+                        }, token),
+                        solarmanPost('/station/v1.0/history?language=en', {
+                            stationId,
+                            timeType: 3,
+                            startTime: monthStr,
+                            endTime: monthStr
+                        }, token)
+                    ]);
+
+                    const dItems = dayRes?.stationDataItems || [];
+                    const dItem = dItems.length ? dItems[dItems.length - 1] : null;
+                    if (dItem) {
+                        if ($('dProd')) $('dProd').textContent = Number(dItem.generationValue ?? 0).toFixed(2);
+                        if ($('dCons')) $('dCons').textContent = Number(dItem.useValue ?? 0).toFixed(2);
+                        if ($('dDis'))  $('dDis').textContent  = Number(dItem.dischargeValue ?? 0).toFixed(2);
+                        if ($('dChg'))  $('dChg').textContent  = Number(dItem.chargeValue ?? 0).toFixed(2);
+                        if ($('dBuy'))  $('dBuy').textContent  = Number(dItem.buyValue ?? 0).toFixed(2);
+                        if ($('dFeed')) $('dFeed').textContent = Number(dItem.gridValue ?? 0).toFixed(2);
+                    }
+
+                    const mItems = monthRes?.stationDataItems || [];
+                    const mItem = mItems.length ? mItems[mItems.length - 1] : null;
+                    if (mItem && $('dFeedLbl')) {
+                        const monthFeedKwh = Number(mItem.gridValue ?? 0);
+                        const earnings = monthFeedKwh * FEED_IN_RATE_PER_KWH;
+                        $('dFeedLbl').textContent = `$${earnings.toFixed(2)} for the month`;
+                    }
+                } catch (err) {
+                    logDiag(`Totals fetch error: ${err.message}`);
+                }
+            }
+
             async function fetchChartHistory(token, stationId) {
                 const dateStr = state.selectedDateStr || getBrisbaneNow().dateStr;
                 if (state.chartMode === 'day') {
@@ -3416,9 +3512,10 @@
                     }, token);
                     const items = hist.stationDataItems || [];
                     const { pts, freeTodayKwh } = parseDayRecords(items);
-                    state.dayPoints = pts;
 
                     if (dateStr === getBrisbaneNow().dateStr) {
+                        state.cloudDayPoints = pts;
+                        rebuildTodayChartPoints();
                         $('freeToday').textContent = freeTodayKwh.toFixed(2);
                         const now = getBrisbaneNow();
                         const cacheKey = `solarman_free_month_${now.year}-${String(now.month).padStart(2, '0')}`;
@@ -3428,128 +3525,298 @@
                             localStorage.setItem(cacheKey, JSON.stringify(cache));
                         } catch (_) {}
                         updateFreeMonthDisplay();
-                        if (!state.lastDataTsSec && pts.length) {
+                        if (!state.isLocalActive && !state.lastDataTsSec && pts.length) {
                             state.lastDataTsSec = pts[pts.length - 1].tsSec;
                         }
+                    } else {
+                        state.dayPoints = pts;
                     }
                 } else {
                     const [y, m, d] = dateStr.split('-').map(Number);
-                    let startTime, endTime;
+                    let startStr;
+                    let endStr;
                     if (state.chartMode === 'week') {
                         const endDt = new Date(Date.UTC(y, m - 1, d));
-                        const startDt = new Date(endDt.getTime() - 6 * 86400000);
-                        startTime = startDt.toISOString().slice(0, 10);
-                        endTime = dateStr;
+                        const startDt = new Date(endDt);
+                        startDt.setUTCDate(startDt.getUTCDate() - 6);
+                        startStr = startDt.toISOString().slice(0, 10);
+                        endStr = endDt.toISOString().slice(0, 10);
                     } else {
-                        const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
-                        startTime = `${y}-${String(m).padStart(2, '0')}-01`;
-                        endTime = `${y}-${String(m).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+                        const firstDt = new Date(Date.UTC(y, m - 1, 1));
+                        const lastDt = new Date(Date.UTC(y, m, 0));
+                        startStr = firstDt.toISOString().slice(0, 10);
+                        endStr = lastDt.toISOString().slice(0, 10);
                     }
+
                     const hist = await solarmanPost('/station/v1.0/history?language=en', {
                         stationId,
                         timeType: 2,
-                        startTime,
-                        endTime
+                        startTime: startStr,
+                        endTime: endStr
                     }, token);
                     const items = hist.stationDataItems || [];
-                    state.periodPoints = items.map((it) => {
-                        const lbl = it.day ? `${String(it.day).padStart(2, '0')}/${String(it.month).padStart(2, '0')}` : (it.dateTime || '');
+                    const pts = items.map((it) => {
+                        let dStr = '';
+                        let label = '';
+                        const yrNum = Number(it.year || 0);
+                        const monNum = Number(it.month || 0);
+                        const dayNum = Number(it.day || 0);
+
+                        if (yrNum && monNum && dayNum) {
+                            dStr = `${yrNum}-${String(monNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+                            label = state.chartMode === 'week' ? `${dayNum}/${monNum}` : String(dayNum);
+                        } else if (it.dateTime) {
+                            let ts = Number(it.dateTime);
+                            if (ts > 1e12) ts = Math.floor(ts / 1000);
+                            dStr = new Intl.DateTimeFormat('en-CA', {
+                                timeZone: 'Australia/Brisbane',
+                                year: 'numeric',
+                                month: '2-digit',
+                                day: '2-digit'
+                            }).format(new Date(ts * 1000));
+                            const [, pm, pd] = dStr.split('-').map(Number);
+                            label = state.chartMode === 'week' ? `${pd}/${pm}` : String(pd);
+                        }
+
+                        const buyKwh = Math.max(0, Number(it.buyValue ?? 0));
+                        let freeKwh = 0;
+                        if (dStr) {
+                            const ym = dStr.slice(0, 7);
+                            try {
+                                const cache = JSON.parse(localStorage.getItem(`solarman_free_month_${ym}`) || '{}');
+                                if (typeof cache[dStr] === 'number') {
+                                    freeKwh = Math.min(buyKwh, Math.max(0, cache[dStr]));
+                                }
+                            } catch (_) {}
+                        }
+                        const paidKwh = Math.max(0, buyKwh - freeKwh);
+
                         return {
-                            label: lbl,
-                            solar: Number(it.generationValue || 0),
-                            load: Number(it.useValue || 0),
-                            feed: Number(it.gridValue || 0),
-                            batChg: Number(it.chargeValue || 0),
-                            batDis: Number(it.dischargeValue || 0),
-                            free: 0,
-                            paid: Number(it.buyValue || 0)
+                            dStr,
+                            label,
+                            solar: Math.max(0, Number(it.generationValue ?? 0)),
+                            load: Math.max(0, Number(it.useValue ?? 0)),
+                            feed: Math.max(0, Number(it.gridValue ?? 0)),
+                            batChg: Math.max(0, Number(it.chargeValue ?? 0)),
+                            batDis: Math.max(0, Number(it.dischargeValue ?? 0)),
+                            free: freeKwh,
+                            paid: paidKwh
                         };
                     });
+                    pts.sort((a, b) => (a.dStr || '').localeCompare(b.dStr || ''));
+                    state.periodPoints = pts;
                 }
                 drawPowerChart();
             }
 
-            async function fetchDailyAndMonthlyTotals(token, stationId) {
-                const now = getBrisbaneNow();
-                const startMonth = `${now.year}-${String(now.month).padStart(2, '0')}-01`;
-                const hist = await solarmanPost('/station/v1.0/history?language=en', {
-                    stationId,
-                    timeType: 2,
-                    startTime: startMonth,
-                    endTime: now.dateStr
-                }, token);
-                const items = hist.stationDataItems || [];
-                const todayItem = items.find(it => Number(it.day) === now.day && Number(it.month) === now.month) || items[items.length - 1];
-                if (todayItem) {
-                    $('dProd').textContent = Number(todayItem.generationValue || 0).toFixed(2);
-                    $('dCons').textContent = Number(todayItem.useValue || 0).toFixed(2);
-                    $('dDis').textContent  = Number(todayItem.dischargeValue || 0).toFixed(2);
-                    $('dChg').textContent  = Number(todayItem.chargeValue || 0).toFixed(2);
-                    $('dBuy').textContent  = Number(todayItem.buyValue || 0).toFixed(2);
-                    $('dFeed').textContent = Number(todayItem.gridValue || 0).toFixed(2);
-                }
-                // Monthly feed-in cash at $0.01 / kWh
-                const monthlyFeedKwh = items.reduce((sum, it) => sum + (Number(it.gridValue) || 0), 0);
-                const monthlyFeedCash = monthlyFeedKwh * FEED_IN_RATE_PER_KWH;
-                const dFeedLbl = $('dFeedLbl');
-                if (dFeedLbl) {
-                    dFeedLbl.textContent = `$${monthlyFeedCash.toFixed(2)} for the month`;
-                }
-                // Monthly Free 11am–3pm usage: sum cached per-day free window totals
-                updateFreeMonthDisplay();
-                // Backfill any uncached earlier days of the current month in the background
-                backfillFreeMonthCache(token, stationId);
+            function setDataSource(src) {
+                state.dataSource = src === 'local' ? 'local' : 'cloud';
+                const el = $('dataSourceText');
+                if (el) el.textContent = state.dataSource === 'local' ? 'Local' : 'Cloud';
             }
 
-            let isBackfillingFreeMonth = false;
-            async function backfillFreeMonthCache(token, stationId) {
-                if (isBackfillingFreeMonth) return;
-                const now = getBrisbaneNow();
-                if (now.day <= 1) return;
-                const ym = `${now.year}-${String(now.month).padStart(2, '0')}`;
-                const cacheKey = `solarman_free_month_${ym}`;
-                let cache = {};
-                try { cache = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (_) { cache = {}; }
-
-                const missingDates = [];
-                for (let d = 1; d < now.day; d++) {
-                    const ds = `${ym}-${String(d).padStart(2, '0')}`;
-                    if (typeof cache[ds] !== 'number') missingDates.push(ds);
+            function applyLiveReadings({ solarW, loadW, gridW, batW, soc, tsSec }) {
+                state.solarW = Number(solarW || 0);
+                state.loadW = Number(loadW || 0);
+                state.gridW = Number(gridW || 0);
+                state.batW = Number(batW || 0);
+                if (typeof soc === 'number' && !Number.isNaN(soc)) {
+                    state.soc = soc;
                 }
-                if (!missingDates.length) return;
+                state.hasLiveData = true;
+                state.lastDataTsSec = tsSec || Math.floor(Date.now() / 1000);
 
-                isBackfillingFreeMonth = true;
+                $('solarVal').textContent = formatPower(state.solarW);
+                $('gridVal').textContent = formatPower(state.gridW);
+                $('loadVal').textContent = formatPower(state.loadW);
+
+                updateBatteryBadge();
+                updateFlowStates();
+                updateRefreshLabels();
+            }
+
+            function rebuildTodayChartPoints() {
+                const todayStr = getBrisbaneNow().dateStr;
+                if (state.localPointsDateStr && state.localPointsDateStr !== todayStr) {
+                    state.localDayPoints = [];
+                    state.localPointsDateStr = todayStr;
+                }
+                if (state.chartMode !== 'day' || state.selectedDateStr !== todayStr) return;
+
+                const cloudPts = state.cloudDayPoints || [];
+                const lastCloudTs = cloudPts.length ? cloudPts[cloudPts.length - 1].tsSec : 0;
+                const tailLocal = (state.localDayPoints || []).filter(p => p.tsSec > lastCloudTs);
+                state.dayPoints = cloudPts.concat(tailLocal).sort((a, b) => a.tsSec - b.tsSec);
+            }
+
+            // =====================================================================
+            // LOCAL BRIDGE POLLING (:15 & :45 OFF-BEAT, ON-DEMAND, PAUSES WHEN HIDDEN/LOCKED)
+            // =====================================================================
+            let localPollTimer = null;
+            let localAbortCtrl = null;
+
+            function stopLocalPolling() {
+                if (localPollTimer) {
+                    clearTimeout(localPollTimer);
+                    localPollTimer = null;
+                }
+                if (localAbortCtrl) {
+                    localAbortCtrl.abort();
+                    localAbortCtrl = null;
+                }
+            }
+
+            function msUntilNextOffbeatTick() {
+                const now = Date.now();
+                const d = new Date(now);
+                const sec = d.getSeconds();
+                const ms = d.getMilliseconds();
+                let targetDeltaSec;
+                if (sec < 15) targetDeltaSec = 15 - sec;
+                else if (sec < 45) targetDeltaSec = 45 - sec;
+                else targetDeltaSec = (60 - sec) + 15;
+                const waitMs = targetDeltaSec * 1000 - ms;
+                return waitMs < 2000 ? waitMs + 30000 : waitMs;
+            }
+
+            function scheduleNextLocalPoll(delayMs = null) {
+                if (localPollTimer) {
+                    clearTimeout(localPollTimer);
+                    localPollTimer = null;
+                }
+                if (!state.isPageVisible || document.hidden) return;
+                const wait = typeof delayMs === 'number'
+                    ? delayMs
+                    : (state.localReachable ? msUntilNextOffbeatTick() : LOCAL_OFFLINE_BACKOFF_MS);
+                localPollTimer = setTimeout(() => {
+                    localPollTimer = null;
+                    pollLocalOnce();
+                }, wait);
+            }
+
+            function recordLocalDayPoint(snap) {
+                const now = getBrisbaneNow();
+                if (state.localPointsDateStr !== now.dateStr) {
+                    state.localDayPoints = [];
+                    state.localPointsDateStr = now.dateStr;
+                }
+                const tsSec = Number(snap.ts) || Math.floor(Date.now() / 1000);
+                const parts = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Australia/Brisbane',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+                }).formatToParts(new Date(tsSec * 1000));
+                const pm = {};
+                parts.forEach((p) => { pm[p.type] = p.value; });
+                const hh = Number(pm.hour) % 24;
+                const mm = Number(pm.minute);
+                const ss = Number(pm.second);
+                const minOfDay = hh * 60 + mm + (ss / 60);
+                const label = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+
+                const solarKw = Math.max(0, Number(snap.solarW || 0) / 1000);
+                const loadKw = Math.max(0, Number(snap.loadW || 0) / 1000);
+                const gridW = Number(snap.gridW || 0);
+                const feedKw = gridW > 0 ? gridW / 1000 : 0;
+                const buyKw = gridW < 0 ? Math.abs(gridW) / 1000 : 0;
+                const batW = Number(snap.batW || 0);
+                const batChgKw = batW > 0 ? batW / 1000 : 0;
+                const isFreeWindow = minOfDay >= 11 * 60 && minOfDay < 15 * 60;
+                const batDisKw = isFreeWindow ? null : (batW < 0 ? Math.abs(batW) / 1000 : 0);
+                const freeKw = isFreeWindow ? buyKw : null;
+                const paidKw = isFreeWindow ? null : buyKw;
+
+                const pt = {
+                    tsSec, minOfDay, label,
+                    solar: solarKw, load: loadKw, feed: feedKw,
+                    batChg: batChgKw, batDis: batDisKw,
+                    free: freeKw, paid: paidKw
+                };
+
+                const last = state.localDayPoints[state.localDayPoints.length - 1];
+                if (last && Math.abs(tsSec - last.tsSec) < 20) {
+                    state.localDayPoints[state.localDayPoints.length - 1] = pt;
+                } else {
+                    state.localDayPoints.push(pt);
+                }
+
+                if (state.chartMode === 'day' && state.selectedDateStr === now.dateStr) {
+                    rebuildTodayChartPoints();
+                    drawPowerChart();
+                }
+            }
+
+            async function pollLocalOnce() {
+                if (!state.isPageVisible || document.hidden || state.isLocalSyncing) return;
+                state.isLocalSyncing = true;
+
+                const ctrl = new AbortController();
+                localAbortCtrl = ctrl;
+                const timeoutId = setTimeout(() => ctrl.abort(), LOCAL_TIMEOUT_MS);
+
                 try {
-                    for (const ds of missingDates) {
-                        const hist = await solarmanPost('/station/v1.0/history?language=en', {
-                            stationId,
-                            timeType: 1,
-                            startTime: ds,
-                            endTime: ds
-                        }, token);
-                        const items = hist.stationDataItems || [];
-                        const { freeTodayKwh } = parseDayRecords(items);
-                        cache[ds] = Number(freeTodayKwh.toFixed(3));
-                        localStorage.setItem(cacheKey, JSON.stringify(cache));
-                        updateFreeMonthDisplay();
-                    }
-                    logDiag(`Backfilled ${missingDates.length} earlier day(s) for monthly free window.`);
-                } catch (err) {
-                    logDiag(`Free month backfill paused: ${err.message}`);
-                } finally {
-                    isBackfillingFreeMonth = false;
-                }
-            }
+                    const res = await fetch(LOCAL_API_URL, {
+                        method: 'GET',
+                        cache: 'no-store',
+                        signal: ctrl.signal
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
 
-            function updateFreeMonthDisplay() {
-                const now = getBrisbaneNow();
-                const cacheKey = `solarman_free_month_${now.year}-${String(now.month).padStart(2, '0')}`;
-                let cache = {};
-                try { cache = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (_) { cache = {}; }
-                const freeMonthSum = Object.values(cache).reduce((acc, v) => acc + (Number(v) || 0), 0);
-                $('freeMonth').textContent = freeMonthSum.toFixed(2);
-                const pct = Math.max(0, Math.min(100, (freeMonthSum / FREE_MONTHLY_LIMIT_KWH) * 100));
-                $('freeMonthFill').style.width = `${pct.toFixed(1)}%`;
+                    // Local Python bridge responded (we are on the Windows 11 tablet)
+                    state.localReachable = true;
+
+                    if (data.paused) {
+                        // Windows screen is locked — Python sent zero packets to the logger.
+                        // Pause automatic Cloud sync too until unlocked.
+                        state.localScreenLocked = true;
+                        return;
+                    }
+
+                    const wasLocked = state.localScreenLocked;
+                    state.localScreenLocked = false;
+
+                    if (data.ok) {
+                        state.isLocalActive = true;
+                        state.lastLocalOkMs = Date.now();
+                        setDataSource('local');
+                        applyLiveReadings({
+                            solarW: data.solarW,
+                            loadW: data.loadW,
+                            gridW: data.gridW,
+                            batW: data.batW,
+                            soc: Number(data.soc),
+                            tsSec: Number(data.ts) || Math.floor(Date.now() / 1000)
+                        });
+                        recordLocalDayPoint(data);
+
+                        if (!getCfg().appId) {
+                            setApiStatus('ok', 'Local bridge active · 192.168.68.71');
+                        }
+                        if (wasLocked && getCfg().appId && !state.isSyncing && Date.now() >= state.nextCloudSyncAtMs) {
+                            fetchLiveSolarmanData();
+                        }
+                    } else {
+                        throw new Error(data.error || 'Local logger read failed');
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError' && (!state.isPageVisible || document.hidden)) {
+                        return;
+                    }
+                    const isNetworkRefused = err && err.name === 'TypeError';
+                    state.isLocalActive = false;
+                    state.localScreenLocked = false;
+                    if (isNetworkRefused || !state.lastLocalOkMs || (Date.now() - state.lastLocalOkMs) >= LOCAL_STALE_SEC * 1000) {
+                        state.localReachable = !isNetworkRefused;
+                        setDataSource('cloud');
+                    }
+                } finally {
+                    clearTimeout(timeoutId);
+                    if (localAbortCtrl === ctrl) localAbortCtrl = null;
+                    state.isLocalSyncing = false;
+                    if (state.isPageVisible && !document.hidden) {
+                        scheduleNextLocalPoll();
+                    }
+                }
             }
 
             async function fetchLiveSolarmanData() {
@@ -3563,31 +3830,27 @@
                     const stationId = await ensureStationId(token);
                     const rt = await solarmanPost('/station/v1.0/realTime?language=en', { stationId }, token);
 
-                    state.solarW = Number(rt.generationPower || 0);
-                    state.loadW = Number(rt.usePower || 0);
-                    state.gridW = Number(rt.wirePower ?? rt.gridPower ?? 0);
-                    state.batW = Number(rt.batteryPower || 0);
-                    state.soc = Number(rt.batterySoc ?? state.soc);
-                    state.hasLiveData = true;
-
                     let ts = Number(rt.lastUpdateTime || 0);
                     if (ts > 1e12) ts = Math.floor(ts / 1000);
-                    state.lastDataTsSec = ts || Math.floor(Date.now() / 1000);
 
-                    $('solarVal').textContent = formatPower(state.solarW);
-                    $('gridVal').textContent = formatPower(state.gridW);
-                    $('loadVal').textContent = formatPower(state.loadW);
-
-                    updateBatteryBadge();
-                    updateFlowStates();
+                    const localFresh = state.isLocalActive && (Date.now() - state.lastLocalOkMs) < LOCAL_STALE_SEC * 1000;
+                    if (!localFresh) {
+                        setDataSource('cloud');
+                        applyLiveReadings({
+                            solarW: rt.generationPower,
+                            loadW: rt.usePower,
+                            gridW: rt.wirePower ?? rt.gridPower ?? 0,
+                            batW: rt.batteryPower,
+                            soc: Number(rt.batterySoc ?? state.soc),
+                            tsSec: ts
+                        });
+                    }
 
                     await Promise.all([
                         fetchChartHistory(token, stationId),
                         fetchDailyAndMonthlyTotals(token, stationId)
                     ]);
 
-                    state.pollRemainingSec = POLL_INTERVAL_SEC;
-                    updateRefreshBorderProgress();
                     updateRefreshLabels();
                     setApiStatus('ok', 'Connected · The Maggot Lair Lvl 3');
                     logDiag('Synced The Maggot Lair Lvl 3 successfully.');
@@ -3595,6 +3858,9 @@
                     setApiStatus('err', `Error: ${err.message}`);
                     logDiag(`Error: ${err.message}`);
                 } finally {
+                    state.nextCloudSyncAtMs = Date.now() + POLL_INTERVAL_SEC * 1000;
+                    state.pollRemainingSec = POLL_INTERVAL_SEC;
+                    updateRefreshBorderProgress();
                     state.isSyncing = false;
                     $('refreshBtn').classList.remove('spinning');
                 }
@@ -3604,6 +3870,9 @@
             // UI CONTROLS & EVENT LISTENERS
             // =====================================================================
             $('refreshBtn').addEventListener('click', () => {
+                if (state.isPageVisible && !document.hidden) {
+                    pollLocalOnce();
+                }
                 if (getCfg().appId) {
                     fetchLiveSolarmanData();
                 } else {
@@ -3688,6 +3957,10 @@
             }
 
             async function triggerHistoryOnly() {
+                if (state.chartMode === 'day' && state.selectedDateStr === getBrisbaneNow().dateStr) {
+                    rebuildTodayChartPoints();
+                    drawPowerChart();
+                }
                 if (!getCfg().appId) return;
                 try {
                     const token = await getAccessToken(false);
@@ -3779,14 +4052,48 @@
             });
 
             // =====================================================================
+            // PAGE VISIBILITY / LOCK-SCREEN PAUSE (Both Local & Cloud)
+            // =====================================================================
+            function handleVisibilityPause() {
+                state.isPageVisible = false;
+                stopLocalPolling();
+            }
+
+            function handleVisibilityResume() {
+                if (document.hidden) return;
+                state.isPageVisible = true;
+                updateRefreshLabels();
+                state.pollRemainingSec = Math.max(0, Math.round((state.nextCloudSyncAtMs - Date.now()) / 1000));
+                updateRefreshBorderProgress();
+
+                pollLocalOnce();
+
+                if (getCfg().appId && !state.isSyncing && !state.localScreenLocked && Date.now() >= state.nextCloudSyncAtMs) {
+                    fetchLiveSolarmanData();
+                }
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) handleVisibilityPause();
+                else handleVisibilityResume();
+            });
+            window.addEventListener('pagehide', handleVisibilityPause);
+            window.addEventListener('pageshow', (e) => {
+                if (e.persisted || !document.hidden) handleVisibilityResume();
+            });
+
+            // =====================================================================
             // 1-SECOND CLOCK + 30-MINUTE AUTO-REFRESH TICKER
             // =====================================================================
             setInterval(() => {
+                if (!state.isPageVisible || document.hidden) return;
                 updateRefreshLabels();
-                if (getCfg().appId && !state.isSyncing) {
-                    state.pollRemainingSec = Math.max(0, state.pollRemainingSec - 1);
+                if (getCfg().appId && !state.isSyncing && !state.localScreenLocked) {
+                    const remaining = Math.max(0, Math.round((state.nextCloudSyncAtMs - Date.now()) / 1000));
+                    state.pollRemainingSec = remaining;
                     updateRefreshBorderProgress();
-                    if (state.pollRemainingSec <= 0) {
+                    if (remaining <= 0) {
+                        state.nextCloudSyncAtMs = Date.now() + POLL_INTERVAL_SEC * 1000;
                         state.pollRemainingSec = POLL_INTERVAL_SEC;
                         fetchLiveSolarmanData();
                     }
@@ -3797,9 +4104,11 @@
             // LIGHTWEIGHT 60FPS ANIMATION LOOP (Matrix Battery + Sun/Moon Pulse Only)
             // =====================================================================
             function animationLoop(ts) {
-                const tSec = ts * 0.001;
-                drawVerticalBattery(tSec);
-                updateSunArc(tSec, false);
+                if (state.isPageVisible && !document.hidden) {
+                    const tSec = ts * 0.001;
+                    drawVerticalBattery(tSec);
+                    updateSunArc(tSec, false);
+                }
                 requestAnimationFrame(animationLoop);
             }
 
@@ -3815,12 +4124,15 @@
             window.onload = () => {
                 const todayStr = getBrisbaneNow().dateStr;
                 state.selectedDateStr = todayStr;
+                state.localPointsDateStr = todayStr;
+                state.nextCloudSyncAtMs = Date.now() + POLL_INTERVAL_SEC * 1000;
                 $('chartDateInput').value = todayStr;
                 syncTodayBtn();
 
                 $('quotaText').textContent = `${localStorage.getItem(getQuotaKey()) || 0}/200000`;
                 applyTheme(localStorage.getItem('solarman_m3_theme') || 'tokyonight');
                 applyPalette(localStorage.getItem('solarman_palette_style') || 'vibrant');
+                updateFreeMonthDisplay();
 
                 resizeBatCanvas();
                 layoutFlowConnectors();
@@ -3842,10 +4154,12 @@
                 if (getCfg().appId) {
                     fetchLiveSolarmanData();
                 }
+                if (state.isPageVisible && !document.hidden) {
+                    pollLocalOnce();
+                }
                 requestAnimationFrame(animationLoop);
             };
         })();
     </script>
 </body>
 </html>
-```
