@@ -2093,6 +2093,7 @@
             const $ = (id) => document.getElementById(id);
 
             const POLL_INTERVAL_SEC = 1800; // 30 minutes
+            const LOCAL_POLL_INTERVAL_SEC = 30; // 30-second (:15 / :45) local border countdown
             const LOCAL_API_URL = 'http://127.0.0.1:8080/api/realtime';
             const LOCAL_TIMEOUT_MS = 15000; // Covers bridge auto-retry (5s + 3s + 5s); refused localhost fails in <50ms
             const LOCAL_OFFLINE_BACKOFF_MS = 60000; // Re-probe interval when away/phone or bridge stopped
@@ -2122,6 +2123,9 @@
                 localScreenLocked: false,
                 lastLocalOkMs: 0,
                 lastDataTsSec: 0,
+                lastLocalDataTsSec: 0,
+                lastCloudDataTsSec: 0,
+                nextLocalPollAtMs: 0,
                 pollRemainingSec: POLL_INTERVAL_SEC,
                 nextCloudSyncAtMs: Date.now() + POLL_INTERVAL_SEC * 1000,
                 dataSource: 'cloud',
@@ -2186,6 +2190,21 @@
                     hour12: false
                 });
                 return fmt.format(new Date(tsSec * 1000));
+            }
+
+            // Full HH:MM:SS formatter for Local mode (guards midnight as 00 rather than 24)
+            function formatHHMMSSFromEpoch(tsSec) {
+                const parts = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Australia/Brisbane',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                }).formatToParts(new Date(tsSec * 1000));
+                const map = {};
+                parts.forEach((p) => { map[p.type] = p.value; });
+                const hh = String(Number(map.hour) % 24).padStart(2, '0');
+                return `${hh}:${map.minute}:${map.second}`;
             }
 
             function formatPower(watts) {
@@ -2852,7 +2871,7 @@
             }
 
             // =====================================================================
-            // REFRESH BUTTON BORDER COUNTDOWN (30-Min SVG Ring, Flush on Edge)
+            // REFRESH BUTTON BORDER COUNTDOWN (30s Local / 30m Cloud SVG Ring)
             // =====================================================================
             let refreshPerimeter = 1000;
             function layoutRefreshBorder() {
@@ -2881,27 +2900,80 @@
                 refreshPerimeter = 2 * (rw + rh - 4 * rx) + 2 * Math.PI * rx;
                 const prog = $('refreshBorderProg');
                 prog.style.strokeDasharray = `${refreshPerimeter.toFixed(1)}`;
-                updateRefreshBorderProgress();
+                updateRefreshBorderProgress(true);
             }
 
-            function updateRefreshBorderProgress() {
-                const frac = Math.max(0, Math.min(1, state.pollRemainingSec / POLL_INTERVAL_SEC));
+            // Returns the exact next scheduled :15 / :45 local poll timestamp in epoch seconds
+            function getExpectedNextLocalTsSec() {
+                if (state.nextLocalPollAtMs > Date.now()) {
+                    return Math.round(state.nextLocalPollAtMs / 1000);
+                }
+                return Math.round((Date.now() + msUntilNextOffbeatTick()) / 1000);
+            }
+
+            let lastBorderFrac = 1;
+            let borderSnapRaf = 0;
+            function updateRefreshBorderProgress(forceInstant = false) {
+                const isLocal = state.dataSource === 'local';
+                let frac;
+                if (isLocal) {
+                    const remainingSec = state.nextLocalPollAtMs > 0
+                        ? Math.max(0, (state.nextLocalPollAtMs - Date.now()) / 1000)
+                        : (msUntilNextOffbeatTick() / 1000);
+                    frac = Math.max(0, Math.min(1, remainingSec / LOCAL_POLL_INTERVAL_SEC));
+                } else {
+                    frac = Math.max(0, Math.min(1, state.pollRemainingSec / POLL_INTERVAL_SEC));
+                }
+
                 const offset = refreshPerimeter * (1 - frac);
-                $('refreshBorderProg').style.strokeDashoffset = `${offset.toFixed(1)}`;
+                const prog = $('refreshBorderProg');
+                if (!prog) return;
+
+                // Snap cleanly on cycle refill or Local/Cloud switch instead of animating backwards
+                const shouldSnap = forceInstant || (frac > lastBorderFrac + 0.15);
+                if (shouldSnap) {
+                    if (borderSnapRaf) cancelAnimationFrame(borderSnapRaf);
+                    prog.style.transition = 'none';
+                    prog.style.strokeDashoffset = `${offset.toFixed(1)}`;
+                    borderSnapRaf = requestAnimationFrame(() => {
+                        borderSnapRaf = requestAnimationFrame(() => {
+                            prog.style.transition = '';
+                            borderSnapRaf = 0;
+                        });
+                    });
+                } else {
+                    prog.style.strokeDashoffset = `${offset.toFixed(1)}`;
+                }
+                lastBorderFrac = frac;
             }
 
             function updateRefreshLabels() {
                 const now = getBrisbaneNow();
                 const hh = String(now.hours).padStart(2, '0');
                 const mm = String(now.minutes).padStart(2, '0');
-                $('bneClockText').textContent = `BNE ${hh}:${mm}`;
+                const ss = String(now.seconds).padStart(2, '0');
+                const isLocal = state.dataSource === 'local';
 
-                if (state.hasLiveData && state.lastDataTsSec) {
-                    const curStr = formatHHMMFromEpoch(state.lastDataTsSec);
-                    const nextStr = formatHHMMFromEpoch(state.lastDataTsSec + LOGGER_INTERVAL_SEC);
-                    $('refreshTimesText').textContent = `Current: ${curStr} | New: ${nextStr}`;
+                $('bneClockText').textContent = isLocal ? `BNE ${hh}:${mm}:${ss}` : `BNE ${hh}:${mm}`;
+
+                if (isLocal) {
+                    const curTs = state.lastLocalDataTsSec || state.lastDataTsSec;
+                    if (state.hasLiveData && curTs) {
+                        const curStr = formatHHMMSSFromEpoch(curTs);
+                        const nextStr = formatHHMMSSFromEpoch(getExpectedNextLocalTsSec());
+                        $('refreshTimesText').textContent = `Current: ${curStr} | New: ${nextStr}`;
+                    } else {
+                        $('refreshTimesText').textContent = 'Current: --:--:-- | New: --:--:--';
+                    }
                 } else {
-                    $('refreshTimesText').textContent = 'Current: --:-- | New: --:--';
+                    const curTs = state.lastCloudDataTsSec;
+                    if (curTs) {
+                        const curStr = formatHHMMFromEpoch(curTs);
+                        const nextStr = formatHHMMFromEpoch(curTs + LOGGER_INTERVAL_SEC);
+                        $('refreshTimesText').textContent = `Current: ${curStr} | New: ${nextStr}`;
+                    } else {
+                        $('refreshTimesText').textContent = 'Current: --:-- | New: --:--';
+                    }
                 }
             }
 
@@ -3525,6 +3597,9 @@
                             localStorage.setItem(cacheKey, JSON.stringify(cache));
                         } catch (_) {}
                         updateFreeMonthDisplay();
+                        if (!state.lastCloudDataTsSec && pts.length) {
+                            state.lastCloudDataTsSec = pts[pts.length - 1].tsSec;
+                        }
                         if (!state.isLocalActive && !state.lastDataTsSec && pts.length) {
                             state.lastDataTsSec = pts[pts.length - 1].tsSec;
                         }
@@ -3610,9 +3685,15 @@
             }
 
             function setDataSource(src) {
-                state.dataSource = src === 'local' ? 'local' : 'cloud';
+                const next = src === 'local' ? 'local' : 'cloud';
+                const changed = state.dataSource !== next;
+                state.dataSource = next;
                 const el = $('dataSourceText');
-                if (el) el.textContent = state.dataSource === 'local' ? 'Local' : 'Cloud';
+                if (el) el.textContent = next === 'local' ? 'Local' : 'Cloud';
+                if (changed) {
+                    updateRefreshLabels();
+                    updateRefreshBorderProgress(true);
+                }
             }
 
             function applyLiveReadings({ solarW, loadW, gridW, batW, soc, tsSec }) {
@@ -3664,6 +3745,7 @@
                     localAbortCtrl.abort();
                     localAbortCtrl = null;
                 }
+                state.nextLocalPollAtMs = 0;
             }
 
             function msUntilNextOffbeatTick() {
@@ -3684,14 +3766,22 @@
                     clearTimeout(localPollTimer);
                     localPollTimer = null;
                 }
-                if (!state.isPageVisible || document.hidden) return;
+                if (!state.isPageVisible || document.hidden) {
+                    state.nextLocalPollAtMs = 0;
+                    return;
+                }
                 const wait = typeof delayMs === 'number'
                     ? delayMs
                     : (state.localReachable ? msUntilNextOffbeatTick() : LOCAL_OFFLINE_BACKOFF_MS);
+                state.nextLocalPollAtMs = Date.now() + wait;
                 localPollTimer = setTimeout(() => {
                     localPollTimer = null;
                     pollLocalOnce();
                 }, wait);
+                if (state.dataSource === 'local') {
+                    updateRefreshLabels();
+                    updateRefreshBorderProgress();
+                }
             }
 
             function recordLocalDayPoint(snap) {
@@ -3776,8 +3866,10 @@
                     state.localScreenLocked = false;
 
                     if (data.ok) {
+                        const localTsSec = Number(data.ts) || Math.floor(Date.now() / 1000);
                         state.isLocalActive = true;
                         state.lastLocalOkMs = Date.now();
+                        state.lastLocalDataTsSec = localTsSec;
                         setDataSource('local');
                         applyLiveReadings({
                             solarW: data.solarW,
@@ -3785,7 +3877,7 @@
                             gridW: data.gridW,
                             batW: data.batW,
                             soc: Number(data.soc),
-                            tsSec: Number(data.ts) || Math.floor(Date.now() / 1000)
+                            tsSec: localTsSec
                         });
                         recordLocalDayPoint(data);
 
@@ -3832,9 +3924,12 @@
 
                     let ts = Number(rt.lastUpdateTime || 0);
                     if (ts > 1e12) ts = Math.floor(ts / 1000);
+                    if (ts) state.lastCloudDataTsSec = ts;
 
                     const localFresh = state.isLocalActive && (Date.now() - state.lastLocalOkMs) < LOCAL_STALE_SEC * 1000;
                     if (!localFresh) {
+                        const cloudTs = ts || Math.floor(Date.now() / 1000);
+                        state.lastCloudDataTsSec = cloudTs;
                         setDataSource('cloud');
                         applyLiveReadings({
                             solarW: rt.generationPower,
@@ -3842,7 +3937,7 @@
                             gridW: rt.wirePower ?? rt.gridPower ?? 0,
                             batW: rt.batteryPower,
                             soc: Number(rt.batterySoc ?? state.soc),
-                            tsSec: ts
+                            tsSec: cloudTs
                         });
                     }
 
@@ -4064,7 +4159,7 @@
                 state.isPageVisible = true;
                 updateRefreshLabels();
                 state.pollRemainingSec = Math.max(0, Math.round((state.nextCloudSyncAtMs - Date.now()) / 1000));
-                updateRefreshBorderProgress();
+                updateRefreshBorderProgress(true);
 
                 pollLocalOnce();
 
@@ -4083,15 +4178,20 @@
             });
 
             // =====================================================================
-            // 1-SECOND CLOCK + 30-MINUTE AUTO-REFRESH TICKER
+            // 1-SECOND CLOCK + 30-MINUTE CLOUD / 30-SECOND LOCAL TICKER
             // =====================================================================
             setInterval(() => {
                 if (!state.isPageVisible || document.hidden) return;
                 updateRefreshLabels();
+                if (state.dataSource === 'local' && !state.localScreenLocked) {
+                    updateRefreshBorderProgress();
+                }
                 if (getCfg().appId && !state.isSyncing && !state.localScreenLocked) {
                     const remaining = Math.max(0, Math.round((state.nextCloudSyncAtMs - Date.now()) / 1000));
                     state.pollRemainingSec = remaining;
-                    updateRefreshBorderProgress();
+                    if (state.dataSource !== 'local') {
+                        updateRefreshBorderProgress();
+                    }
                     if (remaining <= 0) {
                         state.nextCloudSyncAtMs = Date.now() + POLL_INTERVAL_SEC * 1000;
                         state.pollRemainingSec = POLL_INTERVAL_SEC;
