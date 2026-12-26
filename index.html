@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
     <title>Solarman Live Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -447,14 +452,14 @@
         }
         .bat-eta {
             font-size: var(--sub-size);
-            font-weight: 400;
-            color: var(--on-surface-variant);
+            font-weight: 500;
+            color: var(--on-surface);
             margin-top: 2px;
         }
         .bat-eta-time {
             font-size: calc(var(--sub-size) * 0.94);
-            font-weight: 500;
-            color: var(--on-surface);
+            font-weight: 400;
+            color: var(--on-surface-variant);
             margin-top: 1px;
             display: none;
         }
@@ -850,9 +855,11 @@
             cursor: pointer;
             transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
         }
-        .graph-theme-btn:hover {
-            background: color-mix(in srgb, var(--primary) 13%, var(--surface-high));
-            border-color: color-mix(in srgb, var(--primary) 42%, var(--border-neutral));
+        @media (hover: hover) and (pointer: fine) {
+            .graph-theme-btn:hover {
+                background: color-mix(in srgb, var(--primary) 13%, var(--surface-high));
+                border-color: color-mix(in srgb, var(--primary) 42%, var(--border-neutral));
+            }
         }
         .graph-theme-btn:active { transform: scale(0.985); }
         .graph-theme-btn.active {
@@ -1622,6 +1629,22 @@
                 grid-column: 1;
                 grid-row: auto;
                 min-height: 330px;
+                --bold-size: clamp(0.84rem, 3.6vw, 1.08rem);
+                --sub-size: clamp(0.62rem, 2.4vw, 0.76rem);
+                --icon-size: clamp(24px, 7.2vw, 32px);
+            }
+            .flow-card .node-lbl,
+            .flow-card .node-val,
+            .flow-card .bat-pct,
+            .flow-card .bat-kwh,
+            .flow-card .bat-eta,
+            .flow-card .bat-eta-time,
+            .flow-card .bat-power-flow {
+                white-space: nowrap;
+            }
+            .bat-badge {
+                padding: 7px 9px;
+                max-width: 94%;
             }
             .chart-card {
                 order: 3;
@@ -1892,6 +1915,7 @@
                             <input type="date" class="date-input" id="chartDateInputPhone" aria-label="Select date">
                         </div>
                         <button type="button" class="nav-icon-btn" id="dateNextBtnPhone" aria-label="Next">&#8250;</button>
+                        <button type="button" class="today-btn" id="todayBtnPhone">Today</button>
                     </div>
                     <div class="chart-bar-right">
                         <button type="button" class="graph-theme-btn" id="chartSimplifyBtn" aria-pressed="false">Simplify</button>
@@ -3498,14 +3522,12 @@
                 if (isDay) {
                     const { minStart, minEnd, minSpan } = getDayWindowRange();
 
-                    // Highlight Free 11:00–15:00 window subtly (omitted in clean Simplify mode)
-                    if (!state.chartSimplify) {
-                        const fStart = Math.max(padL, padL + ((11 * 60 - minStart) / minSpan) * pw);
-                        const fEnd = Math.min(padL + pw, padL + ((15 * 60 - minStart) / minSpan) * pw);
-                        if (fEnd > fStart) {
-                            ctx.fillStyle = light ? 'rgba(16, 185, 129, 0.08)' : 'rgba(255, 255, 255, 0.04)';
-                            ctx.fillRect(fStart, padT, fEnd - fStart, ph);
-                        }
+                    // Highlight Free 11:00–15:00 window subtly (shown in both regular and Simplify views)
+                    const fStart = Math.max(padL, padL + ((11 * 60 - minStart) / minSpan) * pw);
+                    const fEnd = Math.min(padL + pw, padL + ((15 * 60 - minStart) / minSpan) * pw);
+                    if (fEnd > fStart) {
+                        ctx.fillStyle = light ? 'rgba(16, 185, 129, 0.08)' : 'rgba(255, 255, 255, 0.04)';
+                        ctx.fillRect(fStart, padT, fEnd - fStart, ph);
                     }
 
                     // Dynamic X-axis ticks based on active zoom span
@@ -4606,6 +4628,7 @@
             function syncTodayBtn() {
                 const isToday = state.selectedDateStr === getBrisbaneNow().dateStr;
                 if ($('todayBtn')) $('todayBtn').style.display = isToday ? 'none' : 'inline-flex';
+                if ($('todayBtnPhone')) $('todayBtnPhone').style.display = isToday ? 'none' : 'inline-flex';
                 if ($('chartDateInput')) $('chartDateInput').value = state.selectedDateStr;
                 if ($('chartDateInputPhone')) $('chartDateInputPhone').value = state.selectedDateStr;
             }
@@ -4667,10 +4690,16 @@
                 syncTodayBtn();
                 triggerHistoryOnly();
             });
+            if ($('todayBtnPhone')) {
+                $('todayBtnPhone').addEventListener('click', () => {
+                    state.selectedDateStr = getBrisbaneNow().dateStr;
+                    syncTodayBtn();
+                    triggerHistoryOnly();
+                });
+            }
 
             document.querySelectorAll('.legend-pill').forEach((pill) => {
                 pill.addEventListener('click', () => {
-                    // If user taps an individual series pill while in Simplify mode, exit Simplify cleanly
                     if (state.chartSimplify) {
                         state.chartSimplify = false;
                         if (chartSimplifyBtn) {
@@ -4851,6 +4880,9 @@
                 }
                 if (state.isPageVisible && !document.hidden) {
                     pollLocalOnce();
+                }
+                if ('serviceWorker' in navigator && location.protocol === 'https:') {
+                    navigator.serviceWorker.register('./sw.js').catch(() => {});
                 }
                 requestAnimationFrame(animationLoop);
             };
