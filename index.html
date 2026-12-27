@@ -354,6 +354,14 @@
             font-family: 'Google Sans Flex', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        input, textarea, .diag-log {
+            -webkit-user-select: text;
+            user-select: text;
+            -webkit-touch-callout: default;
         }
         .tabular { font-variant-numeric: tabular-nums; }
 
