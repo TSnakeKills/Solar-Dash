@@ -344,25 +344,33 @@
         }
         .tabular { font-variant-numeric: tabular-nums; }
 
+        :root {
+            --radius-card: 20px;
+            --radius-chip: 16px;
+            --radius-btn: 10px;
+            --font-ui: clamp(0.78rem, 0.84vw, 0.90rem);
+            --btn-h: clamp(30px, 3.1vh, 36px);
+        }
+
         .dash-grid {
             width: 100%;
             height: 100vh;
             min-height: 600px;
-            padding: clamp(8px, 0.9vw, 14px);
+            padding: clamp(8px, 0.9vw, 16px);
             display: grid;
             grid-template-columns: 1fr 1fr;
-            grid-template-rows: minmax(0, 2.15fr) minmax(0, 1fr);
-            gap: clamp(8px, 0.9vw, 14px);
+            grid-template-rows: minmax(0, 2.02fr) minmax(0, 1.15fr);
+            gap: clamp(8px, 0.9vw, 16px);
             align-items: stretch;
-            --icon-size: clamp(38px, 4.5vh, 58px);
-            --bold-size: clamp(1.32rem, 1.62vw, 1.98rem);
-            --sub-size: clamp(0.80rem, 0.88vw, 1.06rem);
+            --icon-size: clamp(36px, min(4.8vh, 3.2vw), 66px);
+            --bold-size: clamp(1.28rem, min(1.85vw, 3.1vh), 2.45rem);
+            --sub-size: clamp(0.80rem, min(1.02vw, 1.65vh), 1.24rem);
         }
 
         .card {
             background: var(--surface);
             border: 1px solid var(--card-border-accent, var(--border-neutral));
-            border-radius: 20px;
+            border-radius: var(--radius-card);
             contain: layout paint;
             overflow: hidden;
         }
@@ -382,7 +390,7 @@
             position: relative;
             width: clamp(160px, 16vw, 260px);
             flex-shrink: 0;
-            border-radius: 16px;
+            border-radius: var(--radius-chip);
             background: var(--tank-bg);
             border: 1.5px solid color-mix(in srgb, var(--c1) 52%, var(--border-neutral));
             overflow: hidden;
@@ -576,7 +584,7 @@
             width: 100%;
             height: 100%;
             min-height: 0;
-            border-radius: 22px;
+            border-radius: var(--radius-card);
             background: var(--surface);
             border: none;
             color: var(--on-surface);
@@ -591,8 +599,10 @@
             overflow: hidden;
             transition: background-color 0.15s ease, transform 0.1s ease;
         }
-        .refresh-btn-chip:hover {
-            background: var(--surface-high);
+        @media (hover: hover) and (pointer: fine) {
+            .refresh-btn-chip:hover {
+                background: var(--surface-high);
+            }
         }
         .refresh-btn-chip:active {
             transform: scale(0.992);
@@ -616,7 +626,6 @@
             stroke: var(--accent-refresh);
             stroke-width: 6;
             stroke-linecap: round;
-            transition: stroke-dashoffset 0.85s linear;
         }
         .refresh-left {
             position: relative;
@@ -630,8 +639,8 @@
             text-align: right;
         }
         .refresh-icon-wrap {
-            width: clamp(42px, 4.4vh, 56px);
-            height: clamp(42px, 4.4vh, 56px);
+            width: clamp(44px, min(5.4vh, 3.6vw), 72px);
+            height: clamp(44px, min(5.4vh, 3.6vw), 72px);
             border-radius: 50%;
             background: color-mix(in srgb, var(--accent-refresh) 14%, var(--surface-high));
             border: 1.5px solid color-mix(in srgb, var(--accent-refresh) 50%, transparent);
@@ -804,24 +813,6 @@
             gap: 8px;
             min-height: 0;
         }
-        .chart-card.zoomed {
-            position: fixed;
-            inset: clamp(8px, 1vw, 16px);
-            z-index: 90;
-            contain: none;
-            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
-            border-color: color-mix(in srgb, var(--primary) 42%, var(--border-neutral));
-        }
-        .chart-zoom-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.68);
-            z-index: 85;
-            display: none;
-        }
-        .chart-zoom-backdrop.open {
-            display: block;
-        }
         .chart-header {
             display: flex;
             flex-direction: column;
@@ -833,47 +824,43 @@
             width: 100%;
             align-items: center;
             justify-content: flex-end;
-            gap: 7px;
+            gap: 6px;
             background: transparent;
             border: none;
             padding: 0;
         }
+        /* Unified button system across graph controls, legend toggles, and settings */
         .graph-theme-btn {
-            min-height: 32px;
-            padding: 4px 12px;
-            border-radius: 12px;
-            background: color-mix(in srgb, var(--primary) 7%, var(--surface-high));
-            border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border-neutral));
+            height: var(--btn-h);
+            padding: 0 12px;
+            border-radius: var(--radius-btn);
+            background: var(--surface-high);
+            border: 1px solid var(--border-neutral);
             color: var(--on-surface);
             font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 600;
+            font-size: var(--font-ui);
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 5px;
             cursor: pointer;
+            white-space: nowrap;
             transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-        }
-        @media (hover: hover) and (pointer: fine) {
-            .graph-theme-btn:hover {
-                background: color-mix(in srgb, var(--primary) 13%, var(--surface-high));
-                border-color: color-mix(in srgb, var(--primary) 42%, var(--border-neutral));
-            }
         }
         .graph-theme-btn:active { transform: scale(0.985); }
         .graph-theme-btn.active {
             background: color-mix(in srgb, var(--primary) 16%, var(--surface-high));
             border: 1.5px solid var(--primary);
             color: var(--on-surface);
-            font-weight: 700;
+            font-weight: 600;
         }
         .graph-theme-btn svg {
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
             fill: none;
             stroke: currentColor;
-            stroke-width: 2.3;
+            stroke-width: 2.2;
             stroke-linecap: round;
             stroke-linejoin: round;
             transition: transform 0.2s ease;
@@ -887,192 +874,14 @@
             gap: 6px;
             width: 100%;
         }
-        .chart-top-row {
+        /* Desktop: Legend row + '+' button on Row 1; date + Simplify drawer on Row 2 */
+        .legend-row {
+            order: 1;
             display: flex;
+            flex-wrap: nowrap;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            width: 100%;
-            flex-wrap: nowrap;
-        }
-        .chart-controls {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: nowrap;
-        }
-        .date-nav-group {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: nowrap;
-        }
-        .zoom-graph-btn {
-            height: 32px;
-            padding: 0 13px;
-            border-radius: 999px;
-            background: var(--surface-high);
-            border: var(--border);
-            color: var(--on-surface);
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
             gap: 6px;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-        }
-        .zoom-graph-btn:hover {
-            border-color: var(--primary);
-        }
-        .zoom-graph-btn.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #ffffff;
-        }
-        [data-theme="bioluminescence"] .zoom-graph-btn.active,
-        [data-theme="nordicpine"] .zoom-graph-btn.active {
-            color: #061411;
-        }
-        .zoom-graph-btn svg {
-            width: 15px;
-            height: 15px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2.2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        .seg-group {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            padding: 2px;
-            border-radius: 999px;
-            background: var(--surface-high);
-            border: var(--border);
-        }
-        .seg-btn {
-            height: 28px;
-            padding: 0 12px;
-            border-radius: 999px;
-            border: none;
-            background: transparent;
-            color: var(--on-surface-variant);
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .seg-btn:hover {
-            color: var(--on-surface);
-        }
-        .seg-btn.active {
-            background: var(--primary);
-            color: #ffffff;
-            font-weight: 600;
-        }
-        [data-theme="bioluminescence"] .seg-btn.active,
-        [data-theme="nordicpine"] .seg-btn.active {
-            color: #061411;
-        }
-        .nav-icon-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--surface-high);
-            border: var(--border);
-            color: var(--on-surface);
-            font-family: inherit;
-            font-size: 1.15rem;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: border-color 0.15s ease, background-color 0.15s ease;
-        }
-        .nav-icon-btn:hover {
-            border-color: var(--primary);
-        }
-        .date-picker-wrap {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .date-cal-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--surface-high);
-            border: var(--border);
-            color: var(--on-surface);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            padding: 0;
-            flex-shrink: 0;
-            transition: border-color 0.15s ease, background-color 0.15s ease;
-        }
-        .date-cal-btn:hover {
-            border-color: var(--primary);
-        }
-        .date-cal-btn svg {
-            width: 16px;
-            height: 16px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        .date-input {
-            height: 32px;
-            padding: 0 11px;
-            border-radius: 999px;
-            background: var(--surface-high);
-            border: var(--border);
-            color: var(--on-surface);
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 500;
-            color-scheme: var(--color-scheme);
-            outline: none;
-            cursor: pointer;
-        }
-        .date-input:focus {
-            border-color: var(--primary);
-        }
-        .today-btn {
-            height: 32px;
-            padding: 0 12px;
-            border-radius: 999px;
-            background: var(--primary-container);
-            border: 1px solid color-mix(in srgb, var(--primary) 36%, transparent);
-            color: var(--on-primary-container);
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 600;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .today-btn:hover {
-            border-color: var(--primary);
-        }
-        .legend-row {
-            display: flex;
-            flex-wrap: nowrap;
-            align-items: center;
-            gap: 4px;
             width: 100%;
             overflow-x: auto;
             scrollbar-width: none;
@@ -1081,25 +890,23 @@
             display: none;
         }
         .legend-pill {
-            height: 27px;
-            padding: 0 9px;
-            border-radius: 999px;
+            height: var(--btn-h);
+            padding: 0 clamp(8px, 0.75vw, 13px);
+            border-radius: var(--radius-btn);
             background: var(--surface-high);
-            border: var(--border);
+            border: 1px solid var(--border-neutral);
             color: var(--on-surface);
             font-family: inherit;
-            font-size: clamp(0.72rem, 0.78vw, 0.84rem);
+            font-size: var(--font-ui);
             font-weight: 500;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            justify-content: center;
+            gap: 6px;
             white-space: nowrap;
-            flex: 0 0 auto;
+            flex: 1 1 auto;
             cursor: pointer;
-            transition: opacity 0.15s ease, border-color 0.15s ease;
-        }
-        .legend-pill:hover {
-            border-color: var(--primary);
+            transition: opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
         }
         .legend-pill.off {
             opacity: 0.36;
@@ -1115,6 +922,151 @@
         [data-theme="tidallagoon"] .legend-pill[data-series="free"] .legend-dot,
         [data-theme="matchagrove"] .legend-pill[data-series="free"] .legend-dot {
             background: #334155 !important;
+        }
+        .desktop-more-btn {
+            width: var(--btn-h);
+            height: var(--btn-h);
+            border-radius: var(--radius-btn);
+            background: var(--surface-high);
+            border: 1px solid var(--border-neutral);
+            color: var(--on-surface);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 var(--btn-h);
+            cursor: pointer;
+            padding: 0;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        }
+        .desktop-more-btn svg {
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.18s ease;
+        }
+        .chart-header.desktop-controls-open .desktop-more-btn {
+            background: color-mix(in srgb, var(--primary) 16%, var(--surface-high));
+            border: 1.5px solid var(--primary);
+        }
+        .chart-header.desktop-controls-open .desktop-more-btn svg {
+            transform: rotate(45deg);
+        }
+
+        .chart-top-row {
+            order: 2;
+            display: none;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+            width: 100%;
+            flex-wrap: nowrap;
+        }
+        .chart-header.desktop-controls-open .chart-top-row {
+            display: flex;
+        }
+        .chart-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
+        .chart-desktop-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .date-nav-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: nowrap;
+        }
+        .nav-icon-btn {
+            width: var(--btn-h);
+            height: var(--btn-h);
+            border-radius: var(--radius-btn);
+            background: var(--surface-high);
+            border: 1px solid var(--border-neutral);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: 1.08rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .date-picker-wrap {
+            position: relative;
+            height: var(--btn-h);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .date-cal-btn {
+            height: var(--btn-h);
+            padding: 0 11px;
+            border-radius: var(--radius-btn);
+            background: var(--surface-high);
+            border: 1px solid var(--border-neutral);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: var(--font-ui);
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .date-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            padding: 0;
+            border: none;
+            color-scheme: var(--color-scheme);
+            cursor: pointer;
+        }
+        .today-btn {
+            height: var(--btn-h);
+            padding: 0 11px;
+            border-radius: var(--radius-btn);
+            background: color-mix(in srgb, var(--primary) 16%, var(--surface-high));
+            border: 1.5px solid var(--primary);
+            color: var(--on-surface);
+            font-family: inherit;
+            font-size: var(--font-ui);
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .graph-theme-btn:hover,
+            .desktop-more-btn:hover,
+            .legend-pill:hover,
+            .nav-icon-btn:hover,
+            .date-cal-btn:hover,
+            .today-btn:hover {
+                background: color-mix(in srgb, var(--primary) 12%, var(--surface-high));
+                border-color: color-mix(in srgb, var(--primary) 45%, var(--border-neutral));
+            }
         }
         .chart-canvas-wrap {
             position: relative;
@@ -1173,59 +1125,78 @@
             color: var(--on-surface);
         }
 
-        /* --- PHONE-ONLY FREE USAGE SUPER CHIP (Hidden on Desktop/Tablet) --- */
+        /* --- BOTTOM RIGHT STACK: FREE USAGE SUPER CHIP + 2x3 DAILY STATS --- */
+        .right-bottom-stack {
+            grid-column: 2;
+            grid-row: 2;
+            display: grid;
+            grid-template-rows: minmax(0, 1.55fr) minmax(0, 2.45fr);
+            gap: clamp(6px, 0.7vw, 12px);
+            min-height: 0;
+        }
         .free-super-card {
-            display: none;
+            display: flex;
             width: 100%;
-            padding: 9px 14px;
-            border-radius: 18px;
+            height: 100%;
+            min-height: 0;
+            padding: clamp(8px, 1.15vh, 18px) clamp(14px, 1.35vw, 24px);
+            border-radius: var(--radius-card);
             flex-direction: column;
-            justify-content: center;
-            gap: 7px;
+            justify-content: space-between;
+            gap: clamp(6px, 0.85vh, 14px);
         }
         .free-super-top {
             display: flex;
             align-items: baseline;
             justify-content: space-between;
-            gap: 8px;
+            gap: 10px;
         }
         .free-super-today {
             display: flex;
             align-items: baseline;
-            flex-wrap: wrap;
-            column-gap: 5px;
-            row-gap: 1px;
+            flex-wrap: nowrap;
+            column-gap: 6px;
             min-width: 0;
+            white-space: nowrap;
         }
         .free-super-month {
             display: flex;
             align-items: baseline;
-            gap: 4px;
+            gap: 5px;
             text-align: right;
             white-space: nowrap;
             flex-shrink: 0;
         }
+        .free-super-card .stat-val {
+            font-size: calc(var(--bold-size) * 0.92);
+            letter-spacing: -0.02em;
+        }
+        .free-super-card .stat-unit,
+        .free-super-card .stat-lbl {
+            font-size: var(--sub-size);
+        }
         .free-super-bars {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: clamp(6px, 0.85vh, 13px);
         }
         .free-bar-row {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: clamp(3px, 0.45vh, 6px);
         }
         .free-bar-meta {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            font-size: 0.72rem;
+            font-size: calc(var(--sub-size) * 0.90);
+            line-height: 1.15;
             color: var(--on-surface-variant);
         }
         .free-bar-track {
             width: 100%;
-            height: 6px;
+            height: clamp(6px, 0.78vh, 10px);
             border-radius: 999px;
             background: var(--track-muted);
             overflow: hidden;
@@ -1246,23 +1217,21 @@
             transition: width 0.35s ease;
         }
 
-        /* --- BOTTOM RIGHT: 2x4 STATS GRID --- */
+        /* --- 2x3 DAILY STATS GRID --- */
         .stats-grid {
-            grid-column: 2;
-            grid-row: 2;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            grid-template-rows: repeat(4, minmax(0, 1fr));
-            gap: clamp(8px, 0.9vw, 14px);
+            grid-template-rows: repeat(3, minmax(0, 1fr));
+            gap: clamp(6px, 0.7vw, 12px);
             min-height: 0;
         }
         .stat-chip {
-            padding: clamp(4px, 0.45vh, 8px) clamp(8px, 0.78vw, 14px);
-            border-radius: 16px;
+            padding: clamp(4px, 0.55vh, 10px) clamp(10px, 1.0vw, 18px);
+            border-radius: var(--radius-chip);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 10px;
             min-height: 0;
             min-width: 0;
         }
@@ -1278,19 +1247,18 @@
             display: flex;
             align-items: baseline;
             flex-wrap: wrap;
-            column-gap: 5px;
+            column-gap: 6px;
             row-gap: 1px;
             min-width: 0;
         }
         .stat-val {
-            font-size: var(--bold-size);
+            font-size: calc(var(--bold-size) * 0.92);
             font-weight: 700;
             line-height: 1.05;
+            letter-spacing: -0.02em;
             color: var(--on-surface);
             flex-shrink: 0;
         }
-        #freeToday,
-        #freeMonth,
         #freeSuperToday,
         #freeSuperMonth {
             color: var(--free-val-color, var(--c3));
@@ -1307,27 +1275,19 @@
             font-weight: 400;
             color: var(--on-surface-variant);
             white-space: normal;
-            line-height: 1.15;
+            line-height: 1.14;
             min-width: 0;
         }
-        .free-bar {
-            width: 100%;
-            height: 4px;
-            border-radius: 999px;
-            background: var(--track-muted);
-            margin-top: 2px;
-            overflow: hidden;
-        }
-        .free-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 999px;
-            background: var(--free-val-color, var(--accent-stat-b));
-            transition: width 0.35s ease;
+        .stat-sub {
+            font-size: calc(var(--sub-size) * 0.88);
+            font-weight: 400;
+            color: var(--on-surface-variant);
+            white-space: nowrap;
+            line-height: 1.14;
         }
         .stat-icon {
-            width: var(--icon-size);
-            height: var(--icon-size);
+            width: calc(var(--icon-size) * 0.88);
+            height: calc(var(--icon-size) * 0.88);
             flex-shrink: 0;
             display: flex;
             align-items: center;
@@ -1363,10 +1323,10 @@
             gap: 8px;
         }
         .settings-group-lbl {
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: 0.02em;
+            font-size: var(--font-ui);
+            font-weight: 600;
+            color: var(--on-surface-variant);
+            letter-spacing: 0.01em;
             text-transform: none;
         }
         .theme-grid {
@@ -1380,14 +1340,14 @@
             gap: 8px;
         }
         .theme-btn, .palette-btn {
-            min-height: 35px;
+            min-height: 36px;
             padding: 5px 12px;
-            border-radius: 14px;
-            background: color-mix(in srgb, var(--chip-tint, var(--primary)) 7%, var(--surface-high));
-            border: 1px solid color-mix(in srgb, var(--chip-tint, var(--primary)) 18%, var(--border-neutral));
+            border-radius: var(--radius-btn);
+            background: var(--surface-high);
+            border: 1px solid var(--border-neutral);
             color: var(--on-surface);
             font-family: inherit;
-            font-size: 0.84rem;
+            font-size: var(--font-ui);
             font-weight: 500;
             cursor: pointer;
             display: flex;
@@ -1404,7 +1364,7 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            font-size: clamp(0.72rem, 0.84rem, 0.84rem);
+            font-size: var(--font-ui);
             min-width: 0;
         }
         .palette-btn-inner {
@@ -1414,16 +1374,22 @@
             gap: 8px;
             min-width: 112px;
         }
-        .theme-btn:hover, .palette-btn:hover {
-            background: color-mix(in srgb, var(--chip-tint, var(--primary)) 13%, var(--surface-high));
-            border-color: color-mix(in srgb, var(--chip-tint, var(--primary)) 42%, var(--border-neutral));
+        @media (hover: hover) and (pointer: fine) {
+            .theme-btn:hover, .palette-btn:hover {
+                background: color-mix(in srgb, var(--primary) 12%, var(--surface-high));
+                border-color: color-mix(in srgb, var(--primary) 45%, var(--border-neutral));
+            }
+            .btn-pill:hover {
+                background: color-mix(in srgb, var(--primary) 12%, var(--surface-high));
+                border-color: color-mix(in srgb, var(--primary) 45%, var(--border-neutral));
+            }
         }
         .theme-btn:active, .palette-btn:active { transform: scale(0.985); }
         .theme-btn.active, .palette-btn.active {
             background: color-mix(in srgb, var(--primary) 16%, var(--surface-high));
             border: 1.5px solid var(--primary);
             color: var(--on-surface);
-            font-weight: 700;
+            font-weight: 600;
         }
         .swatch-trio {
             display: inline-flex;
@@ -1455,7 +1421,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.86rem;
+            font-size: var(--font-ui);
             color: var(--on-surface-variant);
         }
         .status-dot {
@@ -1470,18 +1436,15 @@
         .btn-pill {
             height: 36px;
             padding: 0 16px;
-            border-radius: 999px;
+            border-radius: var(--radius-btn);
             background: var(--surface-high);
-            border: var(--border);
+            border: 1px solid var(--border-neutral);
             color: var(--on-surface);
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: var(--font-ui);
             font-weight: 600;
             cursor: pointer;
             transition: background-color 0.15s ease, border-color 0.15s ease;
-        }
-        .btn-pill:hover {
-            border-color: var(--primary);
         }
         .btn-pill.primary {
             background: var(--primary);
@@ -1512,7 +1475,7 @@
             max-width: 560px;
             background: var(--surface);
             border: 1px solid var(--border-neutral);
-            border-radius: 22px;
+            border-radius: var(--radius-card);
             padding: 22px;
             display: flex;
             flex-direction: column;
@@ -1525,15 +1488,15 @@
             justify-content: space-between;
         }
         .modal-title {
-            font-size: 1.12rem;
+            font-size: 1.08rem;
             font-weight: 700;
             color: var(--on-surface);
         }
         .modal-close {
             width: 32px;
             height: 32px;
-            border-radius: 50%;
-            border: var(--border);
+            border-radius: var(--radius-btn);
+            border: 1px solid var(--border-neutral);
             background: var(--surface-high);
             color: var(--on-surface);
             font-size: 1.1rem;
@@ -1593,6 +1556,13 @@
            6. RESPONSIVE FALLBACK FOR SMALL / PORTRAIT SCREENS (PHONE INTERFACE)
            ========================================================================= */
         @media (max-width: 960px) {
+            :root {
+                --radius-card: 18px;
+                --radius-chip: 14px;
+                --radius-btn: 9px;
+                --font-ui: 0.76rem;
+                --btn-h: 28px;
+            }
             .dash-grid {
                 height: auto;
                 min-height: 0;
@@ -1604,8 +1574,9 @@
                 --sub-size: 0.76rem;
                 --icon-size: 32px;
             }
-            /* Flatten wrapper on phone so Refresh (top) and Sun/Moon (below Free Super Chip) reorder independently */
-            .left-bottom-stack {
+            /* Flatten wrappers on phone so all sections reorder independently */
+            .left-bottom-stack,
+            .right-bottom-stack {
                 display: contents;
             }
             #refreshBtn {
@@ -1613,7 +1584,7 @@
                 height: 70px;
                 min-height: 70px;
                 padding: 10px 16px;
-                border-radius: 18px;
+                border-radius: var(--radius-card);
                 grid-column: 1;
             }
             .refresh-icon-wrap {
@@ -1662,6 +1633,16 @@
             }
             .chart-collapse-toggle {
                 display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 5px;
+                flex-wrap: wrap;
+            }
+            .chart-bar-right {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                flex-shrink: 0;
             }
             .chart-controls-body {
                 display: none;
@@ -1671,6 +1652,9 @@
             .chart-header.controls-open .chart-controls-body {
                 display: flex;
                 padding-top: 4px;
+            }
+            .desktop-more-btn {
+                display: none;
             }
             /* Legend chips uniformly arranged on 2 balanced rows (4 top, 3 bottom) */
             .legend-row {
@@ -1682,9 +1666,9 @@
             }
             .legend-pill {
                 width: 100%;
-                height: 26px;
+                height: var(--btn-h);
                 padding: 0 6px;
-                font-size: clamp(0.68rem, 2.8vw, 0.76rem);
+                font-size: clamp(0.68rem, 2.7vw, 0.76rem);
                 gap: 4px;
                 justify-content: center;
                 min-width: 0;
@@ -1695,32 +1679,9 @@
             .legend-pill:nth-child(n+5) {
                 grid-column: span 4;
             }
-            /* Hide Day/Week/Month inside phone More options; keep < [cal] > next to Simplify & Zoom on the top bar */
-            .seg-group {
+            .chart-top-row,
+            .chart-header.desktop-controls-open .chart-top-row {
                 display: none;
-            }
-            .chart-collapse-toggle {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 6px;
-                flex-wrap: nowrap;
-            }
-            .chart-bar-right {
-                display: inline-flex;
-                align-items: center;
-                gap: 5px;
-                flex-shrink: 0;
-            }
-            .chart-top-row {
-                display: none;
-            }
-            .chart-controls {
-                display: flex;
-                flex-wrap: nowrap;
-                align-items: center;
-                gap: 4px;
-                width: auto;
             }
             .date-nav-group {
                 display: inline-flex;
@@ -1730,46 +1691,44 @@
                 flex-shrink: 0;
             }
             .nav-icon-btn {
-                width: 28px;
-                height: 28px;
-                font-size: 1.05rem;
+                width: var(--btn-h);
+                height: var(--btn-h);
+                font-size: 1rem;
             }
             .date-picker-wrap {
-                width: 28px;
-                height: 28px;
-                flex: 0 0 28px;
+                height: var(--btn-h);
             }
             .date-cal-btn {
-                display: inline-flex;
-                width: 28px;
-                height: 28px;
-            }
-            .date-input {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-                opacity: 0;
-                padding: 0;
-                cursor: pointer;
+                height: var(--btn-h);
+                padding: 0 8px;
             }
             .today-btn {
-                height: 28px;
+                height: var(--btn-h);
                 padding: 0 8px;
-                font-size: 0.74rem;
             }
             .graph-theme-btn {
-                min-height: 28px;
-                padding: 3px 9px;
-                font-size: 0.76rem;
+                height: var(--btn-h);
+                padding: 0 9px;
                 gap: 4px;
             }
-            /* Phone stack: 4 = Free Usage Super Chip, 5 = Sunrise/Sunset (~20% shorter), 6 = Remaining Daily Stats */
+            /* Phone stack: 4 = Free Usage Super Chip, 5 = Sunrise/Sunset, 6 = Remaining Daily Stats */
             .free-super-card {
                 display: flex;
                 order: 4;
                 grid-column: 1;
+                height: auto;
                 min-height: 86px;
+                padding: 10px 14px;
+                gap: 7px;
+            }
+            .free-super-card .stat-val {
+                font-size: var(--bold-size);
+            }
+            .free-bar-meta {
+                font-size: calc(var(--sub-size) * 0.94);
+            }
+            .free-bar-track {
+                height: 6px;
             }
             .sun-card {
                 order: 5;
@@ -1777,7 +1736,7 @@
                 height: 86px;
                 min-height: 86px;
                 padding: 6px 14px;
-                border-radius: 18px;
+                border-radius: var(--radius-card);
             }
             .sun-arc-wrap {
                 min-height: 70px;
@@ -1785,7 +1744,7 @@
             }
             .sun-rem {
                 bottom: 4px;
-                font-size: 0.74rem;
+                font-size: var(--sub-size);
             }
             .stats-grid {
                 order: 6;
@@ -1796,14 +1755,17 @@
                 gap: 8px;
                 min-height: 0;
             }
-            /* Hide the 2 old Free chips on phone because they are merged into the Free Usage Super Chip */
-            .stats-grid .stat-chip[data-cat="free"] {
-                display: none;
-            }
             .stat-chip {
                 height: auto;
                 min-height: 58px;
                 padding: 8px 10px;
+            }
+            .stat-val {
+                font-size: var(--bold-size);
+            }
+            .stat-icon {
+                width: 32px;
+                height: 32px;
             }
             .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .palette-grid { grid-template-columns: 1fr; }
@@ -1900,59 +1862,28 @@
         <!-- TOP RIGHT: 24-HOUR POWER PROFILE GRAPH -->
         <section class="card chart-card" id="chartCard">
             <div class="chart-header" id="chartHeader">
+                <!-- Phone Bar -->
                 <div class="chart-collapse-toggle" id="chartCollapseRow">
                     <div class="date-nav-group" id="phoneDateNav">
-                        <button type="button" class="nav-icon-btn" id="datePrevBtnPhone" aria-label="Previous">&#8249;</button>
+                        <button type="button" class="today-btn" id="todayBtnPhone">Today</button>
+                        <button type="button" class="nav-icon-btn" id="datePrevBtnPhone" aria-label="Previous day">&#8249;</button>
                         <div class="date-picker-wrap">
-                            <button type="button" class="date-cal-btn" id="dateCalBtnPhone" aria-label="Choose date">
-                                <svg viewBox="0 0 24 24">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                                </svg>
-                            </button>
+                            <button type="button" class="date-cal-btn tabular" id="dateCalBtnPhone" aria-label="Choose date">--/--/----</button>
                             <input type="date" class="date-input" id="chartDateInputPhone" aria-label="Select date">
                         </div>
-                        <button type="button" class="nav-icon-btn" id="dateNextBtnPhone" aria-label="Next">&#8250;</button>
-                        <button type="button" class="today-btn" id="todayBtnPhone">Today</button>
+                        <button type="button" class="nav-icon-btn" id="dateNextBtnPhone" aria-label="Next day">&#8250;</button>
                     </div>
                     <div class="chart-bar-right">
                         <button type="button" class="graph-theme-btn" id="chartSimplifyBtn" aria-pressed="false">Simplify</button>
-                        <button type="button" class="graph-theme-btn" id="chartFocusBtn" aria-pressed="false">Zoom</button>
                         <button type="button" class="graph-theme-btn graph-more-btn" id="chartCollapseToggle" aria-expanded="false">
                             <span>More</span>
                             <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </button>
                     </div>
                 </div>
-                <div class="chart-controls-body" id="chartControlsBody">
-                    <div class="chart-top-row">
-                        <div class="chart-controls">
-                            <div class="seg-group">
-                                <button type="button" class="seg-btn active" data-mode="day">Day</button>
-                                <button type="button" class="seg-btn" data-mode="week">Week</button>
-                                <button type="button" class="seg-btn" data-mode="month">Month</button>
-                            </div>
-                            <div class="date-nav-group">
-                                <button type="button" class="nav-icon-btn" id="datePrevBtn" aria-label="Previous">&#8249;</button>
-                                <div class="date-picker-wrap">
-                                    <button type="button" class="date-cal-btn" id="dateCalBtn" aria-label="Choose date">
-                                        <svg viewBox="0 0 24 24">
-                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                                        </svg>
-                                    </button>
-                                    <input type="date" class="date-input" id="chartDateInput" aria-label="Select date">
-                                </div>
-                                <button type="button" class="nav-icon-btn" id="dateNextBtn" aria-label="Next">&#8250;</button>
-                                <button type="button" class="today-btn" id="todayBtn">Today</button>
-                            </div>
-                        </div>
-                    </div>
 
+                <!-- Desktop Single Row (Legend Pills + '+' Drawer) & Collapsible Phone Legend -->
+                <div class="chart-controls-body" id="chartControlsBody">
                     <div class="legend-row" id="legendRow">
                         <button type="button" class="legend-pill" data-series="solar"><span class="legend-dot" style="background:#38bdf8"></span>Solar</button>
                         <button type="button" class="legend-pill" data-series="feed"><span class="legend-dot" style="background:#a855f7"></span>Feed In</button>
@@ -1961,6 +1892,29 @@
                         <button type="button" class="legend-pill" data-series="batDis"><span class="legend-dot" style="background:#facc15"></span>Bat Dis</button>
                         <button type="button" class="legend-pill" data-series="free"><span class="legend-dot" style="background:#e2e8f0"></span>Free 11am–3pm</button>
                         <button type="button" class="legend-pill" data-series="paid"><span class="legend-dot" style="background:#fb923c"></span>Paid Grid</button>
+                        <button type="button" class="desktop-more-btn" id="desktopMoreBtn" aria-expanded="false" aria-label="Graph Controls" title="Graph Controls">
+                            <svg viewBox="0 0 24 24">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="chart-top-row">
+                        <div class="chart-controls">
+                            <div class="date-nav-group">
+                                <button type="button" class="today-btn" id="todayBtn">Today</button>
+                                <button type="button" class="nav-icon-btn" id="datePrevBtn" aria-label="Previous day">&#8249;</button>
+                                <div class="date-picker-wrap">
+                                    <button type="button" class="date-cal-btn tabular" id="dateCalBtn" aria-label="Choose date">--/--/----</button>
+                                    <input type="date" class="date-input" id="chartDateInput" aria-label="Select date">
+                                </div>
+                                <button type="button" class="nav-icon-btn" id="dateNextBtn" aria-label="Next day">&#8250;</button>
+                            </div>
+                        </div>
+                        <div class="chart-desktop-actions">
+                            <button type="button" class="graph-theme-btn" id="chartSimplifyBtnDesktop" aria-pressed="false">Simplify</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2043,189 +1997,148 @@
             </div>
         </section>
 
-        <!-- PHONE-ONLY FREE USAGE SUPER CHIP (Today + Rolling Monthly Avg vs Monthly Maximum) -->
-        <section class="card free-super-card" id="freeSuperCard">
-            <div class="free-super-top">
-                <div class="free-super-today">
-                    <span class="stat-val tabular" id="freeSuperToday">0.00</span>
-                    <span class="stat-unit">kW</span>
-                    <span class="stat-lbl">Free 11am–3pm</span>
-                </div>
-                <div class="free-super-month">
-                    <span class="stat-val tabular" id="freeSuperMonth">0.00</span>
-                    <span class="stat-unit tabular" id="freeSuperMonthTarget">/ 744 kW</span>
-                </div>
-            </div>
-            <div class="free-super-bars">
-                <div class="free-bar-row">
-                    <div class="free-bar-meta">
-                        <span class="tabular" id="freeSuperActualLabel">Monthly Usage · 0.0 kW/d</span>
-                    </div>
-                    <div class="free-bar-track"><div class="free-bar-fill-actual" id="freeSuperActualFill"></div></div>
-                </div>
-                <div class="free-bar-row">
-                    <div class="free-bar-meta">
-                        <span class="tabular" id="freeSuperPaceLabel">Monthly Maximum · 24.0 kW/d</span>
-                    </div>
-                    <div class="free-bar-track"><div class="free-bar-fill-pace" id="freeSuperPaceFill"></div></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BOTTOM RIGHT: 2x4 STATS GRID (Free Window Chips at Top on Desktop/Tablet) -->
-        <section class="stats-grid">
-            <div class="card stat-chip" data-cat="free">
-                <div class="stat-text">
-                    <div class="stat-inline-row">
-                        <span class="stat-val tabular" id="freeToday">0.00</span>
-                        <span class="stat-unit">kWh</span>
+        <!-- BOTTOM RIGHT: FREE USAGE SUPER CHIP + 2x3 DAILY STATS GRID -->
+        <section class="right-bottom-stack">
+            <div class="card free-super-card" id="freeSuperCard">
+                <div class="free-super-top">
+                    <div class="free-super-today">
+                        <span class="stat-val tabular" id="freeSuperToday">0.00</span>
+                        <span class="stat-unit">kW</span>
                         <span class="stat-lbl">Free 11am–3pm</span>
                     </div>
+                    <div class="free-super-month">
+                        <span class="stat-val tabular" id="freeSuperMonth">0.00</span>
+                        <span class="stat-unit tabular" id="freeSuperMonthTarget">/ 744 kW</span>
+                    </div>
                 </div>
-                <div class="stat-icon">
-                    <svg viewBox="0 0 64 64">
-                        <line x1="26" y1="7" x2="38" y2="7"></line>
-                        <line x1="32" y1="7" x2="32" y2="12"></line>
-                        <circle cx="32" cy="34" r="21"></circle>
-                        <line x1="32" y1="13" x2="32" y2="17"></line>
-                        <line x1="32" y1="51" x2="32" y2="55"></line>
-                        <line x1="11" y1="34" x2="15" y2="34"></line>
-                        <line x1="49" y1="34" x2="53" y2="34"></line>
-                        <g transform="translate(32 34)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
-                    </svg>
+                <div class="free-super-bars">
+                    <div class="free-bar-row">
+                        <div class="free-bar-meta">
+                            <span class="tabular" id="freeSuperActualLabel">Monthly Average · 0.0 kW/d</span>
+                        </div>
+                        <div class="free-bar-track"><div class="free-bar-fill-actual" id="freeSuperActualFill"></div></div>
+                    </div>
+                    <div class="free-bar-row">
+                        <div class="free-bar-meta">
+                            <span class="tabular" id="freeSuperPaceLabel">Monthly Maximum · 24.0 kW/d</span>
+                        </div>
+                        <div class="free-bar-track"><div class="free-bar-fill-pace" id="freeSuperPaceFill"></div></div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card stat-chip" data-cat="free">
-                <div class="stat-text">
-                    <div class="stat-inline-row">
-                        <span class="stat-val tabular" id="freeMonth">0.00</span>
-                        <span class="stat-unit">/ 744</span>
-                        <span class="stat-lbl">Free Monthly Usage</span>
+            <div class="stats-grid">
+                <div class="card stat-chip" data-cat="solar">
+                    <div class="stat-text">
+                        <div class="stat-inline-row">
+                            <span class="stat-val tabular" id="dProd">0.00</span>
+                            <span class="stat-unit">kWh</span>
+                            <span class="stat-lbl">Daily Production</span>
+                        </div>
                     </div>
-                    <div class="free-bar"><div class="free-fill" id="freeMonthFill"></div></div>
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 64 64">
+                            <polygon points="8,45 18,19 46,19 56,45"></polygon>
+                            <line x1="22" y1="19" x2="18" y2="45"></line>
+                            <line x1="42" y1="19" x2="46" y2="45"></line>
+                            <line x1="32" y1="45" x2="32" y2="55"></line>
+                            <line x1="21" y1="55" x2="43" y2="55"></line>
+                            <circle cx="32" cy="10" r="3.5"></circle>
+                            <g transform="translate(32 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
+                    </div>
                 </div>
-                <div class="stat-icon">
-                    <svg viewBox="0 0 64 64">
-                        <rect x="11" y="15" width="42" height="39" rx="5"></rect>
-                        <line x1="22" y1="9" x2="22" y2="19"></line>
-                        <line x1="42" y1="9" x2="42" y2="19"></line>
-                        <line x1="11" y1="26" x2="53" y2="26"></line>
-                        <g transform="translate(32 40)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
-                    </svg>
-                </div>
-            </div>
 
-            <div class="card stat-chip" data-cat="solar">
-                <div class="stat-text">
-                    <div class="stat-inline-row">
-                        <span class="stat-val tabular" id="dProd">0.00</span>
-                        <span class="stat-unit">kWh</span>
-                        <span class="stat-lbl">Daily Production</span>
+                <div class="card stat-chip" data-cat="load">
+                    <div class="stat-text">
+                        <div class="stat-inline-row">
+                            <span class="stat-val tabular" id="dCons">0.00</span>
+                            <span class="stat-unit">kWh</span>
+                            <span class="stat-lbl">Daily Consumption</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 64 64">
+                            <path d="M10 30 L32 11 L54 30"></path>
+                            <path d="M17 28 V54 H47 V28"></path>
+                            <g transform="translate(32 35)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
                     </div>
                 </div>
-                <div class="stat-icon">
-                    <svg viewBox="0 0 64 64">
-                        <polygon points="8,45 18,19 46,19 56,45"></polygon>
-                        <line x1="22" y1="19" x2="18" y2="45"></line>
-                        <line x1="42" y1="19" x2="46" y2="45"></line>
-                        <line x1="32" y1="45" x2="32" y2="55"></line>
-                        <line x1="21" y1="55" x2="43" y2="55"></line>
-                        <circle cx="32" cy="10" r="3.5"></circle>
-                        <g transform="translate(32 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
-                    </svg>
-                </div>
-            </div>
 
-            <div class="card stat-chip" data-cat="load">
-                <div class="stat-text">
-                    <div class="stat-inline-row">
-                        <span class="stat-val tabular" id="dCons">0.00</span>
-                        <span class="stat-unit">kWh</span>
-                        <span class="stat-lbl">Daily Consumption</span>
+                <div class="card stat-chip" data-cat="bat">
+                    <div class="stat-text">
+                        <div class="stat-inline-row">
+                            <span class="stat-val tabular" id="dDis">0.00</span>
+                            <span class="stat-unit">kWh</span>
+                            <span class="stat-lbl">Daily Discharging</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 64 64">
+                            <rect x="10" y="16" width="38" height="32" rx="5"></rect>
+                            <line x1="52" y1="26" x2="52" y2="38"></line>
+                            <path d="M19 26 V38 M15 34 L19 38 L23 34"></path>
+                            <g transform="translate(35 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
                     </div>
                 </div>
-                <div class="stat-icon">
-                    <svg viewBox="0 0 64 64">
-                        <path d="M10 30 L32 11 L54 30"></path>
-                        <path d="M17 28 V54 H47 V28"></path>
-                        <g transform="translate(32 35)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
-                    </svg>
-                </div>
-            </div>
 
-            <div class="card stat-chip" data-cat="bat">
-                <div class="stat-text">
-                    <div class="stat-inline-row">
-                        <span class="stat-val tabular" id="dDis">0.00</span>
-                        <span class="stat-unit">kWh</span>
-                        <span class="stat-lbl">Daily Discharging</span>
+                <div class="card stat-chip" data-cat="bat">
+                    <div class="stat-text">
+                        <div class="stat-inline-row">
+                            <span class="stat-val tabular" id="dChg">0.00</span>
+                            <span class="stat-unit">kWh</span>
+                            <span class="stat-lbl">Daily Charging</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 64 64">
+                            <rect x="10" y="16" width="38" height="32" rx="5"></rect>
+                            <line x1="52" y1="26" x2="52" y2="38"></line>
+                            <path d="M19 38 V26 M15 30 L19 26 L23 30"></path>
+                            <g transform="translate(35 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
                     </div>
                 </div>
-                <div class="stat-icon">
-                    <svg viewBox="0 0 64 64">
-                        <rect x="10" y="16" width="38" height="32" rx="5"></rect>
-                        <line x1="52" y1="26" x2="52" y2="38"></line>
-                        <path d="M19 26 V38 M15 34 L19 38 L23 34"></path>
-                        <g transform="translate(35 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
-                    </svg>
-                </div>
-            </div>
 
-            <div class="card stat-chip" data-cat="bat">
-                <div class="stat-text">
-                    <div class="stat-inline-row">
-                        <span class="stat-val tabular" id="dChg">0.00</span>
-                        <span class="stat-unit">kWh</span>
-                        <span class="stat-lbl">Daily Charging</span>
+                <div class="card stat-chip" data-cat="grid">
+                    <div class="stat-text">
+                        <div class="stat-inline-row">
+                            <span class="stat-val tabular" id="dBuy">0.00</span>
+                            <span class="stat-unit">kWh</span>
+                            <span class="stat-lbl">Daily Purchase</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 64 64">
+                            <circle cx="25" cy="51" r="4"></circle>
+                            <circle cx="45" cy="51" r="4"></circle>
+                            <path d="M7 13 H15 L21 43 H49 L55 18 H17"></path>
+                            <g transform="translate(36 30.5)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
                     </div>
                 </div>
-                <div class="stat-icon">
-                    <svg viewBox="0 0 64 64">
-                        <rect x="10" y="16" width="38" height="32" rx="5"></rect>
-                        <line x1="52" y1="26" x2="52" y2="38"></line>
-                        <path d="M19 38 V26 M15 30 L19 26 L23 30"></path>
-                        <g transform="translate(35 32)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
-                    </svg>
-                </div>
-            </div>
 
-            <div class="card stat-chip" data-cat="grid">
-                <div class="stat-text">
-                    <div class="stat-inline-row">
-                        <span class="stat-val tabular" id="dBuy">0.00</span>
-                        <span class="stat-unit">kWh</span>
-                        <span class="stat-lbl">Daily Purchase</span>
+                <div class="card stat-chip" data-cat="grid">
+                    <div class="stat-text">
+                        <div class="stat-inline-row">
+                            <span class="stat-val tabular" id="dFeed">0.00</span>
+                            <span class="stat-unit">kWh</span>
+                            <span class="stat-lbl">Feed In</span>
+                        </div>
+                        <span class="stat-sub tabular" id="dFeedLbl">$0.00 for the month</span>
                     </div>
-                </div>
-                <div class="stat-icon">
-                    <svg viewBox="0 0 64 64">
-                        <circle cx="25" cy="51" r="4"></circle>
-                        <circle cx="45" cy="51" r="4"></circle>
-                        <path d="M7 13 H15 L21 43 H49 L55 18 H17"></path>
-                        <g transform="translate(36 30.5)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
-                    </svg>
-                </div>
-            </div>
-
-            <div class="card stat-chip" data-cat="grid">
-                <div class="stat-text">
-                    <div class="stat-inline-row">
-                        <span class="stat-val tabular" id="dFeed">0.00</span>
-                        <span class="stat-unit">kWh</span>
-                        <span class="stat-lbl">Feed In</span>
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 64 64">
+                            <path d="M32 8 L17 55"></path>
+                            <path d="M32 8 L47 55"></path>
+                            <line x1="16" y1="20" x2="48" y2="20"></line>
+                            <line x1="12" y1="30" x2="52" y2="30"></line>
+                            <line x1="13" y1="55" x2="51" y2="55"></line>
+                            <g transform="translate(32 43)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
+                        </svg>
                     </div>
-                    <span class="stat-lbl tabular" id="dFeedLbl" style="font-size: calc(var(--sub-size) * 0.9); white-space: nowrap;">$0.00 for the month</span>
-                </div>
-                <div class="stat-icon">
-                    <svg viewBox="0 0 64 64">
-                        <path d="M32 8 L17 55"></path>
-                        <path d="M32 8 L47 55"></path>
-                        <line x1="16" y1="20" x2="48" y2="20"></line>
-                        <line x1="12" y1="30" x2="52" y2="30"></line>
-                        <line x1="13" y1="55" x2="51" y2="55"></line>
-                        <g transform="translate(32 43)"><path d="M1 -8 L-5 1 H0 L-1 8 L5 -1 H0 Z" fill="currentColor" stroke="none"></path></g>
-                    </svg>
                 </div>
             </div>
         </section>
@@ -2307,9 +2220,6 @@
         </div>
     </footer>
 
-    <!-- FULLSCREEN GRAPH ZOOM BACKDROP -->
-    <div class="chart-zoom-backdrop" id="chartZoomBackdrop"></div>
-
     <!-- =========================================================================
          SOLARMAN CLOUD API SETTINGS MODAL
          ========================================================================= -->
@@ -2369,7 +2279,6 @@
             const BATTERY_CAPACITY_KWH = 30.0;
             const RESERVE_PCT = 5;
             const BAT_ACTIVE_THRESHOLD_W = 80; // Unified standby deadzone across badge, line & tank
-            const FREE_MONTHLY_LIMIT_KWH = 744;
             const FEED_IN_RATE_PER_KWH = 0.01; // $0.01 (1 cent) per kWh
             const CFG_KEY = 'solarman_api_cfg_v1';
             const TOKEN_KEY = 'solarman_api_token_v1';
@@ -2398,7 +2307,6 @@
                 dataSource: 'cloud',
                 isPageVisible: !document.hidden,
                 chartMode: 'day',
-                chartFocus: false,
                 chartSimplify: false,
                 chartZoomStartMin: null,
                 chartZoomEndMin: null,
@@ -2407,7 +2315,6 @@
                 localDayPoints: [],
                 localPointsDateStr: '',
                 dayPoints: [],
-                periodPoints: [],
                 visibleSeries: {
                     solar: true,
                     feed: true,
@@ -2509,6 +2416,12 @@
                 return `${Math.round(absW)} W`;
             }
 
+            function formatDDMMYYYY(dateStr) {
+                if (!dateStr || !dateStr.includes('-')) return '--/--/----';
+                const [y, m, d] = dateStr.split('-');
+                return `${d}/${m}/${y}`;
+            }
+
             function getQuotaKey() {
                 return `solarman_quota_${getBrisbaneNow().year}`;
             }
@@ -2576,6 +2489,9 @@
                 themeCache.chartText = cs.getPropertyValue('--chart-text').trim() || 'rgba(185, 208, 244, 0.68)';
                 themeCache.sunDay = cs.getPropertyValue('--accent-sun-day').trim() || themeCache.primary;
                 themeCache.sunNight = cs.getPropertyValue('--accent-sun-night').trim() || themeCache.primary;
+                const bg = cs.getPropertyValue('--bg').trim();
+                const metaTheme = document.querySelector('meta[name="theme-color"]');
+                if (metaTheme && bg) metaTheme.setAttribute('content', bg);
             }
 
             function applyTheme(themeId) {
@@ -2613,10 +2529,10 @@
             }
 
             document.querySelectorAll('.theme-btn').forEach((btn) => {
-                btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+                btn.addEventListener('click', () => { applyTheme(btn.dataset.theme); btn.blur(); });
             });
             document.querySelectorAll('.palette-btn').forEach((btn) => {
-                btn.addEventListener('click', () => applyPalette(btn.dataset.palette));
+                btn.addEventListener('click', () => { applyPalette(btn.dataset.palette); btn.blur(); });
             });
 
             // =====================================================================
@@ -3169,20 +3085,22 @@
             }
 
             // =====================================================================
-            // REFRESH BUTTON BORDER COUNTDOWN (30s Local / 30m Cloud SVG Ring)
+            // REFRESH BUTTON BORDER COUNTDOWN (30s Local / 30m Cloud SVG Ring — 60fps Smooth)
             // =====================================================================
             let refreshPerimeter = 1000;
+            let lastBorderOffset = -1;
             function layoutRefreshBorder() {
                 const btn = $('refreshBtn');
                 const svg = $('refreshBorderSvg');
                 const rect = btn.getBoundingClientRect();
                 const W = Math.max(60, rect.width);
                 const H = Math.max(40, rect.height);
-                const strokeW = 6;
+                const strokeW = window.innerWidth <= 960 ? 4 : 6;
                 const inset = strokeW / 2;
                 const rw = Math.max(10, W - strokeW);
                 const rh = Math.max(10, H - strokeW);
-                const rx = Math.min(22 - inset, rh / 2);
+                const computedRadius = parseFloat(getComputedStyle(btn).borderTopLeftRadius) || 20;
+                const rx = Math.max(4, Math.min(computedRadius - inset, rh / 2));
 
                 svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
                 ['refreshBorderTrack', 'refreshBorderProg'].forEach((id) => {
@@ -3198,10 +3116,10 @@
                 refreshPerimeter = 2 * (rw + rh - 4 * rx) + 2 * Math.PI * rx;
                 const prog = $('refreshBorderProg');
                 prog.style.strokeDasharray = `${refreshPerimeter.toFixed(1)}`;
+                lastBorderOffset = -1;
                 updateRefreshBorderProgress(true);
             }
 
-            // Returns the exact next scheduled :15 / :45 local poll timestamp in epoch seconds
             function getExpectedNextLocalTsSec() {
                 if (state.nextLocalPollAtMs > Date.now()) {
                     return Math.round(state.nextLocalPollAtMs / 1000);
@@ -3209,40 +3127,25 @@
                 return Math.round((Date.now() + msUntilNextOffbeatTick()) / 1000);
             }
 
-            let lastBorderFrac = 1;
-            let borderSnapRaf = 0;
             function updateRefreshBorderProgress(forceInstant = false) {
+                const prog = $('refreshBorderProg');
+                if (!prog) return;
                 const isLocal = state.dataSource === 'local';
                 let frac;
                 if (isLocal) {
-                    const remainingSec = state.nextLocalPollAtMs > 0
-                        ? Math.max(0, (state.nextLocalPollAtMs - Date.now()) / 1000)
-                        : (msUntilNextOffbeatTick() / 1000);
-                    frac = Math.max(0, Math.min(1, remainingSec / LOCAL_POLL_INTERVAL_SEC));
+                    const remainingMs = state.nextLocalPollAtMs > 0
+                        ? Math.max(0, state.nextLocalPollAtMs - Date.now())
+                        : msUntilNextOffbeatTick();
+                    frac = Math.max(0, Math.min(1, remainingMs / (LOCAL_POLL_INTERVAL_SEC * 1000)));
                 } else {
-                    frac = Math.max(0, Math.min(1, state.pollRemainingSec / POLL_INTERVAL_SEC));
+                    const remainingMs = Math.max(0, state.nextCloudSyncAtMs - Date.now());
+                    frac = Math.max(0, Math.min(1, remainingMs / (POLL_INTERVAL_SEC * 1000)));
                 }
 
                 const offset = refreshPerimeter * (1 - frac);
-                const prog = $('refreshBorderProg');
-                if (!prog) return;
-
-                // Snap cleanly on cycle refill or Local/Cloud switch instead of animating backwards
-                const shouldSnap = forceInstant || (frac > lastBorderFrac + 0.15);
-                if (shouldSnap) {
-                    if (borderSnapRaf) cancelAnimationFrame(borderSnapRaf);
-                    prog.style.transition = 'none';
-                    prog.style.strokeDashoffset = `${offset.toFixed(1)}`;
-                    borderSnapRaf = requestAnimationFrame(() => {
-                        borderSnapRaf = requestAnimationFrame(() => {
-                            prog.style.transition = '';
-                            borderSnapRaf = 0;
-                        });
-                    });
-                } else {
-                    prog.style.strokeDashoffset = `${offset.toFixed(1)}`;
-                }
-                lastBorderFrac = frac;
+                if (!forceInstant && Math.abs(offset - lastBorderOffset) < 0.12) return;
+                lastBorderOffset = offset;
+                prog.style.strokeDashoffset = `${offset.toFixed(2)}`;
             }
 
             function updateRefreshLabels() {
@@ -3430,7 +3333,7 @@
             }
 
             // =====================================================================
-            // 24-HOUR POWER PROFILE CHART (Day / Week / Month + Simplify + Pinch Zoom)
+            // 24-HOUR POWER PROFILE CHART (Cascading Fills + Simplify + Pinch Zoom)
             // =====================================================================
             const SERIES_COLORS = {
                 dark:  { solar: '#38bdf8', feed: '#a855f7', load: '#f472b6', batChg: '#22c55e', batDis: '#facc15', free: '#e2e8f0', paid: '#fb923c' },
@@ -3439,8 +3342,8 @@
             let chartPlotBox = null;
 
             function getDayWindowRange() {
-                let minStart = state.chartFocus ? 6 * 60 : 0;
-                let minEnd = state.chartFocus ? 22 * 60 : 1440;
+                let minStart = 0;
+                let minEnd = 1440;
                 if (state.chartZoomStartMin !== null && state.chartZoomEndMin !== null) {
                     minStart = Math.max(0, Math.min(1440 - 30, state.chartZoomStartMin));
                     minEnd = Math.max(minStart + 30, Math.min(1440, state.chartZoomEndMin));
@@ -3461,8 +3364,7 @@
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 ctx.clearRect(0, 0, W, H);
 
-                const isDay = state.chartMode === 'day';
-                const data = isDay ? state.dayPoints : state.periodPoints;
+                const data = state.dayPoints;
                 const emptyEl = $('chartEmpty');
 
                 if (!data || !data.length) {
@@ -3518,167 +3420,136 @@
 
                 const light = isLightTheme();
                 const pal = light ? SERIES_COLORS.light : SERIES_COLORS.dark;
+                const { minStart, minEnd, minSpan } = getDayWindowRange();
 
-                if (isDay) {
-                    const { minStart, minEnd, minSpan } = getDayWindowRange();
+                // Highlight Free 11:00–15:00 window subtly (shown in both regular and Simplify views)
+                const fStart = Math.max(padL, padL + ((11 * 60 - minStart) / minSpan) * pw);
+                const fEnd = Math.min(padL + pw, padL + ((15 * 60 - minStart) / minSpan) * pw);
+                if (fEnd > fStart) {
+                    ctx.fillStyle = light ? 'rgba(16, 185, 129, 0.08)' : 'rgba(255, 255, 255, 0.04)';
+                    ctx.fillRect(fStart, padT, fEnd - fStart, ph);
+                }
 
-                    // Highlight Free 11:00–15:00 window subtly (shown in both regular and Simplify views)
-                    const fStart = Math.max(padL, padL + ((11 * 60 - minStart) / minSpan) * pw);
-                    const fEnd = Math.min(padL + pw, padL + ((15 * 60 - minStart) / minSpan) * pw);
-                    if (fEnd > fStart) {
-                        ctx.fillStyle = light ? 'rgba(16, 185, 129, 0.08)' : 'rgba(255, 255, 255, 0.04)';
-                        ctx.fillRect(fStart, padT, fEnd - fStart, ph);
+                // Dynamic X-axis ticks based on active zoom span
+                ctx.fillStyle = themeCache.chartText;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                const tickStepMin = minSpan <= 120 ? 15 : (minSpan <= 240 ? 30 : (minSpan <= 540 ? 60 : (minSpan <= 1020 ? 120 : 180)));
+                const firstTick = Math.ceil(minStart / tickStepMin) * tickStepMin;
+                for (let mTick = firstTick; mTick <= minEnd; mTick += tickStepMin) {
+                    const x = padL + ((mTick - minStart) / minSpan) * pw;
+                    const th = Math.floor(mTick / 60);
+                    const tm = mTick % 60;
+                    ctx.fillText(`${String(th).padStart(2, '0')}:${String(tm).padStart(2, '0')}`, x, padT + ph + 7);
+                }
+
+                // Draw NOW vertical marker if viewing today
+                const bneNow = getBrisbaneNow();
+                if (state.selectedDateStr === bneNow.dateStr) {
+                    const nowMin = bneNow.hours * 60 + bneNow.minutes;
+                    if (nowMin >= minStart && nowMin <= minEnd) {
+                        const nx = padL + ((nowMin - minStart) / minSpan) * pw;
+                        ctx.save();
+                        ctx.strokeStyle = themeCache.primary;
+                        ctx.setLineDash([4, 4]);
+                        ctx.lineWidth = 1.4;
+                        ctx.beginPath();
+                        ctx.moveTo(nx, padT);
+                        ctx.lineTo(nx, padT + ph);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+
+                // Clip lines cleanly to the plot area when pinch-zoomed
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(padL, padT, pw, ph);
+                ctx.clip();
+
+                const yZero = padT + ph;
+                const xOfIdx = (idx) => padL + ((data[idx].minOfDay - minStart) / minSpan) * pw;
+                const valOf = (idx, key) => {
+                    const p = data[idx];
+                    const raw = (state.chartSimplify && key === 'load')
+                        ? ((p.load || 0) + (p.free || 0) + (p.paid || 0))
+                        : p[key];
+                    return (raw === null || raw === undefined || raw <= 0.005) ? 0 : raw;
+                };
+
+                // Draws active runs anchored cleanly from/to 0 baseline, skipping flatlines on 0
+                const drawLine = (key, color, withAreaFill = false, topAlpha = null) => {
+                    if (!state.chartSimplify && !state.visibleSeries[key]) return;
+                    const rgb = hexToRgb(color, { r: 56, g: 189, b: 248 });
+                    let areaGrad = null;
+                    if (withAreaFill) {
+                        const alpha = topAlpha !== null ? topAlpha : (light ? 0.24 : 0.30);
+                        areaGrad = ctx.createLinearGradient(0, padT, 0, yZero);
+                        areaGrad.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`);
+                        areaGrad.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.02)`);
                     }
 
-                    // Dynamic X-axis ticks based on active zoom span
-                    ctx.fillStyle = themeCache.chartText;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'top';
-                    const tickStepMin = minSpan <= 120 ? 15 : (minSpan <= 240 ? 30 : (minSpan <= 540 ? 60 : (minSpan <= 1020 ? 120 : 180)));
-                    const firstTick = Math.ceil(minStart / tickStepMin) * tickStepMin;
-                    for (let mTick = firstTick; mTick <= minEnd; mTick += tickStepMin) {
-                        const x = padL + ((mTick - minStart) / minSpan) * pw;
-                        const th = Math.floor(mTick / 60);
-                        const tm = mTick % 60;
-                        ctx.fillText(`${String(th).padStart(2, '0')}:${String(tm).padStart(2, '0')}`, x, padT + ph + 7);
-                    }
-
-                    // Draw NOW vertical marker if viewing today
-                    const bneNow = getBrisbaneNow();
-                    if (state.selectedDateStr === bneNow.dateStr) {
-                        const nowMin = bneNow.hours * 60 + bneNow.minutes;
-                        if (nowMin >= minStart && nowMin <= minEnd) {
-                            const nx = padL + ((nowMin - minStart) / minSpan) * pw;
-                            ctx.save();
-                            ctx.strokeStyle = themeCache.primary;
-                            ctx.setLineDash([4, 4]);
-                            ctx.lineWidth = 1.4;
-                            ctx.beginPath();
-                            ctx.moveTo(nx, padT);
-                            ctx.lineTo(nx, padT + ph);
-                            ctx.stroke();
-                            ctx.restore();
+                    let i = 0;
+                    while (i < data.length) {
+                        if (valOf(i, key) <= 0) {
+                            i++;
+                            continue;
                         }
-                    }
+                        const runStart = i;
+                        while (i < data.length && valOf(i, key) > 0) i++;
+                        const runEnd = i - 1;
 
-                    // Clip lines cleanly to the plot area when pinch-zoomed
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.rect(padL, padT, pw, ph);
-                    ctx.clip();
-
-                    const yZero = padT + ph;
-                    const xOfIdx = (idx) => padL + ((data[idx].minOfDay - minStart) / minSpan) * pw;
-                    const valOf = (idx, key) => {
-                        const p = data[idx];
-                        const raw = (state.chartSimplify && key === 'load')
-                            ? ((p.load || 0) + (p.free || 0) + (p.paid || 0))
-                            : p[key];
-                        return (raw === null || raw === undefined || raw <= 0.005) ? 0 : raw;
-                    };
-
-                    // Draws active runs anchored cleanly from/to 0 baseline, skipping flatlines on 0
-                    const drawLine = (key, color, withAreaFill = false, topAlpha = null) => {
-                        if (!state.chartSimplify && !state.visibleSeries[key]) return;
-                        const rgb = hexToRgb(color, { r: 56, g: 189, b: 248 });
-                        let areaGrad = null;
-                        if (withAreaFill) {
-                            const alpha = topAlpha !== null ? topAlpha : (light ? 0.24 : 0.30);
-                            areaGrad = ctx.createLinearGradient(0, padT, 0, yZero);
-                            areaGrad.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`);
-                            areaGrad.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.02)`);
+                        const pts = [];
+                        if (runStart > 0) {
+                            pts.push({ x: xOfIdx(runStart - 1), y: yZero });
                         }
+                        for (let k = runStart; k <= runEnd; k++) {
+                            pts.push({ x: xOfIdx(k), y: yZero - (valOf(k, key) / maxVal) * ph });
+                        }
+                        if (runEnd < data.length - 1) {
+                            pts.push({ x: xOfIdx(runEnd + 1), y: yZero });
+                        }
+                        if (pts.length < 2) continue;
 
-                        let i = 0;
-                        while (i < data.length) {
-                            if (valOf(i, key) <= 0) {
-                                i++;
-                                continue;
-                            }
-                            const runStart = i;
-                            while (i < data.length && valOf(i, key) > 0) i++;
-                            const runEnd = i - 1;
-
-                            const pts = [];
-                            if (runStart > 0) {
-                                pts.push({ x: xOfIdx(runStart - 1), y: yZero });
-                            }
-                            for (let k = runStart; k <= runEnd; k++) {
-                                pts.push({ x: xOfIdx(k), y: yZero - (valOf(k, key) / maxVal) * ph });
-                            }
-                            if (runEnd < data.length - 1) {
-                                pts.push({ x: xOfIdx(runEnd + 1), y: yZero });
-                            }
-                            if (pts.length < 2) continue;
-
-                            if (withAreaFill && areaGrad) {
-                                ctx.beginPath();
-                                ctx.moveTo(pts[0].x, pts[0].y);
-                                for (let j = 1; j < pts.length; j++) {
-                                    ctx.lineTo(pts[j].x, pts[j].y);
-                                }
-                                ctx.lineTo(pts[pts.length - 1].x, yZero);
-                                ctx.lineTo(pts[0].x, yZero);
-                                ctx.closePath();
-                                ctx.fillStyle = areaGrad;
-                                ctx.fill();
-                            }
-
+                        if (withAreaFill && areaGrad) {
                             ctx.beginPath();
                             ctx.moveTo(pts[0].x, pts[0].y);
                             for (let j = 1; j < pts.length; j++) {
                                 ctx.lineTo(pts[j].x, pts[j].y);
                             }
-                            ctx.strokeStyle = color;
-                            ctx.lineWidth = state.chartSimplify ? 2.2 : 2;
-                            ctx.lineJoin = 'round';
-                            ctx.stroke();
+                            ctx.lineTo(pts[pts.length - 1].x, yZero);
+                            ctx.lineTo(pts[0].x, yZero);
+                            ctx.closePath();
+                            ctx.fillStyle = areaGrad;
+                            ctx.fill();
                         }
-                    };
 
-                    if (state.chartSimplify) {
-                        // Solarman Report style: Consumption + Solar Production with soft area fills
-                        drawLine('load', pal.load, true, light ? 0.24 : 0.30);
-                        drawLine('solar', pal.solar, true, light ? 0.24 : 0.30);
-                    } else {
-                        // Cascading area gradient fills (back -> front, Solar on top as highest priority)
-                        drawLine('paid', pal.paid, true, light ? 0.14 : 0.18);
-                        drawLine('free', pal.free, true, light ? 0.14 : 0.18);
-                        drawLine('batDis', pal.batDis, true, light ? 0.15 : 0.20);
-                        drawLine('batChg', pal.batChg, true, light ? 0.16 : 0.22);
-                        drawLine('feed', pal.feed, true, light ? 0.18 : 0.24);
-                        drawLine('load', pal.load, true, light ? 0.20 : 0.26);
-                        drawLine('solar', pal.solar, true, light ? 0.24 : 0.30);
+                        ctx.beginPath();
+                        ctx.moveTo(pts[0].x, pts[0].y);
+                        for (let j = 1; j < pts.length; j++) {
+                            ctx.lineTo(pts[j].x, pts[j].y);
+                        }
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = state.chartSimplify ? 2.2 : 2;
+                        ctx.lineJoin = 'round';
+                        ctx.stroke();
                     }
-                    ctx.restore();
+                };
+
+                if (state.chartSimplify) {
+                    drawLine('load', pal.load, true, light ? 0.24 : 0.30);
+                    drawLine('solar', pal.solar, true, light ? 0.24 : 0.30);
                 } else {
-                    // Week / Month grouped bars
-                    const count = data.length;
-                    const slotW = pw / Math.max(1, count);
-                    const keys = activeKeys.length ? activeKeys : ['solar', 'load'];
-                    const barW = Math.max(2, Math.min(14, (slotW * 0.78) / keys.length));
-                    const groupW = barW * keys.length;
-
-                    ctx.fillStyle = themeCache.chartText;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'top';
-                    const labelEvery = count > 14 ? 3 : 1;
-
-                    data.forEach((p, idx) => {
-                        const cx = padL + idx * slotW + slotW / 2;
-                        const x0 = cx - groupW / 2;
-                        keys.forEach((k, ki) => {
-                            const v = Math.max(0, p[k] || 0);
-                            const bh = (v / maxVal) * ph;
-                            ctx.fillStyle = pal[k] || themeCache.primary;
-                            ctx.fillRect(x0 + ki * barW, padT + ph - bh, Math.max(1.5, barW - 1), bh);
-                        });
-                        if (idx % labelEvery === 0) {
-                            ctx.fillStyle = themeCache.chartText;
-                            ctx.fillText(p.label, cx, padT + ph + 7);
-                        }
-                    });
+                    // Cascading area gradient fills (back -> front, Solar on top as highest priority)
+                    drawLine('paid', pal.paid, true, light ? 0.14 : 0.18);
+                    drawLine('free', pal.free, true, light ? 0.14 : 0.18);
+                    drawLine('batDis', pal.batDis, true, light ? 0.15 : 0.20);
+                    drawLine('batChg', pal.batChg, true, light ? 0.16 : 0.22);
+                    drawLine('feed', pal.feed, true, light ? 0.18 : 0.24);
+                    drawLine('load', pal.load, true, light ? 0.20 : 0.26);
+                    drawLine('solar', pal.solar, true, light ? 0.24 : 0.30);
                 }
+                ctx.restore();
             }
 
             // Chart hover tooltip + two-finger pinch-to-zoom & single-finger pan on Day graph
@@ -3695,29 +3566,21 @@
                     return;
                 }
 
-                const isDay = state.chartMode === 'day';
-                const data = isDay ? state.dayPoints : state.periodPoints;
+                const data = state.dayPoints;
                 if (!data.length) return;
 
+                const { minStart, minEnd, minSpan } = getDayWindowRange();
+                const targetMin = minStart + ((mx - padL) / pw) * minSpan;
                 let best = null;
-                if (isDay) {
-                    const { minStart, minEnd, minSpan } = getDayWindowRange();
-                    const targetMin = minStart + ((mx - padL) / pw) * minSpan;
-                    let bestDist = Infinity;
-                    for (let i = 0; i < data.length; i++) {
-                        if (data[i].minOfDay < minStart || data[i].minOfDay > minEnd) continue;
-                        const d = Math.abs(data[i].minOfDay - targetMin);
-                        if (d < bestDist) { bestDist = d; best = data[i]; }
-                    }
-                    if (bestDist > Math.max(12, minSpan * 0.06)) { tooltipEl.style.display = 'none'; return; }
-                } else {
-                    const idx = Math.max(0, Math.min(data.length - 1, Math.floor(((mx - padL) / pw) * data.length)));
-                    best = data[idx];
+                let bestDist = Infinity;
+                for (let i = 0; i < data.length; i++) {
+                    if (data[i].minOfDay < minStart || data[i].minOfDay > minEnd) continue;
+                    const d = Math.abs(data[i].minOfDay - targetMin);
+                    if (d < bestDist) { bestDist = d; best = data[i]; }
                 }
-                if (!best) return;
+                if (!best || bestDist > Math.max(12, minSpan * 0.06)) { tooltipEl.style.display = 'none'; return; }
 
                 const pal = isLightTheme() ? SERIES_COLORS.light : SERIES_COLORS.dark;
-                const unit = isDay ? 'kW' : 'kWh';
                 const labels = state.chartSimplify
                     ? { solar: 'Total Solar', load: 'Total Consumption' }
                     : {
@@ -3731,7 +3594,7 @@
                         ? ((best.load || 0) + (best.free || 0) + (best.paid || 0))
                         : (best[k] || 0);
                     const val = rawVal.toFixed(2);
-                    html += `<div class="tt-row"><span><span class="legend-dot" style="display:inline-block;margin-right:6px;background:${pal[k]}"></span>${labels[k]}</span><strong class="tabular">${val} ${unit}</strong></div>`;
+                    html += `<div class="tt-row"><span><span class="legend-dot" style="display:inline-block;margin-right:6px;background:${pal[k]}"></span>${labels[k]}</span><strong class="tabular">${val} kW</strong></div>`;
                 });
                 tooltipEl.innerHTML = html;
                 tooltipEl.style.display = 'block';
@@ -3744,7 +3607,6 @@
             chartCanvas.addEventListener('mousemove', (e) => handleChartPointer(e.clientX, e.clientY));
             chartCanvas.addEventListener('mouseleave', () => { tooltipEl.style.display = 'none'; });
 
-            // Prevent Safari page pinch-zoom gesture when pinching over the chart
             chartCanvas.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
             chartCanvas.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
 
@@ -3752,16 +3614,8 @@
             let panState = null;
             let lastChartTapMs = 0;
 
-            function syncZoomButtonVisual() {
-                const btn = $('chartFocusBtn');
-                if (!btn) return;
-                const isZoomedWindow = state.chartFocus || (state.chartZoomStartMin !== null && state.chartZoomEndMin !== null);
-                btn.setAttribute('aria-pressed', String(isZoomedWindow));
-                btn.classList.toggle('active', isZoomedWindow);
-            }
-
             chartCanvas.addEventListener('touchstart', (e) => {
-                if (state.chartMode !== 'day' || !chartPlotBox) return;
+                if (!chartPlotBox) return;
                 if (e.touches.length === 2) {
                     e.preventDefault();
                     panState = null;
@@ -3781,11 +3635,9 @@
                     };
                 } else if (e.touches.length === 1) {
                     const nowMs = Date.now();
-                    if (nowMs - lastChartTapMs < 280 && (state.chartZoomStartMin !== null || state.chartFocus)) {
+                    if (nowMs - lastChartTapMs < 280 && state.chartZoomStartMin !== null) {
                         state.chartZoomStartMin = null;
                         state.chartZoomEndMin = null;
-                        state.chartFocus = false;
-                        syncZoomButtonVisual();
                         drawPowerChart();
                         lastChartTapMs = 0;
                         return;
@@ -3805,7 +3657,7 @@
             }, { passive: false });
 
             chartCanvas.addEventListener('touchmove', (e) => {
-                if (state.chartMode === 'day' && e.touches.length === 2 && pinchState) {
+                if (e.touches.length === 2 && pinchState) {
                     e.preventDefault();
                     const t0 = e.touches[0], t1 = e.touches[1];
                     const dist = Math.max(10, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY));
@@ -3816,7 +3668,6 @@
                     if (nextSpan >= 1432) {
                         state.chartZoomStartMin = null;
                         state.chartZoomEndMin = null;
-                        state.chartFocus = false;
                     } else {
                         let ns = pinchState.anchorMin - pinchState.anchorFrac * nextSpan;
                         let ne = ns + nextSpan;
@@ -3825,19 +3676,18 @@
                         state.chartZoomStartMin = ns;
                         state.chartZoomEndMin = ne;
                     }
-                    syncZoomButtonVisual();
                     drawPowerChart();
                     return;
                 }
 
-                if (state.chartMode === 'day' && e.touches.length === 1 && panState && chartPlotBox) {
+                if (e.touches.length === 1 && panState && chartPlotBox) {
                     const dx = e.touches[0].clientX - panState.startX;
                     const dy = e.touches[0].clientY - panState.startY;
                     if (!panState.lockedHoriz) {
                         if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
                             panState.lockedHoriz = true;
                         } else if (Math.abs(dy) > 10) {
-                            panState = null; // Allow smooth vertical page scroll
+                            panState = null;
                             return;
                         }
                     }
@@ -4039,13 +3889,10 @@
                 const actualPct = Math.max(0, Math.min(100, (total / monthlyMaxTotal) * 100));
                 const pacePct = Math.max(0, Math.min(100, (paceTarget / monthlyMaxTotal) * 100));
 
-                if ($('freeMonth')) $('freeMonth').textContent = total.toFixed(2);
-                if ($('freeMonthFill')) $('freeMonthFill').style.width = `${actualPct.toFixed(1)}%`;
-
                 if ($('freeSuperMonth')) $('freeSuperMonth').textContent = total.toFixed(2);
                 if ($('freeSuperMonthTarget')) $('freeSuperMonthTarget').textContent = `/ ${monthlyMaxTotal} kW`;
                 if ($('freeSuperActualFill')) $('freeSuperActualFill').style.width = `${actualPct.toFixed(1)}%`;
-                if ($('freeSuperActualLabel')) $('freeSuperActualLabel').textContent = `Monthly Usage · ${currentDailyAvg.toFixed(1)} kW/d`;
+                if ($('freeSuperActualLabel')) $('freeSuperActualLabel').textContent = `Monthly Average · ${currentDailyAvg.toFixed(1)} kW/d`;
                 if ($('freeSuperPaceFill')) $('freeSuperPaceFill').style.width = `${pacePct.toFixed(1)}%`;
                 if ($('freeSuperPaceLabel')) $('freeSuperPaceLabel').textContent = `Monthly Maximum · ${dailyAvgMax.toFixed(1)} kW/d`;
             }
@@ -4150,112 +3997,35 @@
 
             async function fetchChartHistory(token, stationId) {
                 const dateStr = state.selectedDateStr || getBrisbaneNow().dateStr;
-                if (state.chartMode === 'day') {
-                    const hist = await solarmanPost('/station/v1.0/history?language=en', {
-                        stationId,
-                        timeType: 1,
-                        startTime: dateStr,
-                        endTime: dateStr
-                    }, token);
-                    const items = hist.stationDataItems || [];
-                    const { pts, freeTodayKwh } = parseDayRecords(items);
+                const hist = await solarmanPost('/station/v1.0/history?language=en', {
+                    stationId,
+                    timeType: 1,
+                    startTime: dateStr,
+                    endTime: dateStr
+                }, token);
+                const items = hist.stationDataItems || [];
+                const { pts, freeTodayKwh } = parseDayRecords(items);
 
-                    if (dateStr === getBrisbaneNow().dateStr) {
-                        state.cloudDayPoints = pts;
-                        rebuildTodayChartPoints();
-                        $('freeToday').textContent = freeTodayKwh.toFixed(2);
-                        if ($('freeSuperToday')) $('freeSuperToday').textContent = freeTodayKwh.toFixed(2);
-                        const now = getBrisbaneNow();
-                        const cacheKey = `solarman_free_month_${now.year}-${String(now.month).padStart(2, '0')}`;
-                        try {
-                            const cache = JSON.parse(localStorage.getItem(cacheKey) || '{}');
-                            cache[dateStr] = Number(freeTodayKwh.toFixed(3));
-                            localStorage.setItem(cacheKey, JSON.stringify(cache));
-                        } catch (_) {}
-                        updateFreeMonthDisplay();
-                        if (!state.lastCloudDataTsSec && pts.length) {
-                            state.lastCloudDataTsSec = pts[pts.length - 1].tsSec;
-                        }
-                        if (!state.isLocalActive && !state.lastDataTsSec && pts.length) {
-                            state.lastDataTsSec = pts[pts.length - 1].tsSec;
-                        }
-                    } else {
-                        state.dayPoints = pts;
+                const now = getBrisbaneNow();
+                if (dateStr === now.dateStr) {
+                    state.cloudDayPoints = pts;
+                    rebuildTodayChartPoints();
+                    if ($('freeSuperToday')) $('freeSuperToday').textContent = freeTodayKwh.toFixed(2);
+                    const cacheKey = `solarman_free_month_${now.year}-${String(now.month).padStart(2, '0')}`;
+                    try {
+                        const cache = JSON.parse(localStorage.getItem(cacheKey) || '{}');
+                        cache[dateStr] = Number(freeTodayKwh.toFixed(3));
+                        localStorage.setItem(cacheKey, JSON.stringify(cache));
+                    } catch (_) {}
+                    updateFreeMonthDisplay();
+                    if (!state.lastCloudDataTsSec && pts.length) {
+                        state.lastCloudDataTsSec = pts[pts.length - 1].tsSec;
+                    }
+                    if (!state.isLocalActive && !state.lastDataTsSec && pts.length) {
+                        state.lastDataTsSec = pts[pts.length - 1].tsSec;
                     }
                 } else {
-                    const [y, m, d] = dateStr.split('-').map(Number);
-                    let startStr;
-                    let endStr;
-                    if (state.chartMode === 'week') {
-                        const endDt = new Date(Date.UTC(y, m - 1, d));
-                        const startDt = new Date(endDt);
-                        startDt.setUTCDate(startDt.getUTCDate() - 6);
-                        startStr = startDt.toISOString().slice(0, 10);
-                        endStr = endDt.toISOString().slice(0, 10);
-                    } else {
-                        const firstDt = new Date(Date.UTC(y, m - 1, 1));
-                        const lastDt = new Date(Date.UTC(y, m, 0));
-                        startStr = firstDt.toISOString().slice(0, 10);
-                        endStr = lastDt.toISOString().slice(0, 10);
-                    }
-
-                    const hist = await solarmanPost('/station/v1.0/history?language=en', {
-                        stationId,
-                        timeType: 2,
-                        startTime: startStr,
-                        endTime: endStr
-                    }, token);
-                    const items = hist.stationDataItems || [];
-                    const pts = items.map((it) => {
-                        let dStr = '';
-                        let label = '';
-                        const yrNum = Number(it.year || 0);
-                        const monNum = Number(it.month || 0);
-                        const dayNum = Number(it.day || 0);
-
-                        if (yrNum && monNum && dayNum) {
-                            dStr = `${yrNum}-${String(monNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-                            label = state.chartMode === 'week' ? `${dayNum}/${monNum}` : String(dayNum);
-                        } else if (it.dateTime) {
-                            let ts = Number(it.dateTime);
-                            if (ts > 1e12) ts = Math.floor(ts / 1000);
-                            dStr = new Intl.DateTimeFormat('en-CA', {
-                                timeZone: 'Australia/Brisbane',
-                                year: 'numeric',
-                                month: '2-digit',
-                                day: '2-digit'
-                            }).format(new Date(ts * 1000));
-                            const [, pm, pd] = dStr.split('-').map(Number);
-                            label = state.chartMode === 'week' ? `${pd}/${pm}` : String(pd);
-                        }
-
-                        const buyKwh = Math.max(0, Number(it.buyValue ?? 0));
-                        let freeKwh = 0;
-                        if (dStr) {
-                            const ym = dStr.slice(0, 7);
-                            try {
-                                const cache = JSON.parse(localStorage.getItem(`solarman_free_month_${ym}`) || '{}');
-                                if (typeof cache[dStr] === 'number') {
-                                    freeKwh = Math.min(buyKwh, Math.max(0, cache[dStr]));
-                                }
-                            } catch (_) {}
-                        }
-                        const paidKwh = Math.max(0, buyKwh - freeKwh);
-
-                        return {
-                            dStr,
-                            label,
-                            solar: Math.max(0, Number(it.generationValue ?? 0)),
-                            load: Math.max(0, Number(it.useValue ?? 0)),
-                            feed: Math.max(0, Number(it.gridValue ?? 0)),
-                            batChg: Math.max(0, Number(it.chargeValue ?? 0)),
-                            batDis: Math.max(0, Number(it.dischargeValue ?? 0)),
-                            free: freeKwh,
-                            paid: paidKwh
-                        };
-                    });
-                    pts.sort((a, b) => (a.dStr || '').localeCompare(b.dStr || ''));
-                    state.periodPoints = pts;
+                    state.dayPoints = pts;
                 }
                 drawPowerChart();
             }
@@ -4298,7 +4068,7 @@
                     state.localDayPoints = [];
                     state.localPointsDateStr = todayStr;
                 }
-                if (state.chartMode !== 'day' || state.selectedDateStr !== todayStr) return;
+                if (state.selectedDateStr !== todayStr) return;
 
                 const cloudPts = state.cloudDayPoints || [];
                 const lastCloudTs = cloudPts.length ? cloudPts[cloudPts.length - 1].tsSec : 0;
@@ -4405,7 +4175,7 @@
                     state.localDayPoints.push(pt);
                 }
 
-                if (state.chartMode === 'day' && state.selectedDateStr === now.dateStr) {
+                if (state.selectedDateStr === now.dateStr) {
                     rebuildTodayChartPoints();
                     drawPowerChart();
                 }
@@ -4547,12 +4317,12 @@
                 } else {
                     openModal();
                 }
+                $('refreshBtn').blur();
             });
 
-            // Collapsible graph controls toggle + Simplify + Zoom (phone bar)
+            // Collapsible graph controls toggle + Simplify + Zoom (synced between Phone & Desktop)
             const chartCollapseBtn = $('chartCollapseToggle');
-            const chartFocusBtn = $('chartFocusBtn');
-            const chartSimplifyBtn = $('chartSimplifyBtn');
+            const desktopMoreBtn = $('desktopMoreBtn');
 
             function syncLegendPillsVisual() {
                 document.querySelectorAll('.legend-pill').forEach((pill) => {
@@ -4562,40 +4332,44 @@
                 });
             }
 
-            if (chartSimplifyBtn) {
-                chartSimplifyBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    state.chartSimplify = !state.chartSimplify;
-                    chartSimplifyBtn.setAttribute('aria-pressed', String(state.chartSimplify));
-                    chartSimplifyBtn.classList.toggle('active', state.chartSimplify);
-                    syncLegendPillsVisual();
-                    drawPowerChart();
+            function syncSimplifyButtonVisual() {
+                [$('chartSimplifyBtn'), $('chartSimplifyBtnDesktop')].forEach((btn) => {
+                    if (!btn) return;
+                    btn.setAttribute('aria-pressed', String(state.chartSimplify));
+                    btn.classList.toggle('active', state.chartSimplify);
                 });
             }
 
-            if (chartFocusBtn) {
-                const toggleFocus = (e) => {
-                    e.stopPropagation();
-                    if (state.chartZoomStartMin !== null || state.chartFocus) {
-                        state.chartZoomStartMin = null;
-                        state.chartZoomEndMin = null;
-                        state.chartFocus = false;
-                    } else {
-                        state.chartFocus = true;
-                    }
-                    syncZoomButtonVisual();
-                    drawPowerChart();
-                };
-                chartFocusBtn.addEventListener('click', toggleFocus);
-                chartFocusBtn.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') toggleFocus(e);
-                });
+            function handleToggleSimplify(e) {
+                e.stopPropagation();
+                state.chartSimplify = !state.chartSimplify;
+                syncSimplifyButtonVisual();
+                syncLegendPillsVisual();
+                if (e.currentTarget && e.currentTarget.blur) e.currentTarget.blur();
+                drawPowerChart();
             }
+
+            [$('chartSimplifyBtn'), $('chartSimplifyBtnDesktop')].forEach((btn) => {
+                if (btn) btn.addEventListener('click', handleToggleSimplify);
+            });
+
             if (chartCollapseBtn) {
                 chartCollapseBtn.addEventListener('click', () => {
                     const hdr = $('chartHeader');
                     const isOpen = hdr.classList.toggle('controls-open');
                     chartCollapseBtn.setAttribute('aria-expanded', String(isOpen));
+                    chartCollapseBtn.classList.toggle('active', isOpen);
+                    chartCollapseBtn.blur();
+                    requestAnimationFrame(() => drawPowerChart());
+                });
+            }
+
+            if (desktopMoreBtn) {
+                desktopMoreBtn.addEventListener('click', () => {
+                    const hdr = $('chartHeader');
+                    const isOpen = hdr.classList.toggle('desktop-controls-open');
+                    desktopMoreBtn.setAttribute('aria-expanded', String(isOpen));
+                    desktopMoreBtn.blur();
                     requestAnimationFrame(() => drawPowerChart());
                 });
             }
@@ -4610,6 +4384,7 @@
                     } else if (inp) {
                         inp.focus();
                     }
+                    dateCalBtn.blur();
                 });
             }
             const dateCalBtnPhone = $('dateCalBtnPhone');
@@ -4621,14 +4396,18 @@
                     } else if (inp) {
                         inp.focus();
                     }
+                    dateCalBtnPhone.blur();
                 });
             }
 
-            // Chart mode & date controls
+            // Date controls
             function syncTodayBtn() {
                 const isToday = state.selectedDateStr === getBrisbaneNow().dateStr;
+                const formatted = formatDDMMYYYY(state.selectedDateStr);
                 if ($('todayBtn')) $('todayBtn').style.display = isToday ? 'none' : 'inline-flex';
                 if ($('todayBtnPhone')) $('todayBtnPhone').style.display = isToday ? 'none' : 'inline-flex';
+                if ($('dateCalBtn')) $('dateCalBtn').textContent = formatted;
+                if ($('dateCalBtnPhone')) $('dateCalBtnPhone').textContent = formatted;
                 if ($('chartDateInput')) $('chartDateInput').value = state.selectedDateStr;
                 if ($('chartDateInputPhone')) $('chartDateInputPhone').value = state.selectedDateStr;
             }
@@ -4636,16 +4415,14 @@
             function shiftSelectedDate(delta) {
                 const [y, m, d] = state.selectedDateStr.split('-').map(Number);
                 const dt = new Date(Date.UTC(y, m - 1, d));
-                if (state.chartMode === 'day') dt.setUTCDate(dt.getUTCDate() + delta);
-                else if (state.chartMode === 'week') dt.setUTCDate(dt.getUTCDate() + delta * 7);
-                else dt.setUTCMonth(dt.getUTCMonth() + delta);
+                dt.setUTCDate(dt.getUTCDate() + delta);
                 state.selectedDateStr = dt.toISOString().slice(0, 10);
                 syncTodayBtn();
                 triggerHistoryOnly();
             }
 
             async function triggerHistoryOnly() {
-                if (state.chartMode === 'day' && state.selectedDateStr === getBrisbaneNow().dateStr) {
+                if (state.selectedDateStr === getBrisbaneNow().dateStr) {
                     rebuildTodayChartPoints();
                     drawPowerChart();
                 }
@@ -4659,18 +4436,10 @@
                 }
             }
 
-            document.querySelectorAll('.seg-btn').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    state.chartMode = btn.dataset.mode;
-                    document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-                    triggerHistoryOnly();
-                });
-            });
-
-            $('datePrevBtn').addEventListener('click', () => shiftSelectedDate(-1));
-            $('dateNextBtn').addEventListener('click', () => shiftSelectedDate(1));
-            if ($('datePrevBtnPhone')) $('datePrevBtnPhone').addEventListener('click', () => shiftSelectedDate(-1));
-            if ($('dateNextBtnPhone')) $('dateNextBtnPhone').addEventListener('click', () => shiftSelectedDate(1));
+            $('datePrevBtn').addEventListener('click', (e) => { shiftSelectedDate(-1); e.currentTarget.blur(); });
+            $('dateNextBtn').addEventListener('click', (e) => { shiftSelectedDate(1); e.currentTarget.blur(); });
+            if ($('datePrevBtnPhone')) $('datePrevBtnPhone').addEventListener('click', (e) => { shiftSelectedDate(-1); e.currentTarget.blur(); });
+            if ($('dateNextBtnPhone')) $('dateNextBtnPhone').addEventListener('click', (e) => { shiftSelectedDate(1); e.currentTarget.blur(); });
             $('chartDateInput').addEventListener('change', (e) => {
                 if (!e.target.value) return;
                 state.selectedDateStr = e.target.value;
@@ -4685,16 +4454,18 @@
                     triggerHistoryOnly();
                 });
             }
-            $('todayBtn').addEventListener('click', () => {
+            $('todayBtn').addEventListener('click', (e) => {
                 state.selectedDateStr = getBrisbaneNow().dateStr;
                 syncTodayBtn();
                 triggerHistoryOnly();
+                e.currentTarget.blur();
             });
             if ($('todayBtnPhone')) {
-                $('todayBtnPhone').addEventListener('click', () => {
+                $('todayBtnPhone').addEventListener('click', (e) => {
                     state.selectedDateStr = getBrisbaneNow().dateStr;
                     syncTodayBtn();
                     triggerHistoryOnly();
+                    e.currentTarget.blur();
                 });
             }
 
@@ -4702,14 +4473,12 @@
                 pill.addEventListener('click', () => {
                     if (state.chartSimplify) {
                         state.chartSimplify = false;
-                        if (chartSimplifyBtn) {
-                            chartSimplifyBtn.setAttribute('aria-pressed', 'false');
-                            chartSimplifyBtn.classList.remove('active');
-                        }
+                        syncSimplifyButtonVisual();
                     }
                     const s = pill.dataset.series;
                     state.visibleSeries[s] = !state.visibleSeries[s];
                     syncLegendPillsVisual();
+                    pill.blur();
                     drawPowerChart();
                 });
             });
@@ -4794,7 +4563,7 @@
             });
 
             // =====================================================================
-            // 1-SECOND CLOCK + 30-MINUTE CLOUD / 30-SECOND LOCAL TICKER
+            // 1-SECOND CLOCK + 30-MINUTE CLOUD SYNC TICKER
             // =====================================================================
             let lastEtaMinute = -1;
             setInterval(() => {
@@ -4807,15 +4576,9 @@
                         updateBatteryBadge();
                     }
                 }
-                if (state.dataSource === 'local' && !state.localScreenLocked) {
-                    updateRefreshBorderProgress();
-                }
                 if (getCfg().appId && !state.isSyncing && !state.localScreenLocked) {
                     const remaining = Math.max(0, Math.round((state.nextCloudSyncAtMs - Date.now()) / 1000));
                     state.pollRemainingSec = remaining;
-                    if (state.dataSource !== 'local') {
-                        updateRefreshBorderProgress();
-                    }
                     if (remaining <= 0) {
                         state.nextCloudSyncAtMs = Date.now() + POLL_INTERVAL_SEC * 1000;
                         state.pollRemainingSec = POLL_INTERVAL_SEC;
@@ -4825,13 +4588,16 @@
             }, 1000);
 
             // =====================================================================
-            // LIGHTWEIGHT 60FPS ANIMATION LOOP (Matrix Battery + Sun/Moon Pulse Only)
+            // LIGHTWEIGHT 60FPS ANIMATION LOOP (Matrix Battery + Sun/Moon + Smooth Refresh Ring)
             // =====================================================================
             function animationLoop(ts) {
                 if (state.isPageVisible && !document.hidden) {
                     const tSec = ts * 0.001;
                     drawVerticalBattery(tSec);
                     updateSunArc(tSec, false);
+                    if (!state.localScreenLocked) {
+                        updateRefreshBorderProgress(false);
+                    }
                 }
                 requestAnimationFrame(animationLoop);
             }
