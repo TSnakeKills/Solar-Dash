@@ -1368,11 +1368,11 @@
             min-width: 186px;
             padding: 10px 13px;
             border-radius: 16px;
-            background: color-mix(in srgb, var(--surface-highest) 92%, transparent);
-            backdrop-filter: blur(12px) saturate(1.2);
-            -webkit-backdrop-filter: blur(12px) saturate(1.2);
+            background: color-mix(in srgb, var(--surface-highest) 66%, transparent);
+            backdrop-filter: blur(8px) saturate(1.15);
+            -webkit-backdrop-filter: blur(8px) saturate(1.15);
             border: none;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
             pointer-events: none;
             color: var(--on-surface);
         }
@@ -1692,7 +1692,7 @@
             min-height: 40px;
             padding: 6px 14px;
             border-radius: var(--radius-btn-pill);
-            background: var(--surface-container);
+            background: var(--surface-high);
             border: none;
             color: var(--on-surface);
             font-family: inherit;
@@ -1718,42 +1718,15 @@
             overflow: hidden;
             text-overflow: ellipsis;
             font-size: var(--font-ui);
+            color: var(--on-surface);
             min-width: 0;
         }
         .palette-btn-inner {
             display: inline-flex;
             align-items: center;
-            justify-content: flex-start;
-            gap: 8px;
-            min-width: 112px;
-        }
-        @media (hover: hover) and (pointer: fine) {
-            .theme-btn:hover, .palette-btn:hover {
-                background: color-mix(in srgb, var(--chip-tint, var(--primary)) 14%, var(--surface-high));
-                transform: translateY(-1px);
-            }
-            .theme-btn:hover .swatch-dot:nth-child(1),
-            .palette-btn:hover .swatch-dot:nth-child(1) { animation: swatchHop 0.44s var(--spring-spatial-fast) 0ms; }
-            .theme-btn:hover .swatch-dot:nth-child(2),
-            .palette-btn:hover .swatch-dot:nth-child(2) { animation: swatchHop 0.44s var(--spring-spatial-fast) 55ms; }
-            .theme-btn:hover .swatch-dot:nth-child(3),
-            .palette-btn:hover .swatch-dot:nth-child(3) { animation: swatchHop 0.44s var(--spring-spatial-fast) 110ms; }
-            .btn-pill:hover {
-                background: color-mix(in srgb, var(--primary) 16%, var(--surface-highest));
-                transform: translateY(-1px);
-            }
-            .btn-pill.primary:hover {
-                background: color-mix(in srgb, var(--primary) 88%, #ffffff);
-            }
-        }
-        @keyframes swatchHop {
-            0%   { transform: translateY(0) scale(1); }
-            45%  { transform: translateY(-3.5px) scale(1.25); }
-            100% { transform: translateY(0) scale(1); }
-        }
-        .theme-btn:active, .palette-btn:active {
-            transform: scale(0.95);
-            border-radius: 14px;
+            justify-content: center;
+            gap: 7px;
+            white-space: nowrap;
         }
         .theme-btn.active, .palette-btn.active {
             background: var(--primary-container);
@@ -1769,7 +1742,7 @@
             gap: 4px;
             padding: 3px 7px;
             border-radius: 999px;
-            background: color-mix(in srgb, var(--chip-tint, var(--primary)) 10%, var(--surface-low));
+            background: var(--surface-highest);
             border: none;
             flex-shrink: 0;
         }
@@ -2169,8 +2142,8 @@
                 min-height: 58px;
                 padding: 8px 11px;
             }
-            .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .palette-grid { grid-template-columns: 1fr; }
+            .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .palette-grid { grid-template-columns: 1fr !important; }
             .form-grid { grid-template-columns: 1fr; }
             .stat-inline-row { flex-wrap: wrap; }
         }
@@ -4067,7 +4040,10 @@
             // Chart hover tooltip + vertical scrub crosshair + two-finger pinch-to-zoom & single-finger pan
             const chartCanvas = $('powerChart');
             const tooltipEl = $('chartTooltip');
+            let tooltipTimer = null;
             function clearChartHover() {
+                clearTimeout(tooltipTimer);
+                tooltipTimer = null;
                 tooltipEl.style.display = 'none';
                 if (state.chartHoverIdx !== -1) {
                     state.chartHoverIdx = -1;
@@ -4127,10 +4103,15 @@
                 const ty = Math.max(8, Math.min(padT + ph - tooltipEl.offsetHeight, my - 14));
                 tooltipEl.style.left = `${tx}px`;
                 tooltipEl.style.top = `${ty}px`;
+                clearTimeout(tooltipTimer);
+                tooltipTimer = setTimeout(clearChartHover, 2500);
             }
 
             chartCanvas.addEventListener('mousemove', (e) => handleChartPointer(e.clientX, e.clientY));
             chartCanvas.addEventListener('mouseleave', clearChartHover);
+            document.addEventListener('pointerdown', (e) => {
+                if (e.target && e.target.closest && e.target.closest('button')) clearChartHover();
+            });
 
             chartCanvas.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
             chartCanvas.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
