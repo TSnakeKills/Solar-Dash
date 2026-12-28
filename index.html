@@ -305,6 +305,8 @@
         html[data-theme="tidallagoon"],
         html[data-theme="matchagrove"] {
             --free-val-color: color-mix(in srgb, var(--c3) 84%, var(--on-surface));
+            --bat-badge-bg: color-mix(in srgb, var(--surface) 32%, transparent);
+            --bat-badge-text-shadow: 0 1px 5px rgba(255, 255, 255, 0.92), 0 0 10px rgba(255, 255, 255, 0.72);
         }
 
         /* =========================================================================
@@ -345,6 +347,8 @@
             --surface-container: var(--surface);
             --surface-focus: color-mix(in srgb, var(--surface-high) 46%, var(--surface));
             --surface-highest: color-mix(in srgb, var(--surface-high) 92%, var(--on-surface) 5%);
+            --bat-badge-bg: color-mix(in srgb, var(--bg) 34%, transparent);
+            --bat-badge-text-shadow: 0 1px 7px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.55);
 
             /* M3 4dp Spacing & Shape Tokens */
             --radius-card: 22px;
@@ -649,11 +653,12 @@
             text-align: center;
             padding: 10px 14px;
             border-radius: 20px;
-            background: color-mix(in srgb, var(--surface-container) 46%, transparent);
-            border: 1px solid color-mix(in srgb, var(--on-surface) 14%, transparent);
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
-            backdrop-filter: blur(16px) saturate(1.65);
-            -webkit-backdrop-filter: blur(16px) saturate(1.65);
+            background: var(--bat-badge-bg);
+            border: 1px solid color-mix(in srgb, var(--on-surface) 16%, transparent);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            backdrop-filter: blur(4px) saturate(1.25);
+            -webkit-backdrop-filter: blur(4px) saturate(1.25);
+            text-shadow: var(--bat-badge-text-shadow);
             pointer-events: none;
             max-width: 96%;
             transition: transform 0.34s var(--spring-spatial-fast), border-radius 0.26s var(--ease-radius);
@@ -870,10 +875,10 @@
             position: relative;
             width: 100%;
             flex: 1;
-            min-height: 108px;
+            min-height: 104px;
             background: var(--surface-container);
             border-radius: var(--radius-bind-flat) var(--radius-bind-flat) var(--radius-card) var(--radius-card);
-            padding: clamp(10px, 1.1vh, 16px) clamp(18px, 1.8vw, 26px);
+            padding: clamp(12px, 1.2vh, 16px) clamp(18px, 1.8vw, 26px);
             display: grid;
             grid-template-columns: auto 1fr auto;
             align-items: center;
@@ -885,7 +890,7 @@
         .sun-side.right { text-align: right; }
         .sun-lbl { font-size: var(--type-body); font-weight: 450; line-height: 1.2; color: var(--on-surface-variant); }
         .sun-val { font-size: var(--type-display); font-weight: 660; letter-spacing: -0.02em; line-height: 1.05; color: var(--on-surface); }
-        .sun-arc-wrap { position: relative; width: 100%; height: 100%; min-height: 88px; display: flex; align-items: center; justify-content: center; }
+        .sun-arc-wrap { position: relative; width: 100%; height: 100%; min-height: 84px; display: flex; align-items: center; justify-content: center; }
         .sun-arc-svg { width: 100%; height: 100%; overflow: visible; display: block; }
         #celestialHover {
             transform-box: fill-box;
@@ -1443,11 +1448,11 @@
             .free-bar-row { gap: 8px; }
             .free-bar-seg { --bar-h: 8px; }
             .sun-card {
-                min-height: 120px;
-                padding: 16px 16px;
+                min-height: 108px;
+                padding: 14px 16px;
                 gap: 10px;
             }
-            .sun-arc-wrap { min-height: 94px; height: 94px; }
+            .sun-arc-wrap { min-height: 82px; height: 82px; }
             .right-bottom-stack { grid-column: 1; grid-row: auto; order: 3; }
             .stats-grid { grid-template-rows: auto; gap: var(--seam-gap); }
             .stat-chip { min-height: 78px; padding: 14px 14px; gap: 10px; }
@@ -2909,10 +2914,8 @@
                     const minArcTop = ratio >= 1
                         ? y0 + 2
                         : Math.ceil(y0 - arcHeight * (1 - ratio * ratio));
-                    minSafeTop = Math.max(minSafeTop, minArcTop);
-
-                    const maxSafeTop = Math.max(0, Math.round(H - boxH - 3));
-                    const overflowsArc = (minSafeTop + boxH) > (y0 + 3) || ratio >= 0.96;
+                    const maxSafeTop = Math.max(0, Math.round(H - boxH - 4));
+                    const overflowsArc = (minSafeTop + boxH) > (y0 + 6) || ratio >= 0.96;
                     const finalTop = Math.min(maxSafeTop, Math.max(targetTop, minSafeTop));
                     return { finalTop, overflowsArc };
                 };
@@ -2943,11 +2946,13 @@
 
                 const rect = wrap.getBoundingClientRect();
                 const W = Math.max(160, Math.round(rect.width || 400));
-                const H = Math.max(88, Math.round(rect.height || 94));
+                const H = Math.max(80, Math.round(rect.height || 84));
                 svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 
-                const y0 = H - 10;
-                const yApex = Math.min(22, H * 0.24);
+                // Symmetrical top & bottom inset so the arc apex and bottom tips sit equidistant from card edges
+                const padY = Math.round(Math.max(16, Math.min(22, H * 0.21)));
+                const yApex = padY;
+                const y0 = H - padY;
                 sunGeom.W = W;
                 sunGeom.H = H;
                 sunGeom.x0 = 14;
