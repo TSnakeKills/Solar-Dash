@@ -355,12 +355,12 @@
             --seam-gap: 4px;
 
             /* Unified M3 Type Scale (Display / Title / Body / Label) */
-            --type-display: clamp(1.24rem, min(1.75vw, 2.8vh), 2.15rem);
-            --type-title: clamp(1.06rem, min(1.48vw, 2.4vh), 1.85rem);
-            --type-body: clamp(0.8125rem, min(0.95vw, 1.5vh), 1.02rem);
-            --type-label: clamp(0.8125rem, 0.85vw, 0.9rem);
+            --type-display: clamp(1.28rem, min(1.85vw, 3.0vh), 2.55rem);
+            --type-title: var(--type-display);
+            --type-body: clamp(0.8125rem, min(1.02vw, 1.65vh), 1.18rem);
+            --type-label: clamp(0.8125rem, 0.9vw, 1.0rem);
             --font-ui: var(--type-label);
-            --btn-h: clamp(34px, 3.4vh, 38px);
+            --btn-h: clamp(34px, 3.4vh, 44px);
 
             --spring-spatial-fast: cubic-bezier(0.34, 1.56, 0.64, 1);
             --spring-spatial-default: cubic-bezier(0.28, 1.38, 0.52, 1);
@@ -405,7 +405,7 @@
             grid-template-rows: minmax(350px, 1.82fr) minmax(270px, 1.18fr);
             gap: clamp(10px, 1vw, 16px);
             align-items: stretch;
-            --icon-size: clamp(34px, min(4.6vh, 3.0vw), 60px);
+            --icon-size: clamp(34px, min(4.8vh, 3.2vw), 68px);
         }
 
         .card {
@@ -647,13 +647,15 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 10px 15px;
+            padding: 10px 14px;
             border-radius: 20px;
-            background: color-mix(in srgb, var(--badge-bg) 88%, var(--surface-container));
-            backdrop-filter: blur(12px) saturate(1.2);
-            -webkit-backdrop-filter: blur(12px) saturate(1.2);
+            background: color-mix(in srgb, var(--surface-container) 46%, transparent);
+            border: 1px solid color-mix(in srgb, var(--on-surface) 14%, transparent);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+            backdrop-filter: blur(16px) saturate(1.65);
+            -webkit-backdrop-filter: blur(16px) saturate(1.65);
             pointer-events: none;
-            max-width: 90%;
+            max-width: 96%;
             transition: transform 0.34s var(--spring-spatial-fast), border-radius 0.26s var(--ease-radius);
         }
         .bat-tank-wrap:active .bat-badge {
@@ -686,8 +688,9 @@
             position: absolute;
             left: 8px;
             top: 46%;
-            transform: translateY(-100%);
-            font-size: var(--type-display);
+            transform: translate(-50%, -100%);
+            transform-origin: center bottom;
+            font-size: var(--type-title);
             font-weight: 660;
             letter-spacing: -0.025em;
             line-height: 1.05;
@@ -696,9 +699,8 @@
             z-index: 3;
             pointer-events: none;
         }
-        .bat-eta { font-size: var(--type-body); font-weight: 550; color: var(--on-surface); margin-top: 3px; }
-        .bat-eta-time { font-size: var(--type-body); font-weight: 450; color: var(--on-surface-variant); margin-top: 2px; display: none; }
-
+        .bat-eta { font-size: var(--type-body); font-weight: 550; color: var(--on-surface); margin-top: 3px; white-space: nowrap; }
+        .bat-eta-time { font-size: var(--type-body); font-weight: 450; color: var(--on-surface-variant); margin-top: 2px; display: none; white-space: nowrap; }
         .flow-stage { position: relative; flex: 1; min-width: 0; min-height: 0; }
         .flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
         .flow-path {
@@ -1452,10 +1454,50 @@
             .stat-inline-row .stat-lbl { flex-basis: 100%; margin-top: 2px; }
             .stat-icon { width: 34px; height: 34px; }
             .bat-tank-wrap { width: clamp(134px, 37vw, 184px); }
-            .bat-badge { padding: 8px 10px; max-width: 94%; }
+            .bat-badge { padding: 8px 8px; max-width: 98%; }
+            .bat-eta { font-size: clamp(0.72rem, 3.1vw, var(--type-body)); }
+            .bat-power-flow { font-size: clamp(0.84rem, 3.5vw, 1.05rem); }
             .chart-canvas-wrap { order: 1; min-height: 224px; }
             .chart-header { order: 2; gap: 10px; }
-            .chart-collapse-toggle { display: flex; }
+            .chart-collapse-toggle {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 6px;
+                width: 100%;
+                flex-wrap: wrap;
+            }
+            .chart-collapse-toggle .date-nav-group {
+                flex: 1 1 auto;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                min-width: 0;
+            }
+            .chart-collapse-toggle .date-seg-group {
+                flex: 1 1 auto;
+                display: flex;
+                align-items: center;
+                min-width: 0;
+            }
+            .chart-collapse-toggle .date-picker-wrap,
+            .chart-collapse-toggle .date-cal-btn {
+                flex: 1 1 auto;
+                width: 100%;
+                min-width: 0;
+            }
+            .chart-collapse-toggle .chart-bar-right {
+                flex: 1 1 auto;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                min-width: 0;
+            }
+            .chart-collapse-toggle .graph-theme-btn {
+                flex: 1 1 0;
+                min-width: 0;
+                padding: 0 10px;
+            }
             .chart-controls-body { display: none; }
             .chart-header.controls-open .chart-controls-body { display: flex; padding-top: 4px; }
             .chart-drawer { display: none !important; }
@@ -2124,7 +2166,7 @@
                 const map = {};
                 bne12hFmt.formatToParts(new Date(Date.now() + minsFromNow * 60000)).forEach((p) => { map[p.type] = p.value; });
                 const rawPeriod = (map.dayPeriod || '').toLowerCase().replace(/[^a-z]/g, '');
-                return `${map.hour}:${map.minute} ${rawPeriod === 'pm' ? 'pm' : 'am'}`;
+                return `${map.hour}:${map.minute}${rawPeriod === 'pm' ? 'pm' : 'am'}`;
             }
 
             function formatPower(watts) {
@@ -2289,8 +2331,13 @@
 
                 const batFlowLbl = $('batPowerFlowText');
                 if (batFlowLbl) {
+                    const availW = Math.max(36, invIcon.left - 12);
+                    batFlowLbl.style.left = `${(availW / 2).toFixed(1)}px`;
                     batFlowLbl.style.top = `${Math.max(8, invIcon.cy - 10).toFixed(1)}px`;
-                    batFlowLbl.style.transform = 'translateY(-100%)';
+                    batFlowLbl.style.transform = 'translate(-50%, -100%)';
+                    const naturalW = batFlowLbl.scrollWidth || batFlowLbl.offsetWidth || 0;
+                    const scale = naturalW > availW ? Math.max(0.62, availW / naturalW) : 1;
+                    batFlowLbl.style.transform = `translate(-50%, -100%) scale(${scale.toFixed(3)})`;
                 }
 
                 const invBotY = inv.bottom + 6;
@@ -2606,6 +2653,7 @@
                     if ($('batPowerFlowText')) $('batPowerFlowText').textContent = '-- W';
                     $('batEtaText').textContent = 'Idle';
                     setEtaTime('');
+                    layoutFlowConnectors();
                     return;
                 }
 
@@ -2626,7 +2674,7 @@
                     } else {
                         const remKwh = BATTERY_CAPACITY_KWH * ((100 - soc) / 100);
                         const mins = Math.max(1, Math.round((remKwh / kw) * 60));
-                        $('batEtaText').textContent = `${formatDurationHM(mins)} / ${formatEtaClockTime(mins)}`;
+                        $('batEtaText').textContent = `${formatDurationHM(mins)}\u2009/\u2009${formatEtaClockTime(mins)}`;
                         setEtaTime('till full');
                     }
                 } else if (state.batW < -BAT_ACTIVE_THRESHOLD_W && kw > 0.08) {
@@ -2635,13 +2683,14 @@
                         setEtaTime('');
                     } else {
                         const mins = Math.max(1, Math.round((usableKwh / kw) * 60));
-                        $('batEtaText').textContent = `${formatDurationHM(mins)} / ${formatEtaClockTime(mins)}`;
+                        $('batEtaText').textContent = `${formatDurationHM(mins)}\u2009/\u2009${formatEtaClockTime(mins)}`;
                         setEtaTime('till empty');
                     }
                 } else {
                     $('batEtaText').textContent = Math.round(soc) >= 100 ? 'Full · Idle' : 'Idle';
                     setEtaTime('');
                 }
+                layoutFlowConnectors();
             }
 
             function drawVerticalBattery(tSec) {
